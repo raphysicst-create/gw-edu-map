@@ -11,7 +11,7 @@
  */
 "use client";
 
-import { parseAsStringLiteral, useQueryStates } from "nuqs";
+import { parseAsInteger, parseAsStringLiteral, useQueryStates } from "nuqs";
 
 import { ISSUE_IDS, ISSUE_METRICS, issueById, resolveIssueMetric } from "../issues/registry";
 
@@ -39,6 +39,8 @@ export const regionParser = parseAsStringLiteral(REGION_CODES);
 export const mapQueryParsers = {
   indicator: indicatorParser,
   region: regionParser,
+  // The survey year; absent for the newest one, so plain links stay current after a data update.
+  year: parseAsInteger,
   view: parseAsStringLiteral(MAP_VIEWS).withDefault("statistics"),
   issue: parseAsStringLiteral(ISSUE_IDS),
   issueMetric: parseAsStringLiteral(ISSUE_METRICS),
@@ -62,6 +64,9 @@ export interface MapQuery {
   setIssue: (id: string | null, metric?: string) => void;
   setIssueMetric: (metric: string) => void;
   indicatorId: string;
+  /** What the address asks for. The year on screen is useYear().year: not every year exists or is loaded. */
+  year: number | null;
+  setYear: (year: number | null) => void;
   regionCode: RegionCode | null;
   /** Replaces the current history entry — switching indicators doesn't clutter back/forward. */
   setIndicator: (id: string) => void;
@@ -84,7 +89,7 @@ export interface MapQuery {
  * drilling of the setters is needed.
  */
 export function useMapQuery(): MapQuery {
-  const [{ indicator, region, view, issue, issueMetric, compareRegion, issueLevel, zeroEntrants }, setQuery] = useQueryStates(mapQueryParsers, {
+  const [{ indicator, region, year, view, issue, issueMetric, compareRegion, issueLevel, zeroEntrants }, setQuery] = useQueryStates(mapQueryParsers, {
     history: "replace",
     shallow: true,
   });
@@ -119,6 +124,8 @@ export function useMapQuery(): MapQuery {
     },
     indicatorId: indicator,
     regionCode: region,
+    year,
+    setYear(next) { void setQuery({ year: next }); },
     setIndicator(id) {
       void setQuery({
         indicator: id,

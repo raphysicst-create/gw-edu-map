@@ -198,6 +198,8 @@ export interface DeckMapProps {
   issueModel?: IssueMapModel | null;
   schoolFacts?: EducationIssuesFile | null;
   schools?: School[];
+  /** The chosen school, also in a survey it is not part of. Without it the map looks among the schools of the bundle. */
+  selectedSchool?: School | null;
   schoolFocusNonce?: number;
   statisticsVisible?: boolean;
   interactionBlocked?: boolean;
@@ -221,6 +223,7 @@ export default function DeckMap({
   onHighlightSchool,
   onSchoolStatistics,
   schools,
+  selectedSchool: chosenSchool,
   schoolFocusNonce = 0,
   statisticsVisible = false,
   interactionBlocked = false,
@@ -244,7 +247,7 @@ export default function DeckMap({
   const [settings, setSettings] = useState({ schoolId: highlightedSchoolId, open: false });
   const settingsOpen = settings.schoolId === highlightedSchoolId && settings.open;
   const setSettingsOpen = useCallback((open: boolean) => setSettings({ schoolId: highlightedSchoolId, open }), [highlightedSchoolId]);
-  const selectedSchool =
+  const selectedSchool = chosenSchool !== undefined ? chosenSchool :
     bundle.schools.schools.find((s) => s.id === highlightedSchoolId) ?? null;
   const containerRef = useRef<HTMLDivElement>(null);
   const hudLayout = useHudLayout(containerRef);

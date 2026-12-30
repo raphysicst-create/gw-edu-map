@@ -1,5 +1,6 @@
 "use client";
 
+import { useYearOfChart } from "@/lib/history/YearProvider";
 import { useState } from "react";
 
 import TimeSeriesChart from "@/components/ui/TimeSeriesChart";
@@ -58,6 +59,7 @@ interface OtherIndicatorRow {
  */
 export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSchool, showSchools = true }: RegionPanelProps) {
   const { indicatorId, regionCode, setIndicator, setRegion } = useMapQuery();
+  const yearOfChart = useYearOfChart();
   const [levelFilter, setLevelFilter] = useState<LevelFilter>("all");
   // fix round, review finding #3: reset the 학교급 filter back to "전체"
   // whenever the selected region changes — otherwise e.g. a "고" filter
@@ -235,6 +237,7 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
           place={regionName(regionCode)}
           unit={def.unit}
           format={def.format}
+          {...yearOfChart}
           onShowStudents={indicatorId === "students_change_5y" ? () => setIndicator("students_total") : undefined}
         />
       </div> : <div className="mb-5 text-xs leading-relaxed text-ink-muted">

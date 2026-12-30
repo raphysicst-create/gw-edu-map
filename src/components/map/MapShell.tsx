@@ -65,7 +65,7 @@ export default function MapShell(props: DeckMapProps) {
       bundle,
       selectedCode: props.selectedCode,
       onSelect: props.onSelect,
-      selectedSchool: (props.schools ?? bundle.schools.schools).find((school) =>
+      selectedSchool: [...(props.selectedSchool ? [props.selectedSchool] : []), ...(props.schools ?? bundle.schools.schools)].find((school) =>
         school.id === props.highlightedSchoolId && school.lat !== null && school.lng !== null) ?? null,
       onSchoolClose: () => props.onHighlightSchool(null),
       onSchoolStatistics: props.onSchoolStatistics,

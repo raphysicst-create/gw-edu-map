@@ -51,6 +51,8 @@ export interface DataBundle {
    * missing entry.
    */
   series: Record<string, SeriesFile>;
+  /** Set once the yearly file is here: the highest value of any school in any survey, per indicator (src/lib/history/year.ts). */
+  schoolPeaks?: Partial<Record<string, number>>;
 }
 
 /**
