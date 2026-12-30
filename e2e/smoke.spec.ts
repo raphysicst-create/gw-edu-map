@@ -13,7 +13,7 @@ test("home page renders the flat school map with 18 Gangwon regions and no conso
 
   await page.goto("/");
 
-  await expect(page).toHaveTitle(/강원 교육지도/);
+  await expect(page).toHaveTitle(/강원특별자치도 교육지도/);
   await expect(page.locator("canvas")).toBeVisible({ timeout: 15000 });
   await expect(page.locator('[data-map-ready="true"]')).toBeAttached({ timeout: 20000 });
 

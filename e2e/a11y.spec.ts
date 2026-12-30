@@ -79,10 +79,11 @@ test.describe("접근성", () => {
     await expect(page.getByRole("heading", { name: "춘천시", exact: true })).toBeVisible();
     await openMapSettings(page);
     await page.getByLabel("강원 학교 위치 지도").focus();
-    const schoolNames = page.getByRole("button", { name: "학교명", exact: true });
-    expect(await tabUntilFocused(page, schoolNames, 10)).toBe(true);
+    const emdBoundary = page.getByRole("button", { name: "읍면동 경계", exact: true });
+    await expect(emdBoundary).toHaveAttribute("aria-pressed", "true");
+    expect(await tabUntilFocused(page, emdBoundary, 10)).toBe(true);
     await page.keyboard.press("Enter");
-    await expect(schoolNames).toHaveAttribute("aria-pressed", "false");
+    await expect(emdBoundary).toHaveAttribute("aria-pressed", "false");
     expect(consoleErrors).toEqual([]);
   });
 
