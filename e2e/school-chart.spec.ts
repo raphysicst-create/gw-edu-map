@@ -70,6 +70,16 @@ for (const width of [1600, 390]) {
       return { x, y };
     }, point);
     const bounds = (await page.locator("#school-map").boundingBox())!;
+    if (width === 1600) {
+      await page.mouse.move(bounds.x + pixel.x, bounds.y + pixel.y);
+      const tooltip = page.locator(".deck-tooltip");
+      await expect(tooltip).toContainText("강원테스트초등학교");
+      // The whole tooltip lies on the map, not one map height above it.
+      await expect.poll(async () => {
+        const box = await tooltip.boundingBox();
+        return !!box && box.x >= bounds.x && box.y >= bounds.y && box.x + box.width <= bounds.x + bounds.width && box.y + box.height <= bounds.y + bounds.height;
+      }).toBe(true);
+    }
     await page.mouse.click(bounds.x + pixel.x, bounds.y + pixel.y);
     await expect(page.getByTestId("school-hud")).toContainText("강원테스트초등학교");
     await expect.poll(async () => (await mapState(page)).labelIds).toEqual([point.id]);

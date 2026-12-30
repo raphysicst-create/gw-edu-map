@@ -80,6 +80,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .atlas-map-content { position:relative; min-width:0; min-height:0; }
 .atlas-deck-layout { display:grid; grid-template-rows:minmax(0,1fr) 58px; height:100%; min-height:0; }
 .hud-map { min-height:0; background:var(--color-surface); }
+/* deck.gl measures its tooltip from this box, which would otherwise lie below the map. */
+.cyber-shell .deck-widgets-root { position:absolute; inset:0; pointer-events:none; }
 .cyber-explorer { grid-column:2; grid-row:1; min-height:0; overflow:hidden; position:relative; }
 .atlas-panel-tabs { display:none; }
 .cyber-explorer [role="tabpanel"] { padding:24px 22px; }
