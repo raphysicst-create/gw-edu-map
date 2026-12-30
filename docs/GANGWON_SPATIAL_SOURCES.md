@@ -46,3 +46,11 @@ SGIS 원본의 강원 시도코드는 `32`, 강원 시군구는 18개, 행정동
 | [교육부 학교알리미 소개](https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=340&boardSeq=97988&lev=0&m=0202&opType=N&page=56&s=moe) | 초·중·고·특수 등을 포함한 학교 공시 서비스와 주변 학교 검색 안내 | 일반 서비스 소개만으로 특정 좌표 파일의 공식 제공·저장·재배포 근거를 확인한 것은 아님 |
 
 검색 결과에 나타난 민간 사업자의 NEIS 주소 기반 가공 좌표는 원천으로 사용하지 않았다. 위 기록은 제한한 후보들의 조사 결과이며, 공개된 모든 정부 좌표 자료의 부재를 증명하지 않는다.
+
+## 입체 지도의 지형 음영
+
+입체 지도(`public/world`)의 산 모양은 [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)(Mapzen·Tilezen, AWS Open Data)의 고도를 가공한 그림이다. 이 지역의 고도 원자료는 [제공처 안내](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)에 따라 USGS의 SRTM·GMTED2010과 NOAA의 ETOPO1이다. 지도 하단에 출처를 표시한다.
+
+이 자료는 정부기관의 직접 제공 자료가 아니며 **배경 음영에만** 쓴다. 통계, 학교 위치, 시군 경계에는 쓰지 않고, 빛과 기둥은 산의 높이와 무관하게 평평한 바닥에서 시작한다. 시군 경계는 위 SGIS 자료로 만든 공개본을 그대로 쓴다. `npm run data:world`로 다시 만들며, 내려받은 고도 타일은 `data/raw/terrain`에 두고 Git에서 제외한다.
+
+지도를 그리는 코드(`src/components/world`)는 [전북 교육지도](https://github.com/taehyeonglim/jb-edu-map)(MIT, Taehyeong Lim)의 것을 강원에 맞게 고쳤다.

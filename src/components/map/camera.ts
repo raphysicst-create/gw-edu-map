@@ -283,3 +283,34 @@ export function fitRegion(bbox: Bbox, size: Size, opts?: FitRegionOptions): Regi
     transitionDuration: "auto",
   };
 }
+
+/**
+ * Moves `base` so that ground `points` fill the free area of a tilted map.
+ * There the south looks larger than the north, so the fit is found by looking
+ * at the result and correcting it a few times.
+ */
+export function fitTilted<T extends { longitude: number; latitude: number; zoom: number; minZoom: number }>(
+  base: T,
+  points: readonly LngLat[],
+  size: Size,
+  insets: { top: number; right: number; bottom: number; left: number },
+  pitch: number,
+  maxZoom: number,
+): T {
+  const width = Math.max(120, size.width - insets.left - insets.right), height = Math.max(120, size.height - insets.top - insets.bottom);
+  const middle: [number, number] = [insets.left + width / 2, insets.top + height / 2];
+  let { longitude, latitude, zoom } = base;
+  for (let round = 0; round < 8; round++) {
+    const seen = new WebMercatorViewport({ longitude, latitude, zoom, pitch, bearing: 0, ...size });
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const point of points) {
+      const [x, y] = seen.project([point[0], point[1]]);
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    const center = seen.unproject([(x0 + x1) / 2, (y0 + y1) / 2]);
+    zoom = Math.min(maxZoom, zoom + Math.log2(Math.min(width / (x1 - x0), height / (y1 - y0))));
+    const next = new WebMercatorViewport({ longitude, latitude, zoom, pitch, bearing: 0, ...size });
+    ({ longitude, latitude } = next.panByPosition(center, middle) as { longitude: number; latitude: number });
+  }
+  return { ...base, longitude, latitude, zoom, minZoom: Math.min(base.minZoom, zoom) };
+}

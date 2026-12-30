@@ -61,6 +61,8 @@ export interface MapOverlayProps {
    * DeckMap owns that pairing.
    */
   attribution?: string;
+  /** A control that stays in view beside the folded settings. */
+  action?: ReactNode;
   children?: ReactNode;
 }
 
@@ -82,15 +84,17 @@ export interface MapOverlayProps {
 export default function MapOverlay({
   items,
   attribution,
+  action,
   children,
   collapsible = false,
   expanded,
   onExpandedChange,
 }: MapOverlayProps) {
-  if (items.length === 0 && !attribution && !children) return null;
+  if (items.length === 0 && !attribution && !action && !children) return null;
 
   return (
     <div data-map-obstacle="settings" className="cyber-settings pointer-events-none flex max-w-[calc(100%_-_24px)] flex-col items-end gap-1.5">
+      <div className="flex max-w-full flex-row-reverse flex-wrap items-start justify-start gap-1.5">
       <details
         open={!collapsible || expanded}
         onToggle={(event) => onExpandedChange?.(event.currentTarget.open)}
@@ -131,6 +135,8 @@ export default function MapOverlay({
         )}
         {children && <div className="mt-3 max-w-[310px] text-xs leading-relaxed text-ink-muted">{children}</div>}
       </details>
+      {action}
+      </div>
       {attribution && (
         <div
           data-testid="basemap-attribution"

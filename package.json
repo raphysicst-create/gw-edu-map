@@ -28,6 +28,7 @@
     "data:validate": "tsx scripts/pipeline/gangwon/build.ts validate",
     "data:build": "tsx scripts/pipeline/gangwon/build.ts",
     "data:issues": "tsx scripts/pipeline/gangwon/build.ts",
+    "data:world": "tsx scripts/pipeline/gangwon/world.ts",
     "social:build": "node scripts/generate-social-assets.mjs"
   },
   "dependencies": {
@@ -46,7 +47,8 @@
     "next": "16.5.3",
     "nuqs": "^2.10.3",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",
@@ -61,6 +63,7 @@
     "@types/node": "^22.20.4",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "0.188.0",
     "@vitejs/plugin-react": "^6.1.1",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",

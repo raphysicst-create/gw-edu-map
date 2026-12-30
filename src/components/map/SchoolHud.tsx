@@ -7,6 +7,7 @@ import type { School } from "@/lib/schools/types";
 import { chartValueText } from "@/lib/schools/chart";
 import { regionName, type RegionCode } from "@/lib/geo/regions";
 import { SCHOOL_LEVEL_LABELS } from "@/lib/schoolVisuals";
+import { pillarOnScreen } from "@/components/world/scale";
 import { placeSchoolHud, type HudRect } from "./useHudLayout";
 
 export default function SchoolHud({
@@ -16,6 +17,7 @@ export default function SchoolHud({
   onClose,
   onStatistics,
   obstacles = [],
+  pillarShare = 0,
 }: {
   school: School;
   viewport: WebMercatorViewport;
@@ -23,6 +25,8 @@ export default function SchoolHud({
   onClose: () => void;
   onStatistics?: (code: RegionCode) => void;
   obstacles?: HudRect[];
+  /** Share of the full height of the light or pillar on this school. The card leaves it in view. */
+  pillarShare?: number;
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const [height, setHeight] = useState(228);
@@ -40,7 +44,9 @@ export default function SchoolHud({
   const point = viewport.project([school.lng, school.lat]) as [number, number];
   const offscreen = point[0] < 0 || point[0] > viewport.width || point[1] < 0 || point[1] > viewport.height;
   const width = Math.min(viewport.width - 24, 304);
-  const position = placeSchoolHud(point, viewport, { width, height }, obstacles);
+  const { foot, top } = pillarOnScreen(viewport, { lng: school.lng, lat: school.lat }, pillarShare);
+  const pillar = { left: foot[0] - 14, top: top[1] - 14, width: 28, height: foot[1] - top[1] + 14 };
+  const position = placeSchoolHud(point, viewport, { width, height }, pillarShare ? [...obstacles, pillar] : obstacles);
   const number = (value: number | null, unit: string) => value === null ? "자료 없음" : `${value.toLocaleString("ko-KR")}${unit}`;
   const metricValue = metric.kind !== "region" ? metric.value(school) : null;
 

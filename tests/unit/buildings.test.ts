@@ -84,6 +84,8 @@ describe("city scene", () => {
     expect(scenePitch("city",13.75,false)).toBe(32.5);
     expect(scenePitch("city",18,true)).toBe(40);
     expect(scenePitch("flat",18,false)).toBe(0);
+    expect([7,14].map((zoom) => scenePitch("light",zoom,false))).toEqual([45,45]);
+    expect(scenePitch("light",7,true)).toBe(40);
     expect(buildingsActive("city",15.49,false)).toBe(false);
     expect(buildingsActive("city",15.5,false)).toBe(true);
     expect(buildingsActive("city",15.9,true)).toBe(false);
