@@ -75,9 +75,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .atlas-stage:has(.cyber-explorer[data-open="false"]) { grid-template-columns:minmax(0,1fr); }
 .atlas-map-region { grid-column:1; grid-row:1; display:grid; grid-template-rows:auto minmax(0,1fr); border:1px solid var(--color-line); border-radius:10px; background:var(--panel-fill); }
 .atlas-map-region { container:map-region / inline-size; }
-.atlas-map-toolbar { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:20px; min-height:60px; padding:0 20px; border-bottom:1px solid var(--color-line); }
+.atlas-map-toolbar { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; column-gap:16px; min-height:60px; padding:0 20px; border-bottom:1px solid var(--color-line); }
 .atlas-map-toolbar h2 { font-size:15px; font-weight:650; }
 .atlas-map-unit { grid-column:3; grid-row:1; border:1px solid var(--color-line); border-radius:6px; padding:5px 11px; font-size:12px; color:var(--color-accent); background:var(--color-surface); }
+.atlas-save-button { grid-column:4; grid-row:1; display:flex; align-items:center; gap:6px; min-height:44px; padding:0 12px; border:1px solid var(--color-line); border-radius:6px; font-size:13px; font-weight:550; white-space:nowrap; color:var(--color-accent-text); background:var(--color-paper); }
+.atlas-save-button:hover:not(:disabled) { background:var(--color-accent-soft); }
+.atlas-save-button:disabled { opacity:.45; }
+.atlas-save-button svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 /* The survey on screen. Radios, so arrow keys and screen readers work as usual. */
 .atlas-timeline { grid-column:2; grid-row:1; display:flex; align-items:center; justify-content:flex-end; gap:12px; min-width:0; margin:0; padding:0; border:0; font-size:12px; }
 .atlas-timeline-notice { grid-column:2; grid-row:1; font-size:12px; text-align:right; color:var(--color-ink-muted); }
@@ -99,9 +103,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .atlas-timeline-caption strong { font-weight:600; color:var(--color-ink); }
 .atlas-timeline-caption button { min-height:24px; color:var(--color-accent-text); text-decoration:underline; }
 /* Without room beside the title the years get a line of their own. */
-@container map-region (max-width:680px) {
-  .atlas-map-toolbar { grid-template-columns:minmax(0,1fr) auto; padding-block:10px 6px; }
+@container map-region (max-width:780px) {
+  .atlas-map-toolbar { grid-template-columns:minmax(0,1fr) auto auto; column-gap:8px; padding-block:6px; }
   .atlas-map-unit { grid-column:2; }
+  .atlas-save-button { grid-column:3; }
   .atlas-timeline,.atlas-timeline-notice { grid-column:1/-1; grid-row:2; justify-content:flex-start; text-align:left; min-height:48px; }
   .atlas-timeline-notice { display:grid; align-items:center; }
 }
@@ -113,6 +118,29 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .atlas-map-content { position:relative; min-width:0; min-height:0; }
 .atlas-deck-layout { display:grid; grid-template-rows:minmax(0,1fr) 58px; height:100%; min-height:0; }
 .hud-map { min-height:0; background:var(--color-surface); }
+/* 지도 저장. The file is shown as it will be saved. */
+.atlas-save { width:min(760px,calc(100vw - 16px)); max-width:none; max-height:calc(100dvh - 16px); margin:auto; padding:0; overflow:hidden auto; border:1px solid var(--color-line); border-radius:10px; color:var(--color-ink); background:var(--panel-fill); box-shadow:0 24px 80px rgb(37 55 46 / 28%); font-size:13px; word-break:keep-all; }
+.atlas-save::backdrop { background:rgb(37 55 46 / 45%); }
+.atlas-save-head { display:flex; align-items:center; justify-content:space-between; padding:6px 6px 6px 20px; }
+.atlas-save-head h2 { font-size:15px; font-weight:650; }
+.atlas-save-head button { width:44px; height:44px; color:var(--color-ink-muted); }
+.atlas-save-stage { display:grid; place-items:center; height:min(58dvh,540px); margin-inline:20px; padding:12px; border-radius:6px; background:var(--color-surface); }
+.atlas-save-stage>* { display:block; min-height:0; max-width:100%; max-height:calc(min(58dvh,540px) - 24px); box-shadow:0 2px 14px rgb(37 55 46 / 18%); }
+.atlas-save-facts { display:flex; justify-content:space-between; gap:12px; min-height:34px; padding:9px 20px 0; color:var(--color-ink-muted); font-size:12px; font-variant-numeric:tabular-nums; }
+.atlas-save-facts [role="status"] { color:var(--color-accent-text); }
+.atlas-save-problem { padding:6px 20px 8px; color:var(--color-warning-text); line-height:1.6; }
+.atlas-save-actions { display:flex; flex-wrap:wrap; gap:8px; padding:4px 20px 0; }
+.atlas-save-actions button { flex:1 1 130px; min-height:44px; border:1px solid var(--color-line); border-radius:6px; font-size:14px; font-weight:600; background:var(--color-paper); }
+.atlas-save-actions button[data-main="true"] { border-color:var(--color-accent); color:var(--color-accent-text); background:var(--color-accent-soft); }
+.atlas-save-actions button:disabled { opacity:.45; cursor:default; }
+.atlas-save-hint { padding:12px 20px 18px; color:var(--color-ink-muted); font-size:12px; line-height:1.7; }
+/* While a film is made the map is all there is to see, and this strip says how to stop. */
+.atlas-save[data-filming="true"] { width:fit-content; margin-bottom:16px; border-color:var(--color-accent); box-shadow:0 4px 18px rgb(37 55 46 / 20%); }
+.atlas-save[data-filming="true"]::backdrop { background:none; }
+.atlas-save-filming { display:flex; align-items:center; gap:16px; padding:6px 6px 6px 16px; font-variant-numeric:tabular-nums; }
+.atlas-save-filming p::before { content:""; display:inline-block; width:9px; height:9px; margin-right:10px; border-radius:50%; background:var(--color-warning); }
+.atlas-save-filming button { min-height:44px; padding-inline:16px; border:1px solid var(--color-line); border-radius:6px; }
+@media(max-height:560px) { .atlas-save-stage { height:42dvh; } .atlas-save-stage>* { max-height:calc(42dvh - 24px); } }
 /* The light map stands on dark ground, also while it is still loading. */
 .hud-map:not([data-world="off"]) { background:#061418; }
 /* deck.gl measures its tooltip from this box, which would otherwise lie below the map. */

@@ -1,7 +1,7 @@
 "use client";
 
 import { parseAsString, useQueryState } from "nuqs";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import IssueExplorer from "@/components/panels/IssueExplorer";
 import { DataAvailability, IssueAvailability } from "@/components/panels/DataAvailability";
@@ -20,6 +20,11 @@ import RegionPanel from "@/components/panels/RegionPanel";
 import Timeline from "@/components/panels/Timeline";
 import TopBar from "@/components/panels/TopBar";
 import { useScene } from "@/components/map/useScene";
+import type { Shoot } from "@/components/map/useShoot";
+import { useTurnover } from "@/components/panels/useTurnover";
+import SavePicture from "@/components/picture/SavePicture";
+import { changeText } from "@/lib/history/change";
+import { pictureCaption, type Drawn } from "@/lib/picture/caption";
 import { DataProvider, useData, useRetry } from "@/lib/data/DataProvider";
 import type { DataBundle } from "@/lib/data/types";
 import type { RegionCode } from "@/lib/geo/regions";
@@ -93,7 +98,7 @@ function DashboardInner({
   // `bundle` is the survey on screen. The education questions exist only for the newest one.
   const latestData = useLatestData();
   const latest = latestData.status === "ready" ? latestData.bundle : bundle;
-  const { years, year, error: historyError } = useYear();
+  const { years, year, fixedBecause, error: historyError } = useYear();
   const { scene } = useScene();
   const searchScope = issueId ?? "indicators";
   const [search, setSearch] = useState({
@@ -193,6 +198,21 @@ function DashboardInner({
     const absent = absentSchool(latest.schools.schools, history, highlightedSchoolId, year);
     return (absent && filterSchools([absent], { name, level, regionCode })[0]) || null;
   }, [mapSchools, highlightedSchoolId, history, issueModel, latest, year, name, level, regionCode]);
+  // ---- pictures of the map
+  const [saving, setSaving] = useState(false);
+  const [shoot, setShoot] = useState<Shoot | null>(null);
+  const [live, setLive] = useState(false);
+  const countsLights = scene === "light" && !issueId && mapMetric.kind !== "region" && !fixedBecause && mapMetric.unit === "명";
+  const turnover = useTurnover(indicatorId, regionCode, countsLights);
+  const captionOf = useCallback((drawn: Drawn, film: boolean) => {
+    const change = film ? [changeText(bundle, indicatorId, regionCode, years, year) ?? ""] : [];
+    if (film && drawn.world && countsLights) change.push(turnover ? `꺼진 빛 ${turnover.gone.toLocaleString("ko-KR")} · 켜진 빛 ${turnover.come.toLocaleString("ko-KR")}` : "");
+    return pictureCaption({
+      bundle, indicatorId, drawn, issue: issueModel, region: regionCode, compare: compareRegion, school: selectedSchool, level, name,
+      change,
+    });
+  }, [bundle, indicatorId, regionCode, years, year, issueModel, compareRegion, selectedSchool, level, name, turnover, countsLights]);
+
   const lookingForSchool = strangeSchool && !history && !historyError;
   useEffect(() => {
     if (highlightedSchoolId && !selectedSchool && !lookingForSchool)
@@ -509,7 +529,12 @@ function DashboardInner({
           <div className="atlas-map-toolbar">
             <h2>{indicatorId === "students_total" && !issueId ? "학생 분포" : mapMetric.title}</h2>
             <span className="atlas-map-unit">{mapMetric.kind === "region" ? "시군 단위" : "학교 단위"}</span>
-            <Timeline bundle={bundle} lights={scene === "light" && !issueId && mapMetric.kind !== "region"} />
+            <Timeline bundle={bundle} counts={turnover} held={saving} />
+            <button type="button" className="atlas-save-button" aria-label="지도 저장" title="지도를 그림이나 영상으로 저장" aria-haspopup="dialog"
+              disabled={!live || metricPending || !!unavailableReason} onClick={() => setSaving(true)}>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v7.5M4.8 6.6 8 9.8l3.2-3.2M2.5 13.5h11" /></svg>
+              <span>저장</span>
+            </button>
           </div>
           <div className="atlas-map-content">
           <MapShell
@@ -525,6 +550,8 @@ function DashboardInner({
             compareCode={compareRegion}
             emphasizeZero={zeroEntrants}
             schoolFocusNonce={schoolFocusNonce}
+            shoot={shoot}
+            onLive={setLive}
             issueModel={issueModel}
             schoolFacts={facts}
             statisticsVisible={
@@ -598,6 +625,7 @@ function DashboardInner({
           </div>
         </main>
       </div>
+      <SavePicture open={saving} onOpenChange={setSaving} onShoot={setShoot} captionOf={captionOf} />
       <div className="atlas-page-note"><span>{bundle.schools.referenceDate.stats} 기준 · {bundle.schools.source.stats.name}</span><span>개인 업무 참고용 / 교육청 공식 서비스 아님</span></div>
     </div>
   );

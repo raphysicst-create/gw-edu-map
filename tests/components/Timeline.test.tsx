@@ -1,9 +1,11 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { withNuqsTestingAdapter } from "nuqs/adapters/testing";
 import { afterEach, expect, it, vi } from "vitest";
 
 import Timeline from "@/components/panels/Timeline";
+import { useTurnover } from "@/components/panels/useTurnover";
 import { DataProvider, useData } from "@/lib/data/DataProvider";
 import { YearProvider } from "@/lib/history/YearProvider";
 import { useMapQuery } from "@/lib/state/urlState";
@@ -13,13 +15,16 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 function Screen({ lights = false }: { lights?: boolean }) {
   const data = useData();
-  const { setIndicator, setRegion } = useMapQuery();
+  const [held, setHeld] = useState(false);
+  const { indicatorId, regionCode, setIndicator, setRegion } = useMapQuery();
+  const counts = useTurnover(indicatorId, regionCode, lights);
   if (data.status !== "ready") return null;
   return <>
     <output data-testid="students">{data.bundle.indicators.students_total!.rows.find((row) => row.regionCode === "51000")!.value}</output>
     <button onClick={() => setIndicator("closed_schools")}>폐교</button>
     <button onClick={() => setRegion("51830")}>양양군</button>
-    <Timeline bundle={data.bundle} lights={lights} />
+    <button onClick={() => setHeld((now) => !now)}>저장 창</button>
+    <Timeline bundle={data.bundle} counts={counts} held={held} />
   </>;
 }
 async function open(searchParams = "", replace: Parameters<typeof serveData>[0] = {}, lights = false) {
@@ -109,6 +114,19 @@ it("stops playing when a survey is picked by hand", async () => {
   fireEvent.click(radio(2024));
   await pass(5000);
   expect(screen.getByTestId("students")).toHaveTextContent("140093");
+});
+
+it("stands still while the map is being saved, and does not start again by itself", async () => {
+  await openWithClock();
+  fireEvent.click(within(bar()).getByRole("button", { name: "2022년부터 재생" }));
+  await pass(100);
+  await pass(1500);
+  fireEvent.click(screen.getByText("저장 창"));
+  await pass(5000);
+  expect(screen.getByTestId("students")).toHaveTextContent("143844");
+  fireEvent.click(screen.getByText("저장 창"));
+  await pass(5000);
+  expect(screen.getByTestId("students")).toHaveTextContent("143844");
 });
 
 it("does not run ahead of data that is still loading", async () => {

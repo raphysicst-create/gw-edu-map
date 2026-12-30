@@ -3,25 +3,22 @@
 import { useEffect, useEffectEvent, useState, type KeyboardEvent } from "react";
 
 import type { DataBundle } from "@/lib/data/types";
-import { PROVINCE_CODE, regionName } from "@/lib/geo/regions";
+import { regionName } from "@/lib/geo/regions";
+import { changeText } from "@/lib/history/change";
 import { useYear } from "@/lib/history/YearProvider";
 import { indicatorById } from "@/lib/indicators/registry";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
 import { useMapQuery } from "@/lib/state/urlState";
-import { trend } from "@/lib/stats";
-import { formatChangeSince } from "@/lib/tooltipText";
-import { useTurnover } from "./useTurnover";
 
 /** Long enough to read the caption of one survey before the next one arrives. */
 const STEP_MS = 1400;
 
-/** Chooses which survey the whole screen shows, or plays through all of them. `lights`: the map draws a light for every person. */
-export default function Timeline({ bundle, lights = false }: { bundle: DataBundle; lights?: boolean }) {
+/** Chooses which survey the whole screen shows, or plays through all of them. `counts`: the lights that went out and came on. `held`: something else needs the years to stand still. */
+export default function Timeline({ bundle, counts = null, held = false }: { bundle: DataBundle; counts?: { gone: number; come: number } | null; held?: boolean }) {
   const { indicatorId, regionCode } = useMapQuery();
   const { years, year, pending, fixedBecause, error, setYear, retry, prepare } = useYear();
   const [playing, setPlaying] = useState(false);
-  if (playing && (fixedBecause || error)) setPlaying(false);
-  const counts = useTurnover(indicatorId, regionCode, lights && !fixedBecause);
+  if (playing && (fixedBecause || error || held)) setPlaying(false);
 
   const advance = useEffectEvent(() => {
     const next = years[years.indexOf(year) + 1];
@@ -42,9 +39,6 @@ export default function Timeline({ bundle, lights = false }: { bundle: DataBundl
   const last = years[years.length - 1];
   const chosen = pending ?? year;
   const start = chosen === last ? first : chosen;
-  const series = bundle.series[indicatorId];
-  const values = new Map(series ? trend(series, regionCode ?? PROVINCE_CODE).map((row) => [row.year, row.value]) : []);
-  const [then, now] = [values.get(first), values.get(year)];
 
   const pick = (next: number) => {
     setPlaying(false);
@@ -86,7 +80,7 @@ export default function Timeline({ bundle, lights = false }: { bundle: DataBundl
           : pending !== null ? <span>{pending}년 자료 불러오는 중…</span>
           : <>
             <span><span className="sr-only">{regionCode ? regionName(regionCode) : ACTIVE_PROFILE.province.shortName} {def.label} </span>
-              {year === first ? `${first}년부터 비교합니다` : then != null && now != null ? formatChangeSince(def, first, now - then) : ""}</span>
+              {changeText(bundle, indicatorId, regionCode, years, year)}</span>
             {counts && <span data-testid="light-turnover" title={`${first}년과 ${year}년 사이에 학교마다 줄고 늘어난 수를 따로 더한 값`}>
               꺼진 빛 <strong>{counts.gone.toLocaleString("ko-KR")}</strong> · 켜진 빛 <strong>{counts.come.toLocaleString("ko-KR")}</strong>
             </span>}

@@ -53,6 +53,7 @@ import WorldCanvas, { type WorldHandle } from "@/components/world/WorldCanvas";
 import { ZoomFade } from "@/components/world/ZoomFade";
 import { scenePitch } from "./scene";
 import { useScene } from "./useScene";
+import { useShoot, type Shoot } from "./useShoot";
 import {
   makeBasemapWashLayer,
   makeBasemapLayer,
@@ -201,6 +202,10 @@ export interface DeckMapProps {
   /** The chosen school, also in a survey it is not part of. Without it the map looks among the schools of the bundle. */
   selectedSchool?: School | null;
   schoolFocusNonce?: number;
+  /** Set while a picture or a film of the map is taken. */
+  shoot?: Shoot | null;
+  /** Whether there is a map that can be drawn. */
+  onLive?: (live: boolean) => void;
   statisticsVisible?: boolean;
   interactionBlocked?: boolean;
   indicatorId: string;
@@ -225,6 +230,8 @@ export default function DeckMap({
   schools,
   selectedSchool: chosenSchool,
   schoolFocusNonce = 0,
+  shoot = null,
+  onLive,
   statisticsVisible = false,
   interactionBlocked = false,
   issueModel = null,
@@ -873,7 +880,8 @@ export default function DeckMap({
   ]);
 
   const [basemapStatus, setBasemapStatus] = useState<BasemapStatus>("loading");
-  const basemapOn = basemap !== "off";
+  // A picture leaves the app, and the road map is not ours to pass on.
+  const posing = shoot !== null, basemapOn = basemap !== "off" && !posing;
   const geographyLayer = useMemo(() => makeGeographyLayer(bundle.regions), [bundle.regions]);
   const basemapLayer = useMemo(
     () => basemap === "off" ? null : VWORLD_KEY
@@ -905,8 +913,8 @@ export default function DeckMap({
     const layerList: LayersList = [
       // Copies: deck.gl cannot take back a layer object it has removed, and the light map removes both.
       lightOn ? null : geographyLayer.clone({}),
-      !lightOn ? basemapLayer?.clone({}) ?? null : zoom >= TILES_FROM ? basemapLayer?.clone({ extensions: STREET_FADE, tintColor: NIGHT_TINT } as object) ?? null : null,
-      !lightOn && VWORLD_KEY && basemapLayer && basemap !== "off" ? makeBasemapWashLayer(basemap) : null,
+      !lightOn ? basemapLayer?.clone({ visible: !posing }) ?? null : zoom >= TILES_FROM ? basemapLayer?.clone({ visible: !posing, extensions: STREET_FADE, tintColor: NIGHT_TINT } as object) ?? null : null,
+      !lightOn && VWORLD_KEY && basemapLayer && basemap !== "off" && basemapOn ? makeBasemapWashLayer(basemap) : null,
       makeFlatRegionsLayer(
         bundle.regions,
         selectedCode,
@@ -1058,7 +1066,7 @@ export default function DeckMap({
     labels,
     labelTextOf,
     priorityOf,
-    lightOn, raised, street, foot,
+    lightOn, raised, street, foot, posing,
   ]);
 
   // Fires every frame. The first frame after the initial view state is
@@ -1151,6 +1159,18 @@ export default function DeckMap({
     }
   }, []);
 
+  // ---- pictures
+  const handOver = useShoot({
+    shoot, deckRef, worldRef,
+    drawn: { metric: metricModel, density: densityVisible, world: lightOn },
+    ready: fontReady && (!lightOn || world.backend !== null),
+  });
+  const handleRendered = useCallback(() => { handleAfterRender(); handOver(); }, [handleAfterRender, handOver]);
+  useEffect(() => {
+    onLive?.(!contextLost);
+    return () => onLive?.(false);
+  }, [onLive, contextLost]);
+
   return (
     <div className="atlas-deck-layout">
     <div
@@ -1212,6 +1232,7 @@ export default function DeckMap({
           mobile={mobile}
           reduceMotion={reduceMotion}
           roads={roads}
+          posing={shoot}
           viewport={currentViewport}
           redraw={redraw}
           onReady={world.onReady}
@@ -1230,7 +1251,7 @@ export default function DeckMap({
           getCursor={getCursor}
           style={BETWEEN}
           onBeforeRender={handleBeforeRender}
-          onAfterRender={handleAfterRender}
+          onAfterRender={handleRendered}
           onClick={handleDeckClick}
           onViewStateChange={handleViewStateChange}
           onDeviceInitialized={(device) => setHeatmapSupported(supportsDensity(device))}
@@ -1240,7 +1261,7 @@ export default function DeckMap({
           // devicePixelRatio straight through supersamples on an already-high-DPR
           // screen. `Math.min(..., 1.5)` caps render resolution without ever
           // exceeding the device's native pixel ratio.
-          useDevicePixels={Math.min(
+          useDevicePixels={shoot?.ratio ?? Math.min(
             window.devicePixelRatio || 1,
             mobile ? 1 : 1.5,
           )}

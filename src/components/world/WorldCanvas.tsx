@@ -33,6 +33,8 @@ export default function WorldCanvas(props: {
   webglOnly: boolean;
   mobile: boolean;
   reduceMotion: boolean;
+  /** Set while a picture is taken: pixels for every pixel of the page. */
+  posing: { ratio: number } | null;
   /** Whether a road map takes over from the land when zoomed in. */
   roads: boolean;
   viewport: () => MapViewport | undefined;
@@ -66,8 +68,8 @@ export default function WorldCanvas(props: {
     let drawnAt: CSSNumberish | null = null;
     /** Fetches the finer picture of the land, once, for who looks closer. Without it the land stays as it is. */
     const refine = () => {
-      const { roads } = latest.current, viewport = latest.current.viewport();
-      if (refined || !viewport || !wantsFineLand(viewport.zoom, roads)) return;
+      const { posing, roads } = latest.current, viewport = latest.current.viewport();
+      if (refined || posing || !viewport || !wantsFineLand(viewport.zoom, roads)) return;
       refined = true;
       made!.refine().then(() => {
         if (dropped) return;
@@ -77,7 +79,7 @@ export default function WorldCanvas(props: {
     };
     const draw = (viewport: MapViewport) => {
       if (!made) return;
-      const { roads } = latest.current, over = roads && viewport.zoom >= STREET_FROM, ratio = pace.ratio;
+      const { roads, posing } = latest.current, over = roads && viewport.zoom >= STREET_FROM, ratio = posing?.ratio ?? pace.ratio;
       // Under the map while it carries the land; laid over it as pure light once the road map comes in.
       element.style.zIndex = over ? "1" : "";
       element.style.mixBlendMode = over ? "screen" : "";
@@ -92,7 +94,9 @@ export default function WorldCanvas(props: {
     };
     const step = (now: number) => {
       frame = 0;
-      pace.frame(now);
+      // Taking a picture costs time of its own, which says nothing about the device.
+      if (latest.current.posing) pace.pause();
+      else pace.frame(now);
       // A moving camera has drawn this frame already.
       if (drawnAt !== document.timeline.currentTime) latest.current.redraw();
       if (!moving.current) pace.pause();
