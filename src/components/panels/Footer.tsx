@@ -19,12 +19,10 @@ export interface FooterProps {
  */
 export default function Footer({ manifest }: FooterProps) {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line px-4 py-1.5 text-[10px] text-ink-muted">
+    <div className="flex flex-wrap items-start gap-x-5 gap-y-2 border-t border-line px-5 py-4 text-xs leading-relaxed text-ink-muted">
       {manifest.sources.map((source) => (
-        // Fix round 2, finding 10 — `source.name` isn't guaranteed unique
-        // (two different sources could coincidentally share a display
-        // name); `source.url` is each pipeline source's actual identity.
-        <span key={source.url} className="flex items-center gap-1" data-testid="footer-source">
+        // Annual KESS datasets share a landing URL; keep year-specific entries distinct.
+        <span key={`${source.url}|${source.referenceDate}|${source.name}`} className="flex flex-wrap items-baseline gap-x-1.5" data-testid="footer-source">
           <a
             href={source.url}
             target="_blank"

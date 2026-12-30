@@ -14,17 +14,17 @@ test("교육문제에서 지정 현황·관련 학교·URL을 함께 탐색하�
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("/?view=schools");
   await openPanel(page);
   await ready(page);
-  await expect(page.getByRole("tab", { name: "학교 탐색" })).toHaveAttribute(
-    "aria-selected",
+  await expect(page.getByRole("button", { name: "학교 탐색" })).toHaveAttribute(
+    "aria-pressed",
     "true",
   );
   await page
     .getByRole("searchbox", { name: "학교명 검색" })
     .fill("강원테스트초등학교");
-  await page.getByRole("tab", { name: "교육문제", exact: true }).click();
+  await page.getByRole("button", { name: "교육문제", exact: true }).click();
   await page
     .getByRole("button", { name: new RegExp(question.replace("?", "")) })
     .click();
@@ -164,11 +164,11 @@ test("교육문제 자료 실패는 기존 검색에 영향을 주지 않고 재
   await expect(
     page.getByRole("tabpanel", { name: "교육문제" }).getByRole("alert"),
   ).toContainText("education-issues.json (HTTP 503)");
-  await page.getByRole("tab", { name: "학교 탐색" }).click();
+  await page.getByRole("button", { name: "학교 탐색" }).click();
   await expect(
     page.getByRole("searchbox", { name: "학교명 검색" }),
   ).toBeVisible();
-  await page.getByRole("tab", { name: "교육문제", exact: true }).click();
+  await page.getByRole("button", { name: "교육문제", exact: true }).click();
   fail = false;
   await page.getByRole("button", { name: "다시 시도", exact: true }).click();
   await expect(
@@ -191,8 +191,8 @@ test("모바일에서 질문·학교 선택 후 정보 패널을 다시 열어�
   await expect(page.getByRole("button", { name: /학교 정보 보기/ })).toHaveCount(0);
   await page.getByRole("button", { name: "학교·통계", exact: true }).click();
   await expect(
-    page.getByRole("tab", { name: "교육문제", exact: true }),
-  ).toHaveAttribute("aria-selected", "true");
+    page.getByRole("button", { name: "교육문제", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth > innerWidth,
@@ -222,9 +222,9 @@ test("알 수 없는 질문은 목록, 다른 주제 지표는 기본 지표로 
 for (const [id, count] of [
   ["basic-learning", "18곳"],
   ["reading", "18곳"],
-  ["care", "수록 7곳 · 지역 확인 7곳"],
+  ["care", "56곳"],
   ["wellbeing", "18곳"],
-  ["career", "18개 지역"],
+  ["career", "18곳"],
   ["ai-education", "18개교"],
 ] as const) {
   test(`${id} 공식 자원·시군 지도를 연다`, async ({ page }) => {
@@ -237,17 +237,17 @@ for (const [id, count] of [
   });
 }
 
-test("지역아동센터 수록 범위와 지도 점을 구분해 표시한다", async ({ page }) => {
-  await page.goto("/?view=issues&issue=care&issueMetric=care-centers");
+test("다함께돌봄센터의 합성 전체 명단과 공식 좌표가 있는 점을 표시한다", async ({ page }) => {
+  await page.goto("/?view=issues&issue=care&issueMetric=together-care-centers");
   await openPanel(page);
   await ready(page);
-  await expect(page.getByText("강원 수록 154곳 · 7개 시군 자료", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("강원 전체 56곳", { exact: true }).first()).toBeVisible();
   const points = await page.evaluate(() => {
     const layer = window.__jbmap!.deck.props.layers?.flat().find(
       (value) => value && typeof value === "object" && "id" in value && value.id === "issue-resources",
     );
     return layer && "props" in layer ? (layer.props.data as unknown[]).length : -1;
   });
-  expect(points).toBe(154);
-  await expect(page.getByRole("region", { name: "교육문제 시군 비교" })).toContainText("자료 없음");
+  expect(points).toBe(56);
+  await expect(page.getByRole("region", { name: "교육 자원 목록" }).getByRole("link", { name: "공식 위치 출처" }).first()).toBeVisible();
 });

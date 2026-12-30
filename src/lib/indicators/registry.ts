@@ -144,7 +144,7 @@ export const INDICATORS: IndicatorDef[] = [
     format: (v) => formatDecimal(v, 1),
     source: GWE_SOURCE,
     aggregate: { kind: "ratio", numerator: "classrooms", denominator: "isMain" },
-    description: "본교 1개교당 평균 교실수로, 시설 규모를 나타냅니다.",
+    description: "본교에 기록된 일반·교과·특별·수준별·기타 교실수 합계를 본교 수로 나눈 값입니다. 분교 행은 분자·분모에서 제외합니다.",
   },
   {
     id: "small_schools",

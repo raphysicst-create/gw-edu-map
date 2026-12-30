@@ -11,19 +11,11 @@ import {
   useState,
   type CSSProperties,
 } from "react";
-import { parseAsStringLiteral, useQueryState } from "nuqs";
 import {
   schoolChartMetric,
-  chartMaximum,
-  chartHeight,
   chartValueText,
 } from "@/lib/schools/chart";
-import { makeSchoolChartLayer } from "./layers/schoolChartLayer";
-import {
-  makeDensityLayer,
-  makeSpecialSchoolLayer,
-  supportsDensity,
-} from "./layers/metricLayers";
+import { makeDensityLayer, makeSpecialSchoolLayer, supportsDensity } from "./layers/metricLayers";
 import MetricLegend from "@/components/panels/MetricLegend";
 import { buildMapMetric, type MapMetricSpec } from "@/lib/mapMetrics";
 import DeckGL from "@deck.gl/react";
@@ -37,7 +29,7 @@ import type {
   ViewStateChangeParameters,
   Viewport,
 } from "@deck.gl/core";
-import { DarkGlassTheme, ResetViewWidget, ZoomWidget } from "@deck.gl/widgets";
+import { LightTheme, ResetViewWidget, ZoomWidget } from "@deck.gl/widgets";
 import "@deck.gl/widgets/stylesheet.css";
 
 import {
@@ -52,12 +44,13 @@ import type { School } from "@/lib/schools/types";
 import { readEmdPref, writeEmdPref } from "@/components/map/emdPref";
 import { readBasemapPref, writeBasemapPref } from "@/components/map/basemapPref";
 import { CONTROLLER, VIEW_LIMITS } from "@/components/map/camera";
-import { makeBuildingLayer } from "./layers/buildingLayer";
-import { buildingsActive, scenePitch } from "./scene";
+import { scenePitch } from "./scene";
 import { useScene } from "./useScene";
 import {
   makeBasemapWashLayer,
   makeBasemapLayer,
+  makeOpenStreetMapLayer,
+  type BasemapStatus,
 } from "@/components/map/layers/basemapLayer";
 import { makeEmdBoundaryLayer } from "@/components/map/layers/emdLayer";
 import { makeRegionLabelLayer } from "@/components/map/layers/labelLayer";
@@ -93,10 +86,9 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 import {
   makeFlatRegionsLayer,
   makeFlatSchoolsLayer,
+  makeGeographyLayer,
 } from "@/components/map/layers/flatMapLayers";
 
-/** School names appear at neighbourhood scale, independently of region selection. */
-const SCHOOL_LABEL_MIN_ZOOM = 15;
 /** onViewStateChange 스로틀 간격(ms). */
 const ZOOM_THROTTLE_MS = 100;
 
@@ -161,14 +153,14 @@ function nameOf(code: string): string {
 const VIEW = new MapView();
 
 // 추가 요구 #4: 16px margin (deck.gl/widgets' own default is 12px);
-// DarkGlassTheme keeps the 전체보기/줌 buttons consistent with the HUD panels.
+// The light widget theme matches the paper atlas panels.
 // A MODULE constant,
 // not an inline object literal inside the component — Task 6, Section C.3
 // ("widgetThemeStyle 등 매 렌더 새 객체를 모듈 상수로"): an inline literal would be
 // a NEW object reference every render, pointlessly changing the wrapper
 // div's `style` prop identity every time.
 const WIDGET_THEME_STYLE: CSSProperties = {
-  ...DarkGlassTheme,
+  ...LightTheme,
   "--widget-margin": "16px",
   "--button-size": "46px",
   "--button-corner-radius": `${HUD_THEME.radius}px`,
@@ -176,7 +168,7 @@ const WIDGET_THEME_STYLE: CSSProperties = {
   "--button-stroke": HUD_THEME.border,
   "--button-icon-idle": THEME.inkMuted,
   "--button-icon-hover": THEME.accent,
-  "--button-shadow": "0 0 18px rgba(67,207,224,.08)",
+  "--button-shadow": "0 2px 8px rgba(37,55,46,.06)",
 } as CSSProperties;
 
 export interface DeckMapProps {
@@ -219,13 +211,7 @@ export default function DeckMap({
   emphasizeZero = false,
 }: DeckMapProps) {
   const bundle = useBundle();
-  const [schoolChart, setSchoolChart] = useQueryState(
-    "schoolChart",
-    parseAsStringLiteral(["auto", "columns", "dots"] as const)
-      .withDefault("auto")
-      .withOptions({ history: "push", shallow: true }),
-  );
-  const { scene, setScene, enabled: buildingsEnabled } = useScene();
+  const { scene } = useScene();
   const [mobile, setMobile] = useState(
     () => window.matchMedia("(max-width: 767px)").matches,
   );
@@ -235,29 +221,6 @@ export default function DeckMap({
     media.addEventListener("change", update);
     return () => media.removeEventListener("change", update);
   }, []);
-  const [buildingErrors, setBuildingErrors] = useState<Set<string>>(
-    () => new Set(),
-  );
-  const [buildingFetchedAt, setBuildingFetchedAt] = useState<string | null>(
-    null,
-  );
-  const [buildingRetry, setBuildingRetry] = useState(0);
-  const onBuildingStatus = useCallback(
-    (id: string, error: boolean, fetchedAt?: string) => {
-      queueMicrotask(() => {
-        setBuildingErrors((old) => {
-          if (old.has(id) === error) return old;
-          const next = new Set(old);
-          if (error) next.add(id);
-          else next.delete(id);
-          return next;
-        });
-        if (fetchedAt) setBuildingFetchedAt(fetchedAt);
-      });
-    },
-    [],
-  );
-  const [showSchoolNames, setShowSchoolNames] = useState(true);
   const [settings, setSettings] = useState({ schoolId: highlightedSchoolId, open: false });
   const settingsOpen = settings.schoolId === highlightedSchoolId && settings.open;
   const setSettingsOpen = useCallback((open: boolean) => setSettings({ schoolId: highlightedSchoolId, open }), [highlightedSchoolId]);
@@ -294,7 +257,7 @@ export default function DeckMap({
   const { overview, cameraViewState, reselect, rememberViewState } = useCamera(
     containerRef,
     bundle.regions,
-    selectedCode,
+    mapMetric?.kind === "region" && !selectedSchool ? null : selectedCode,
     reduceMotion,
     selectedSchool,
     schoolFocusNonce,
@@ -359,14 +322,7 @@ export default function DeckMap({
     fontReadyRef.current = fontReady;
   }, [fontReady]);
 
-  // Task 4B: current zoom, throttled to ZOOM_THROTTLE_MS via onViewStateChange
-  // below — this is the ONLY thing zoom is tracked for (deciding whether
-  // 학교명 라벨 should render, SCHOOL_LABEL_MIN_ZOOM). Not routed through
-  // cameraViewState/`initialViewState` — DeckGL's view stays uncontrolled;
-  // this is a passive read of whatever zoom the user's own pan/scroll
-  // produced. Starts at the overview's minZoom (labels are never visible at
-  // that zoom anyway) rather than undefined, so the very first render
-  // already has a defined, safely-below-threshold value.
+  // Track zoom for administrative boundaries while keeping the camera uncontrolled.
   const [zoom, setZoom] = useState<number>(VIEW_LIMITS.minZoom);
   const lastZoomUpdateRef = useRef(0);
   const handleViewStateChange = useCallback(
@@ -463,6 +419,7 @@ export default function DeckMap({
   const labelTextOf = useCallback(
     (code: string): string => {
       const name = nameOf(code);
+      if (code !== selectedCode && zoom < 9) return name;
       if (issueModel)
         return `${name}\n${issueModel.regions.find((row) => row.code === code)?.text ?? "자료 없음"}`;
       if (!statisticsVisible) return name;
@@ -470,7 +427,7 @@ export default function DeckMap({
       if (value === null || value === undefined) return `${name}\n자료 없음`;
       return `${name}\n${def.format(value)}`;
     },
-    [map, def, statisticsVisible, issueModel],
+    [map, def, statisticsVisible, issueModel, selectedCode, zoom],
   );
 
   // Tooltip line assembly (name / value / rank / vsProvince delta) lives in
@@ -527,35 +484,13 @@ export default function DeckMap({
       mapMetric ?? buildMapMetric(bundle, indicatorId, issueModel, schoolFacts),
     [mapMetric, bundle, indicatorId, issueModel, schoolFacts],
   );
-  const densityVisible =
-    schoolChart === "auto" &&
-    metricModel.kind === "density" &&
-    zoom < 13 &&
-    heatmapSupported;
+  const densityRequested = indicatorId === "students_total" && !issueModel && zoom < 13;
+  const densityVisible = densityRequested && heatmapSupported;
   const chartMetric = useMemo(
     () => schoolChartMetric(indicatorId, issueModel?.metric, schoolFacts),
     [indicatorId, issueModel, schoolFacts],
   );
-  const chartMax = useMemo(
-    () => (chartMetric ? chartMaximum(bundle.schools.schools, chartMetric) : 0),
-    [bundle.schools, chartMetric],
-  );
-  const columnsVisible =
-    scene === "city" && schoolChart === "columns" && chartMetric !== null;
-  const heightOfSchool = useCallback(
-    (school: School) =>
-      columnsVisible && chartMetric
-        ? chartHeight(
-            chartMetric.value(school),
-            chartMax,
-            zoom,
-            chartMetric.heightMode,
-          )
-        : 0,
-    [columnsVisible, chartMetric, chartMax, zoom],
-  );
-  const schoolLabelsVisible =
-    showSchoolNames && (zoom >= SCHOOL_LABEL_MIN_ZOOM || !!highlightedSchoolId);
+  const schoolLabelsVisible = !!highlightedSchoolId;
   const schoolHudLabel = useCallback(
     (school: School) => `${school.name}\n학생 ${school.students === null ? "자료 없음" : `${school.students.toLocaleString("ko-KR")}명`}`,
     [],
@@ -580,8 +515,9 @@ export default function DeckMap({
   }, [mobile, positionedSchools]);
 
   const visibleLabels = useMemo(() => {
+    const selectedSchools = positionedSchools.filter((school) => school.id === highlightedSchoolId);
     if (!labelViewport || !fontReady)
-      return { schools: positionedSchools, regions: labels };
+      return { schools: selectedSchools, regions: labels };
     type Entry =
       | { kind: "school"; value: (typeof positionedSchools)[number] }
       | { kind: "region"; value: (typeof labels)[number] };
@@ -590,21 +526,17 @@ export default function DeckMap({
       position: value.position,
       text: labelTextOf(value.code),
       size: 14,
+      padding: 2,
       priority: value.code === selectedCode ? 900 : 800,
     }));
     if (schoolLabelsVisible)
-      for (const value of positionedSchools.filter(
-        (s) => zoom >= SCHOOL_LABEL_MIN_ZOOM || s.id === highlightedSchoolId,
-      ))
+      for (const value of selectedSchools)
         candidates.push({
           value: { kind: "school", value },
-          position: [value.lng, value.lat, heightOfSchool(value)],
+          position: [value.lng, value.lat, 0],
           text: schoolHudLabel(value),
           size: 11,
-          priority:
-            value.id === highlightedSchoolId
-              ? 1000
-              : Math.min(700, (value.students ?? 0) / 10),
+          priority: 1000,
         });
     const context = document.createElement("canvas").getContext("2d");
     const placed = declutterLabels(candidates, labelViewport, (text, size) => {
@@ -631,8 +563,6 @@ export default function DeckMap({
     highlightedSchoolId,
     schoolLabelsVisible,
     schoolHudLabel,
-    zoom,
-    heightOfSchool,
   ]);
 
   const getRegionTooltip = useMemo(() => makeTooltip(linesOf), [linesOf]);
@@ -689,7 +619,7 @@ export default function DeckMap({
       // tap lands a few pixels outside the dot, deck.gl reports the polygon
       // and reselecting that region flies the camera back to its overview.
       // Give the visible school point a forgiving hit area first.
-      if (info && (selectedCode !== null || schoolChart !== "auto")) {
+      if (info) {
         const schoolId = nearbySchoolId(info.x, info.y, info.viewport);
         if (schoolId) {
           handleSchoolClick(schoolId);
@@ -708,7 +638,7 @@ export default function DeckMap({
         onSelect(code);
       }
     },
-    [selectedCode, onSelect, reselect, schoolChart, nearbySchoolId, handleSchoolClick],
+    [selectedCode, onSelect, reselect, nearbySchoolId, handleSchoolClick],
   );
 
   // Mirrored into a ref (same reasoning/pattern as fontReadyRef above) so
@@ -746,14 +676,12 @@ export default function DeckMap({
         t: performance.now(),
       });
       if (!info.picked) {
-        const schoolId = (selectedCode !== null || schoolChart !== "auto")
-          ? nearbySchoolId(info.x, info.y, info.viewport)
-          : null;
+        const schoolId = nearbySchoolId(info.x, info.y, info.viewport);
         if (schoolId) handleSchoolClick(schoolId);
         else if (selectedCode !== null) onSelect(null);
       }
     },
-    [selectedCode, onSelect, nearbySchoolId, handleSchoolClick, schoolChart],
+    [selectedCode, onSelect, nearbySchoolId, handleSchoolClick],
   );
 
   // Task 6, "현재 코드 상태" — ←/→/Enter cycling + document-level
@@ -812,16 +740,19 @@ export default function DeckMap({
 
   const overlayItems = useMemo<MapOverlayItem[]>(() => {
     const items: MapOverlayItem[] = [];
-    if (VWORLD_KEY) items.push({
+    items.push({
       kind: "segmented",
       id: "basemap",
       label: "배경 지도",
-      value: basemap,
-      options: [
+      value: VWORLD_KEY || basemap === "off" ? basemap : "base",
+      options: VWORLD_KEY ? [
         { value: "night", label: "야간" },
         { value: "satellite", label: "위성" },
         { value: "base", label: "일반" },
         { value: "off", label: "끄기" },
+      ] : [
+        { value: "base", label: "일반 지도" },
+        { value: "off", label: "경계만" },
       ],
       onChange: (value) => {
         const next = value as typeof basemap;
@@ -829,60 +760,27 @@ export default function DeckMap({
         writeBasemapPref(next);
       },
     });
-    if (buildingsEnabled)
-      items.push({
-        kind: "segmented",
-        id: "scene",
-        label: "지도 표현",
-        value: scene,
-        options: [
-          { value: "city", label: "입체 현황판" },
-          { value: "flat", label: "평면" },
-        ],
-        onChange: (value) => setScene(value as "city" | "flat"),
-      });
-    items.push({
-      kind: "segmented",
-      id: "school-chart",
-      label: "학교 표현",
-      value: schoolChart,
-      options: [
-        { value: "auto", label: "자동" },
-        { value: "columns", label: "원통" },
-        { value: "dots", label: "점" },
-      ],
-      onChange: (value) => {
-        void setSchoolChart(value as "auto" | "columns" | "dots");
-      },
-    });
-    items.push({
-      id: "school-names",
-      label: "학교명",
-      pressed: showSchoolNames,
-      onToggle: () => setShowSchoolNames((value) => !value),
-    });
     items.push({
       id: "emd",
       label: "읍면동 경계",
+      title: "시군을 선택하고 확대하면 읍면동 경계를 표시합니다",
       pressed: emdEnabled,
       onToggle: handleEmdToggle,
     });
     return items;
   }, [
-    showSchoolNames,
     emdEnabled,
     handleEmdToggle,
-    scene,
-    setScene,
-    buildingsEnabled,
-    schoolChart,
-    setSchoolChart,
     basemap,
   ]);
 
-  const basemapOn = !!VWORLD_KEY && basemap !== "off";
+  const [basemapStatus, setBasemapStatus] = useState<BasemapStatus>("loading");
+  const basemapOn = basemap !== "off";
+  const geographyLayer = useMemo(() => makeGeographyLayer(bundle.regions), [bundle.regions]);
   const basemapLayer = useMemo(
-    () => (VWORLD_KEY && basemap !== "off" ? makeBasemapLayer(VWORLD_KEY, basemap) : null),
+    () => basemap === "off" ? null : VWORLD_KEY
+      ? makeBasemapLayer(VWORLD_KEY, basemap)
+      : makeOpenStreetMapLayer(setBasemapStatus),
     [basemap],
   );
 
@@ -891,25 +789,12 @@ export default function DeckMap({
   // zero-console-error assertions) — null the rest of the time.
   const { data: emdFc, error: emdError, retry: retryEmd } = useEmdBoundaries(selectedCode, emdEnabled, bundle.manifest);
 
-  const buildingsVisible =
-    GANGWON_EXTERNAL_MAPS.buildings && buildingsEnabled && buildingsActive(scene, zoom, mobile);
-  const buildingLayer = useMemo(
-    () =>
-      buildingsVisible
-        ? makeBuildingLayer({
-            mobile,
-            issueActive: !!issueModel,
-            retry: buildingRetry,
-            onStatus: onBuildingStatus,
-          })
-        : null,
-    [buildingsVisible, mobile, issueModel, buildingRetry, onBuildingStatus],
-  );
   const layers = useMemo<LayersList>(() => {
     const transitionDuration = 0;
     const layerList: LayersList = [
+      geographyLayer,
       basemapLayer,
-      basemapLayer && basemap !== "off" ? makeBasemapWashLayer(basemap) : null,
+      VWORLD_KEY && basemapLayer && basemap !== "off" ? makeBasemapWashLayer(basemap) : null,
       makeFlatRegionsLayer(
         bundle.regions,
         selectedCode,
@@ -918,54 +803,22 @@ export default function DeckMap({
       ).clone({
         getFillColor: (f) =>
           (metricModel.kind === "region" || metricModel.regionOverlay)
-            ? metricModel.regionColor(f.properties.code)
+            ? [...metricModel.regionColor(f.properties.code).slice(0, 3), basemapOn ? 165 : 255] as [number, number, number, number]
             : [255, 255, 255, 0],
-        getLineColor: (f) => f.properties.code === selectedCode ? [131,230,239,255] : f.properties.code === compareCode ? [176,185,255,255] : [104,144,172,190],
+        getLineColor: (f) => f.properties.code === selectedCode ? [37,99,79,255] : f.properties.code === compareCode ? [150,95,61,255] : [91,119,101,230],
         getLineWidth: (f) => f.properties.code === selectedCode || f.properties.code === compareCode ? 3 : 1,
         updateTriggers: {
-          getFillColor: [metricModel],
+          getFillColor: [metricModel, basemapOn],
           getLineColor: [selectedCode, compareCode],
           getLineWidth: [selectedCode, compareCode],
         },
       }),
-      densityVisible
-        ? makeDensityLayer(positionedSchools, metricModel, mobile)
-        : null,
-      buildingLayer,
-      buildingLayer
-        ? makeFlatRegionsLayer(
-            bundle.regions,
-            selectedCode,
-            handleRegionClick,
-          ).clone({
-            id: "region-boundaries",
-            filled: false,
-            getLineColor: (f) => f.properties.code === selectedCode ? [131,230,239,255] : f.properties.code === compareCode ? [176,185,255,255] : [104,144,172,190],
-            getLineWidth: (f) => f.properties.code === selectedCode || f.properties.code === compareCode ? 3 : 1,
-            updateTriggers: { getLineColor: [selectedCode, compareCode], getLineWidth: [selectedCode, compareCode] },
-            pickable: false,
-            parameters: { depthCompare: "always", depthWriteEnabled: false },
-          })
-        : null,
-      emdEnabled && selectedCode && emdFc
+      densityVisible ? makeDensityLayer(positionedSchools, metricModel, mobile) : null,
+      emdEnabled && selectedCode && zoom >= 9 && emdFc
         ? makeEmdBoundaryLayer(emdFc, {
             elevation: 1,
             triggerKey: indicatorId,
             transitionDuration,
-          })
-        : null,
-      columnsVisible
-        ? makeSchoolChartLayer(
-            positionedSchools,
-            heightOfSchool,
-            highlightedSchoolId,
-            handleSchoolClick,
-          ).clone({
-            getFillColor: metricModel.color,
-            updateTriggers: {
-              getElevation: [heightOfSchool],
-              getFillColor: [metricModel],
-            },
           })
         : null,
       makeFlatSchoolsLayer(
@@ -979,26 +832,12 @@ export default function DeckMap({
           const c = metricModel.color(s);
           return issueModel && selectedCode && s.regionCode !== selectedCode && s.regionCode !== compareCode ? [c[0],c[1],c[2],65] : c;
         },
-        getLineColor: (s) => s.id === highlightedSchoolId ? [131,230,239,255] : emphasizeZero && issueModel?.metric === "decline-small" && schoolFacts?.schools[s.id]?.entrants === 0 ? [242,140,98,255] : [8,20,33,255],
+        getLineColor: (s) => s.id === highlightedSchoolId ? [37,99,79,255] : emphasizeZero && issueModel?.metric === "decline-small" && schoolFacts?.schools[s.id]?.entrants === 0 ? [168,97,57,255] : [250,249,245,255],
         getLineWidth: (s) => s.id === highlightedSchoolId || (emphasizeZero && issueModel?.metric === "decline-small" && schoolFacts?.schools[s.id]?.entrants === 0) ? 3 : 1.5,
-        getRadius:
-          schoolChart === "auto" &&
-          !densityVisible &&
-          (metricModel.kind === "density" || metricModel.proportional)
-            ? (s) =>
-                Math.max(
-                  5,
-                  18 *
-                    Math.sqrt(
-                      (metricModel.value(s) ?? 0) /
-                        Math.max(1, metricModel.maximum),
-                    ),
-                )
-            : 5,
-        radiusMaxPixels: 18,
+        getRadius: 5,
+        radiusMaxPixels: 5,
         updateTriggers: {
           getFillColor: [metricModel, selectedCode, compareCode, issueModel],
-          getRadius: [metricModel, schoolChart, densityVisible],
           getLineColor: [highlightedSchoolId, emphasizeZero, issueModel, schoolFacts],
           getLineWidth: [highlightedSchoolId, emphasizeZero, issueModel, schoolFacts],
         },
@@ -1019,8 +858,8 @@ export default function DeckMap({
             getPosition: (resource) => [resource.lng!, resource.lat!],
             getRadius: 6,
             radiusUnits: "pixels",
-            getFillColor: [67, 207, 224, 225],
-            getLineColor: [8, 20, 33, 255],
+            getFillColor: [53, 114, 85, 225],
+            getLineColor: [250, 249, 245, 255],
             lineWidthUnits: "pixels",
             getLineWidth: 2,
             stroked: true,
@@ -1046,13 +885,6 @@ export default function DeckMap({
           characterSet,
           triggerKey: indicatorId,
           transitionDuration,
-        }).clone({
-          getPosition: (school) => [
-            school.lng,
-            school.lat,
-            heightOfSchool(school),
-          ],
-          updateTriggers: { getPosition: [heightOfSchool] },
         }),
         makeRegionLabelLayer(visibleLabels.regions, {
           collisionEnabled: false,
@@ -1064,21 +896,28 @@ export default function DeckMap({
           selectedCode,
           priorityOf,
           transitionDuration,
+        }).clone({
+          getColor: (item) => {
+            const color = metricModel.regionColor(item.code);
+            const dark = !basemapOn && (metricModel.kind === "region" || metricModel.regionOverlay) && color[0] * .299 + color[1] * .587 + color[2] * .114 < 145;
+            return dark ? [253,252,248,255] : [37,55,46,255];
+          },
+          outlineColor: [253,252,248,100],
+          updateTriggers: { getColor: [metricModel, basemapOn] },
         }),
       );
     }
     return layerList;
   }, [
+    geographyLayer,
     basemapLayer,
     basemap,
+    zoom,
     metricModel,
+    basemapOn,
     compareCode, emphasizeZero, schoolFacts,
     densityVisible,
     mobile,
-    schoolChart,
-    columnsVisible,
-    heightOfSchool,
-    buildingLayer,
     issueModel,
     bundle.regions,
     selectedCode,
@@ -1190,6 +1029,7 @@ export default function DeckMap({
   }, []);
 
   return (
+    <div className="atlas-deck-layout">
     <div
       id="school-map"
       ref={containerRef}
@@ -1212,16 +1052,13 @@ export default function DeckMap({
         pointerDownRef.current = null;
         if (!start || start.id !== event.pointerId || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) return;
         if (!(event.target instanceof HTMLCanvasElement) || event.target.id !== "deckgl-overlay") return;
-        // At the province overview, school dots are densely packed. Keep the
-        // region surface clickable there and reserve the forgiving radius for
-        // a region close-up or an explicit dots/columns view.
-        if (selectedCode === null && schoolChart === "auto") return;
+        // Give small school dots a forgiving pointer and touch target.
         const bounds = event.currentTarget.getBoundingClientRect();
         const hit = deckRef.current?.deck?.pickObject({
           x: event.clientX - bounds.left,
           y: event.clientY - bounds.top,
           radius: mobile ? 14 : 9,
-          layerIds: ["schools", "school-columns", "schools-special"],
+          layerIds: ["schools", "schools-special"],
         });
         const schoolId = (hit?.object as { id?: string } | undefined)?.id;
         if (!schoolId) return;
@@ -1235,6 +1072,8 @@ export default function DeckMap({
       // data-labels-ready (set imperatively below) for why this alone
       // isn't a safe "labels can actually render" signal.
       data-font-ready={fontReady ? "true" : undefined}
+      data-basemap={basemapOn ? (VWORLD_KEY ? "vworld" : "osm") : "off"}
+      data-basemap-status={!basemapOn ? "off" : basemapStatus}
     >
       {cameraViewState && (
         <DeckGL
@@ -1249,9 +1088,7 @@ export default function DeckMap({
           onAfterRender={handleAfterRender}
           onClick={handleDeckClick}
           onViewStateChange={handleViewStateChange}
-          onDeviceInitialized={(device) =>
-            setHeatmapSupported(supportsDensity(device))
-          }
+          onDeviceInitialized={(device) => setHeatmapSupported(supportsDensity(device))}
           onError={handleDeckError}
           // Task A — DPR cap: `useDevicePixels` is an ABSOLUTE multiplier when
           // given a number (NOT relative to the device's own DPR) — passing
@@ -1274,96 +1111,24 @@ export default function DeckMap({
           onStatistics={onSchoolStatistics}
         />
       )}
-      <MetricLegend
-        key={highlightedSchoolId ?? "overview"}
-        metric={metricModel}
-        density={densityVisible}
-        schoolSelected={!!highlightedSchoolId}
-        selectedRegionSummary={selectedCode ? `${nameOf(selectedCode)} · ${issueModel ? issueModel.regions.find((r) => r.code === selectedCode)?.text ?? "자료 없음" : map.get(selectedCode) == null ? "자료 없음" : formatWithUnit(def, map.get(selectedCode)! )}` : undefined}
-        densityUnavailable={
-          schoolChart === "auto" &&
-          metricModel.kind === "density" &&
-          zoom < 13 &&
-          !heatmapSupported
-        }
-      >
-        {schoolChart === "columns" && (
-          <div
-            data-testid="school-chart-legend"
-            className="max-w-full rounded border border-line bg-surface/95 px-3 py-2 text-xs text-ink-muted"
-          >
-            {scene === "flat" ? (
-              "원통 높이는 입체 현황판에서 표시됩니다"
-            ) : chartMetric ? (
-              <>
-                <p className="font-semibold text-ink">
-                  원통 높이 · {chartMetric.label}
-                </p>
-                {chartMetric.heightMode === "school-count" ? (
-                  <>
-                    <p>원통 1개 = 학교 1교 · 낮은 동일 높이</p>
-                    <p>집계 제외·자료 없음은 점으로 표시</p>
-                  </>
-                ) : (
-                  <>
-                    <p>
-                      0 → {chartValueText(chartMax, chartMetric.unit)} · {ACTIVE_PROFILE.province.shortName}
-                      전체 학교 기준
-                    </p>
-                    <p>높이는 값에 정비례 · 0·자료 없음은 점으로 표시</p>
-                  </>
-                )}
-              </>
-            ) : (
-              <p>이 지표는 학교별 높이 자료가 없어 점으로 표시합니다</p>
-            )}
-          </div>
-        )}
-      </MetricLegend>
+
       {emdError && <div role="status" className="absolute bottom-16 left-4 z-20 max-w-sm rounded bg-surface p-3 text-xs">행정동 경계 · {emdError}<button type="button" className="ml-2 min-h-11 underline" onClick={retryEmd}>다시 시도</button></div>}
       <MapOverlay
         collapsible
         expanded={settingsOpen}
         onExpandedChange={setSettingsOpen}
         items={overlayItems}
-        attribution={basemapOn ? BASEMAP_ATTRIBUTION : undefined}
       >
-        {scene === "city" && GANGWON_EXTERNAL_MAPS.buildings && (
-          <div
-            className="max-w-full rounded border border-line bg-surface/90 px-2 py-1 text-[10px] text-ink-muted"
-            role="status"
-          >
-            {!buildingsVisible ? (
-              <p>건물은 더 확대하면 표시됩니다</p>
-            ) : (
-              <>
-                <p>건물 © 국토교통부·브이월드 · 일부 높이는 층수로 추정</p>
-                {buildingFetchedAt && (
-                  <p>
-                    건물 조회:{" "}
-                    {new Date(buildingFetchedAt).toLocaleString("ko-KR")}
-                  </p>
-                )}
-                {buildingErrors.size > 0 && (
-                  <p>
-                    일부 건물 정보를 불러오지 못했습니다{" "}
-                    <button
-                      className="pointer-events-auto underline"
-                      onClick={() => {
-                        setBuildingErrors(new Set());
-                        setBuildingRetry((n) => n + 1);
-                      }}
-                    >
-                      재시도
-                    </button>
-                  </p>
-                )}
-              </>
-            )}
-          </div>
-        )}
-        {(!GANGWON_EXTERNAL_MAPS.basemap || !GANGWON_EXTERNAL_MAPS.buildings) && <p className="max-w-56 text-[10px] text-ink-muted">배경지도·건물 미제공 · {GANGWON_EXTERNAL_MAPS.reason}</p>}
+        <p className="text-xs text-ink-muted">평면 지도 · 현황판 점</p>
       </MapOverlay>
+      {basemapOn && (
+        <div className="absolute bottom-1 right-1 z-20 rounded bg-white/95 px-2 py-1 text-[10px] text-ink" data-testid="basemap-attribution">
+          {VWORLD_KEY ? BASEMAP_ATTRIBUTION : <span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" className="underline">OpenStreetMap</a> contributors</span>}
+        </div>
+      )}
+      {basemapOn && !VWORLD_KEY && basemapStatus === "error" && (
+        <p role="status" className="absolute bottom-9 right-2 z-20 max-w-64 rounded bg-white/95 px-2 py-1 text-xs text-ink-muted">배경지도 일부를 불러오지 못했습니다. 시군 경계와 학교 위치는 계속 표시됩니다.</p>
+      )}
       {contextLost && (
         <div
           role="alert"
@@ -1373,7 +1138,6 @@ export default function DeckMap({
           <button
             type="button"
             onClick={() => {
-              setScene("flat");
               const url = new URL(window.location.href);
               url.searchParams.set("scene", "flat");
               window.location.assign(url);
@@ -1388,6 +1152,14 @@ export default function DeckMap({
         {announcement}
       </div>
     </div>
+      <MetricLegend
+        key={highlightedSchoolId ?? "overview"}
+        metric={metricModel}
+        density={densityVisible}
+        densityUnavailable={densityRequested && !heatmapSupported}
+        schoolSelected={!!highlightedSchoolId}
+        selectedRegionSummary={selectedCode ? `${nameOf(selectedCode)} · ${issueModel ? issueModel.regions.find((r) => r.code === selectedCode)?.text ?? "자료 없음" : map.get(selectedCode) == null ? "자료 없음" : formatWithUnit(def, map.get(selectedCode)! )}` : undefined}
+      />
+    </div>
   );
 }
-

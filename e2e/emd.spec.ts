@@ -57,7 +57,7 @@ test.describe("읍면동 경계", () => {
     await page.goto("/?region=51110");
     await openPanel(page);
   await openMapSettings(page);
-    await page.getByRole("tab", { name: "시군 통계" }).click();
+    await page.getByRole("button", { name: "시군 통계", exact: true }).click();
     await waitForMapReady(page);
     await expect(page.getByRole("heading", { name: "춘천시", exact: true })).toBeVisible();
 
@@ -68,6 +68,8 @@ test.describe("읍면동 경계", () => {
 
     // The layer arrives asynchronously from the shared synthetic release
     // fixture; expect.poll avoids coupling this test to a fixed delay.
+    await page.getByRole("button", { name: "확대", exact: true }).click();
+    await page.getByRole("button", { name: "확대", exact: true }).click();
     await expect.poll(() => readEmdLayerDataLength(page), { timeout: 15000 }).toBeGreaterThan(0);
 
     const order = await readLayerOrderIndices(page);
@@ -90,6 +92,8 @@ test.describe("읍면동 경계", () => {
     // Back ON.
     await page.getByRole("button", { name: "읍면동 경계" }).click();
     await expect(page.getByRole("button", { name: "읍면동 경계" })).toHaveAttribute("aria-pressed", "true");
+    await page.getByRole("button", { name: "확대", exact: true }).click();
+    await page.getByRole("button", { name: "확대", exact: true }).click();
     await expect.poll(() => readEmdLayerDataLength(page), { timeout: 15000 }).toBeGreaterThan(0);
 
     expect(consoleErrors).toEqual([]);

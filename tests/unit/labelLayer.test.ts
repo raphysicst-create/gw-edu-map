@@ -24,22 +24,12 @@ describe("makeRegionLabelLayer", () => {
     expect(layer.props.characterSet).toEqual(["a", "b"]);
     expect(layer.props.fontWeight).toBe(600);
     expect(layer.props.getAlignmentBaseline).toBe("bottom");
-    // Task B — 라벨 칩: buffer 8 gives the SDF atlas enough padding around
-    // each glyph for the (now larger, 0.25) outline plus the background's
-    // own padding to not clip; see the background-chip block below.
+    // The atlas retains enough room for the thin paper halo.
     expect(layer.props.fontSettings).toEqual({ sdf: true, fontSize: 48, buffer: 8 });
-    expect(layer.props.outlineWidth).toBe(0.25);
+    expect(layer.props.outlineWidth).toBe(0.12);
   });
 
-  // Task B — 라벨 칩: an opaque-ish chip behind each label (readable over the
-  // VWorld basemap tiles, Task C — see task-B-brief.md section 1), rendered
-  // by TextLayer's own `background` sub-layer (TextBackgroundLayer) —
-  // confirmed against the installed @deck.gl/layers' text-layer.js:
-  // `background && new BackgroundLayerClass(...)` only renders that
-  // sub-layer at all when `background: true`. 밝은 디오라마 (spec §5): white
-  // chip, ink text, white outline — the dark chip's colors inverted, with
-  // the chip's structure (padding/radius/SDF) unchanged.
-  it("renders a white background chip with ink text behind each label", () => {
+  it("uses ink text with a paper halo without covering region shapes with chips", () => {
     const layer = makeRegionLabelLayer(labels, {
       elevationOf: () => 0,
       textOf: (code) => code,
@@ -47,12 +37,9 @@ describe("makeRegionLabelLayer", () => {
       fontFamily: "Test Font",
       characterSet: ["a"],
     });
-    expect(layer.props.background).toBe(true);
-    expect(layer.props.getBackgroundColor).toEqual([18, 36, 56, 235]);
-    expect(layer.props.getColor).toEqual([235, 245, 252, 255]);
-    expect(layer.props.outlineColor).toEqual([18, 36, 56, 255]);
-    expect(layer.props.backgroundPadding).toEqual([6, 3]);
-    expect(layer.props.backgroundBorderRadius).toBe(6);
+    expect(layer.props.background).toBe(false);
+    expect(layer.props.getColor).toEqual([37, 55, 46, 255]);
+    expect(layer.props.outlineColor).toEqual([253, 252, 248, 255]);
   });
 
   it("getPosition appends elevationOf(code) as the z coordinate", () => {

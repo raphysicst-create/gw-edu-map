@@ -58,7 +58,7 @@ test.describe("시군 선택", () => {
 
     await page.goto("/");
   await openPanel(page);
-    await page.getByRole("tab", { name: "시군 통계" }).click();
+    await page.getByRole("button", { name: "시군 통계", exact: true }).click();
     await waitForMapReady(page);
 
     // Unselected: RegionList is showing, with the leading prompt.
@@ -78,7 +78,7 @@ test.describe("시군 선택", () => {
     // confirm the asynchronous camera transition has actually started.
     await expect.poll(async () => (await readCamera(page)).zoom, { timeout: 15000 })
       .toBeGreaterThan(overviewCamera.zoom);
-    expect((await readCamera(page)).pitch).toBeGreaterThanOrEqual(20);
+    expect((await readCamera(page)).pitch).toBe(0);
 
     await docShot(page, "select-region-after");
 
@@ -90,7 +90,7 @@ test.describe("시군 선택", () => {
     // own onKeyDown.
     await expect(page.getByLabel(MAP_WRAPPER_LABEL)).not.toBeFocused();
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("complementary")).toHaveCount(0);
+    await expect(page.getByRole("complementary", { name: "학교 탐색 및 시군 통계" })).toHaveCount(0);
     await expect(page).toHaveURL(/[?&]region=51110(&|$)/);
     await page.keyboard.press("Escape");
     await expect(page).not.toHaveURL(/[?&]region=/);
@@ -116,7 +116,7 @@ test.describe("시군 선택", () => {
     // "nothing selected," not one arrow-step back.
     await page.goto("/");
   await openPanel(page);
-    await page.getByRole("tab", { name: "시군 통계" }).click();
+    await page.getByRole("button", { name: "시군 통계", exact: true }).click();
     await waitForMapReady(page);
 
     await page.getByRole("button", { name: /춘천시/ }).click();
@@ -142,11 +142,22 @@ test.describe("시군 선택", () => {
   test("캔버스에서 춘천시를 직접 클릭해도 선택된다", async ({ page }) => {
     await page.goto("/");
   await openPanel(page);
-    await page.getByRole("tab", { name: "시군 통계" }).click();
+    await page.getByRole("button", { name: "시군 통계", exact: true }).click();
     await waitForMapReady(page);
 
     const labelPoint = chuncheonLabelPoint();
-    await page.getByRole("button", { name: "패널 닫기", exact: true }).click();
+    // Center the synthetic fixture before clicking: its coordinates differ
+    // from the production province overview, especially with a flat camera.
+    await page.evaluate(([longitude, latitude]) => {
+      const deck = window.__jbmap!.deck;
+      const view = deck.getViewports()[0];
+      (deck as unknown as { _onViewStateChange: (args: unknown) => void })._onViewStateChange({
+        viewId: view.id, interactionState: {},
+        viewState: { longitude, latitude, zoom: 10, pitch: 0, bearing: 0, minZoom: 7.5, maxZoom: 18, transitionDuration: 0 },
+      });
+    }, labelPoint);
+    await expect.poll(async () => (await readCamera(page)).zoom).toBeCloseTo(10, 2);
+    await page.locator("#school-map").scrollIntoViewIfNeeded();
 
     /** Re-projects 춘천시's ground point to a live canvas pixel — re-read on every attempt, not cached, since a retried click may land after the camera/canvas has moved (e.g. widget layout, viewport resize). */
     async function chuncheonPixel(): Promise<{ x: number; y: number }> {
@@ -160,7 +171,8 @@ test.describe("시군 선택", () => {
           for (let offset = -radius; offset <= radius; offset += 6) {
             for (const [dx, dy] of [[offset, radius], [offset, -radius], [radius, offset], [-radius, offset]]) {
               const hit = deck.pickObject({ x: x + dx, y: y + dy, radius: 0 });
-              if (hit?.object?.properties?.code === '51110') return [x + dx, y + dy];
+              const school = deck.pickObject({ x: x + dx, y: y + dy, radius: 12, layerIds: ["schools", "schools-special"] });
+              if (hit?.object?.properties?.code === '51110' && !school?.object) return [x + dx, y + dy];
             }
           }
         }
@@ -253,12 +265,15 @@ test.describe("시군 선택", () => {
 
     await expect(page).toHaveURL(REGION_URL);
     await expect(page.getByTestId("metric-legend")).toContainText("춘천시");
-    await expect(page.getByRole("complementary")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "춘천시", exact: true })).toBeVisible();
 
     // Esc deselects here too, without ever focusing the wrapper (fix round
     // 1, review finding #1) — after a canvas click, deck.gl/mjolnir.js
     // doesn't move focus onto the wrapper div either.
     await expect(page.getByLabel(MAP_WRAPPER_LABEL)).not.toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("complementary", { name: "학교 탐색 및 시군 통계" })).toHaveCount(0);
+    await expect(page).toHaveURL(REGION_URL);
     await page.keyboard.press("Escape");
     await expect(page).not.toHaveURL(/[?&]region=/);
   });
@@ -274,12 +289,12 @@ test.describe("시군 선택", () => {
   test("지표 메뉴가 열린 상태에서 Esc → 메뉴만 닫히고 시군 선택(URL의 region)은 유지된다", async ({ page }) => {
     await page.goto("/?region=51110");
   await openPanel(page);
-    await page.getByRole("tab", { name: "시군 통계" }).click();
+    await page.getByRole("button", { name: "시군 통계", exact: true }).click();
     await waitForMapReady(page);
     await expect(page).toHaveURL(/[?&]region=51110(&|$)/);
     await expect(page.getByRole("heading", { name: "춘천시", exact: true })).toBeVisible();
 
-    await page.getByRole("button", { name: /^전체 지표/ }).click();
+    await page.getByRole("button", { name: /^그 외 전체 지표/ }).click();
     const dialog = page.getByRole("dialog", { name: "전체 지표 선택" });
     await expect(dialog).toBeVisible();
 

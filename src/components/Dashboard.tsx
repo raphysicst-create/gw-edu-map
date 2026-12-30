@@ -26,7 +26,7 @@ import { MAP_VIEWS, useMapQuery } from "@/lib/state/urlState";
 
 function CenteredMessage({ children }: { children: ReactNode }) {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-paper px-6 text-center text-sm text-ink-muted">
+    <div className="atlas-empty-state flex items-center justify-center px-6 text-center text-sm text-ink-muted">
       {children}
     </div>
   );
@@ -43,7 +43,7 @@ function CenteredMessage({ children }: { children: ReactNode }) {
 function DataErrorMessage({ error }: { error: string }) {
   const retry = useRetry();
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-paper px-6 text-center text-sm text-ink-muted">
+    <div className="atlas-empty-state flex flex-col items-center justify-center gap-3 px-6 text-center text-sm text-ink-muted">
       <p>데이터를 불러오지 못했습니다.</p>
       <p className="max-w-md text-xs text-ink-muted">{error}</p>
       <button
@@ -79,6 +79,7 @@ function DashboardInner({
     issueMetric,
     setIssue,
     setIssueMetric,
+    setIndicator,
     issueLevel, compareRegion, zeroEntrants,
   } = useMapQuery();
   const searchScope = issueId ?? "indicators";
@@ -140,9 +141,8 @@ function DashboardInner({
   );
   const initiallyUnlocated = bundle.schools.schools.some((s) => s.id === highlightedSchoolId && !hasCoordinates(s));
   const [panelOpen, setPanelOpen] = useState(() => (tab !== "schools" || initiallyUnlocated) && typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches);
-  const [collapsed, setCollapsed] = useState(
-    tab === "schools" && !initiallyUnlocated,
-  );
+  const [collapsed, setCollapsed] = useState(false);
+  const isSheetOpen = panelOpen && tab !== "statistics";
   const [handledExplore, setHandledExplore] = useState(0);
   if (handledExplore !== exploreRequest) {
     setHandledExplore(exploreRequest);
@@ -192,9 +192,13 @@ function DashboardInner({
       panelReturnFocusRef.current ??
       (document.activeElement as HTMLElement | null);
     const opener = panelButtonRef.current;
-    panelRef.current
-      ?.querySelector<HTMLButtonElement>('[aria-label="패널 닫기"]')
-      ?.focus();
+    const shouldMoveFocus = isSheetOpen || !!panelReturnFocusRef.current;
+    panelReturnFocusRef.current = null;
+    if (shouldMoveFocus) {
+      panelRef.current
+        ?.querySelector<HTMLButtonElement>('[aria-label="패널 닫기"]')
+        ?.focus();
+    }
     const close = (event: KeyboardEvent) => {
       const target = event.target;
       const otherDialog = target instanceof HTMLElement && target.closest('[role="dialog"]') && !panelRef.current?.contains(target);
@@ -208,10 +212,12 @@ function DashboardInner({
     document.addEventListener("keydown", close, true);
     return () => {
       document.removeEventListener("keydown", close, true);
-      if (previous?.isConnected && previous.getClientRects().length) previous.focus();
-      else opener?.focus();
+      if (shouldMoveFocus) {
+        if (previous?.isConnected && previous.getClientRects().length) previous.focus();
+        else opener?.focus();
+      }
     };
-  }, [panelOpen, collapsed]);
+  }, [panelOpen, isSheetOpen, collapsed]);
 
   useEffect(() => {
     const compact = window.matchMedia("(max-width: 1023px)");
@@ -248,20 +254,20 @@ function DashboardInner({
   };
   const showStatistics = (code: RegionCode) => {
     setRegion(code);
-    setTab("statistics");
+    setTab("statistics", { preserveIssue: !!issueModel });
     setCollapsed(false);
     setPanelOpen(window.matchMedia("(max-width: 1023px)").matches);
   };
 
   return (
-    <div className="absolute inset-0 flex min-h-0 flex-col overflow-hidden">
+    <div className="atlas-workspace min-h-0 min-w-0">
       <span
         aria-live="polite"
         className="sr-only"
         data-testid="indicator-announcement"
       >{`지표 변경: ${mapMetric.title}`}</span>
-      <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        {panelOpen && (
+      <div className="atlas-stage">
+        {isSheetOpen && (
           <button
             type="button"
             aria-label="패널 바깥 닫기"
@@ -274,10 +280,10 @@ function DashboardInner({
           data-map-obstacle="panel"
           data-open={!collapsed}
           aria-label="학교 탐색 및 시군 통계"
-          role={panelOpen ? "dialog" : undefined}
-          aria-modal={panelOpen ? true : undefined}
+          role={isSheetOpen ? "dialog" : undefined}
+          aria-modal={isSheetOpen ? true : undefined}
           onKeyDown={(event) => {
-            if (!panelOpen || event.key !== "Tab") return;
+            if (!isSheetOpen || event.key !== "Tab") return;
             const items = Array.from(
               event.currentTarget.querySelectorAll<HTMLElement>(
                 'button, input, select, a[href], summary, [tabindex="0"]',
@@ -298,9 +304,9 @@ function DashboardInner({
               first?.focus();
             }
           }}
-          className={`cyber-explorer cyber-frame ${panelOpen ? "flex" : "hidden"} ${collapsed ? "lg:hidden" : "lg:flex"} flex-col`}
+          className={`cyber-explorer cyber-frame ${tab === "statistics" ? "atlas-statistics-panel" : ""} ${panelOpen || (tab === "statistics" && !collapsed) ? "flex" : "hidden"} ${collapsed ? "lg:hidden" : "lg:flex"} flex-col`}
         >
-          <div className="flex shrink-0 items-center gap-1 border-b border-line px-3 py-2">
+          <div className="atlas-panel-tabs flex shrink-0 items-center gap-1 border-b border-line px-3 py-2">
             <div
               role="tablist"
               aria-label="탐색 유형"
@@ -405,7 +411,7 @@ function DashboardInner({
                     setName("");
                     setLevel("all");
                     setRegion(code);
-                    setTab("schools");
+                    setTab("schools", { preserveIssue: !!issueModel });
                   }}
                 />
               ) : issueState.status === "error" ? (
@@ -478,7 +484,12 @@ function DashboardInner({
             )}
           </div>
         </aside>
-        <main inert={panelOpen || undefined} className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
+        <main inert={isSheetOpen || undefined} className="atlas-map-region relative min-h-0 min-w-0" aria-label="강원 교육 현황 지도">
+          <div className="atlas-map-toolbar">
+            <h2>{indicatorId === "students_total" && !issueId ? "학생 분포" : mapMetric.title}</h2>
+            <span>{mapMetric.kind === "region" ? "시군 단위" : "학교 단위"}</span>
+          </div>
+          <div className="atlas-map-content">
           <MapShell
             mapMetric={mapMetric}
             indicatorId={indicatorId}
@@ -496,7 +507,7 @@ function DashboardInner({
             statisticsVisible={
               tab === "statistics" || mapMetric.kind === "region" || !!mapMetric.regionOverlay
             }
-            interactionBlocked={panelOpen}
+            interactionBlocked={isSheetOpen}
           />
           {metricPending && (
             <div
@@ -515,7 +526,7 @@ function DashboardInner({
               )}
             </div>
           )}
-          {unavailableReason && <p role="status" className="absolute left-4 right-4 top-48 z-20 rounded-lg border border-line bg-surface p-4 text-sm lg:left-auto lg:top-40 lg:max-w-md">자료 미제공 · {unavailableReason}</p>}
+          {unavailableReason && <div role="status" className="atlas-map-notice absolute z-20 rounded-lg border border-line bg-paper p-4 text-sm"><p>자료 미제공 · {unavailableReason}</p><button type="button" onClick={() => setIndicator("students_total")} className="mt-3 border border-line bg-surface px-3 text-sm text-accent-text">학생 분포로 돌아가기</button></div>}
           <button
             ref={panelButtonRef}
             type="button"
@@ -561,8 +572,10 @@ function DashboardInner({
               )}
             </button>
           )}
+          </div>
         </main>
       </div>
+      <div className="atlas-page-note"><span>{bundle.schools.referenceDate.stats} 기준 · {bundle.schools.source.stats.name}</span><span>개인 업무 참고용 / 교육청 공식 서비스 아님</span></div>
     </div>
   );
 }

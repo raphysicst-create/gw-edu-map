@@ -28,6 +28,7 @@ type LevelFilter = SchoolLevel | "all";
 
 const LEVEL_FILTERS: LevelFilter[] = ["all", ...SCHOOL_LEVEL_ORDER];
 const LEVEL_FILTER_LABELS: Record<LevelFilter, string> = { all: "전체", ...SCHOOL_LEVEL_LABELS };
+const LEVEL_CHART_LABELS: Record<SchoolLevel, string> = { elem: "초등", mid: "중등", high: "고등", special: "특수" };
 
 /** desc by students; a null student count (rare — 자료 없음) sorts last rather than first/undefined-ordered. */
 function byStudentsDesc(a: School, b: School): number {
@@ -119,6 +120,14 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
 
   const seriesFile = bundle.series[indicatorId];
   const trendRows = seriesFile ? trend(seriesFile, regionCode) : [];
+  const hasTrend = trendRows.filter((row) => row.value !== null).length >= 2;
+  const studentRows = bundle.indicators.students_total?.rows ?? [];
+  const levelStudents = SCHOOL_LEVEL_ORDER.map((level) => ({
+    level,
+    value: studentRows.find((row) => row.regionCode === regionCode && row.level === level)?.value ?? null,
+  }));
+  const maxLevelStudents = Math.max(0, ...levelStudents.map((row) => row.value ?? 0));
+  const summaryIndicators = ["schools_total", "teachers_total"] as const;
 
   const otherRows: OtherIndicatorRow[] = INDICATORS.map((otherDef) => {
     const otherMap = valueMap(bundle.indicators[otherDef.id]);
@@ -149,55 +158,76 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
   // missing data. What now scrolls out of view on a short viewport is the
   // footer, which reads unambiguously as "there's more below".
   return (
-    <div className="text-ink">
-      <div className="mb-3 flex items-start justify-between gap-2">
-        <h2 className="text-lg font-semibold">{regionName(regionCode)}</h2>
+    <div className="atlas-region-detail text-ink">
+      <div className="mb-6 flex items-start justify-between gap-3">
+        <div>
+          <p className="mb-1 text-xs text-ink-muted">선택한 지역</p>
+          <h2 className="text-[30px] font-semibold tracking-tight">{regionName(regionCode)}</h2>
+          <p className="mt-1 text-[13px] text-ink-muted">{ACTIVE_PROFILE.province.name}</p>
+        </div>
         <button
           type="button"
           aria-label="선택 해제"
           onClick={() => setRegion(null)}
-          className="rounded px-2 py-1 text-ink-muted hover:bg-ink/10 hover:text-ink"
+          className="min-h-10 min-w-10 rounded-lg border border-line text-ink-muted hover:bg-surface hover:text-ink"
         >
           ✕
         </button>
       </div>
 
-      <section className="mb-4 rounded-lg bg-ink/5 p-3">
-        <p data-testid="region-panel-current-label" className="text-xs text-ink-muted">
+      <section className="atlas-region-value mb-5">
+        <p data-testid="region-panel-current-label" className="text-[13px] text-ink-muted">
           {label}
         </p>
-        <p className="mt-1 tabular-nums">
-          <span data-testid="region-panel-current-value" className="text-2xl font-bold">
+        <p className="mt-2 flex flex-wrap items-baseline gap-x-1.5 tabular-nums">
+          <span data-testid="region-panel-current-value" className="text-[39px] font-semibold leading-tight tracking-tight">
             {value === null || value === undefined ? "자료 없음" : def.format(value)}
           </span>
-          <span className="ml-1 text-sm text-ink-muted">{def.unit}</span>
+          <span className="text-sm text-ink-muted">{def.unit}</span>
         </p>
-        <p className="mt-1 text-xs text-ink-muted">
-          {regionRank !== null ? `${REGION_CODES.length}개 시군 중 ${regionRank}위` : "순위 없음"}
-        </p>
-        <p
-          data-testid="region-panel-delta"
-          className={`text-xs ${isWarnDelta ? "text-warning-text" : "text-ink-muted"}`}
-        >
-          {def.kind === "count"
-            ? share === null
-              ? `${ACTIVE_PROFILE.province.shortName} 대비 비중 자료 없음`
-              : `${ACTIVE_PROFILE.province.shortName} 대비 비중 ${formatShare(share)}`
-            : delta === null
-              ? `${ACTIVE_PROFILE.province.shortName} 평균 대비 자료 없음`
-              : `${ACTIVE_PROFILE.province.shortName} 평균 대비 ${formatDelta(def, delta)}`}
-        </p>
-        <p data-testid="region-panel-description" className="mt-2 text-[10px] leading-snug text-ink-muted">
-          {def.description}
-        </p>
-        {def.caveat && (
-          <p data-testid="region-panel-caveat" className="mt-1 text-[10px] leading-snug text-ink-muted">
-            {def.caveat}
+        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-ink-muted">
+          <p>{regionRank !== null ? `${REGION_CODES.length}개 시군 중 ${regionRank}위` : "순위 없음"}</p>
+          <p data-testid="region-panel-delta" className={isWarnDelta ? "text-warning-text" : undefined}>
+            {def.kind === "count"
+              ? share === null
+                ? `${ACTIVE_PROFILE.province.shortName} 대비 비중 자료 없음`
+                : `${ACTIVE_PROFILE.province.shortName} 대비 비중 ${formatShare(share)}`
+              : delta === null
+                ? `${ACTIVE_PROFILE.province.shortName} 평균 대비 자료 없음`
+                : `${ACTIVE_PROFILE.province.shortName} 평균 대비 ${formatDelta(def, delta)}`}
           </p>
-        )}
+        </div>
       </section>
 
-      <div className="mb-4">
+      <dl className="atlas-region-stats mb-6 grid grid-cols-2 gap-4 border-y border-line py-4" aria-label="지역 주요 통계">
+        {summaryIndicators.map((id) => {
+          const summaryDef = indicatorById(id)!;
+          const summaryValue = valueMap(bundle.indicators[id]).get(regionCode);
+          return <div key={id}>
+            <dt className="text-xs text-ink-muted">{summaryDef.label}</dt>
+            <dd data-testid={`region-summary-${id}`} className="mt-1 text-xl font-semibold tabular-nums">
+              {summaryValue === null || summaryValue === undefined ? "자료 없음" : <>{summaryDef.format(summaryValue)}<span className="ml-0.5 text-[13px] font-normal text-ink-muted">{summaryDef.unit}</span></>}
+            </dd>
+          </div>;
+        })}
+      </dl>
+
+      <section className="atlas-region-levels mb-6" aria-label="학교급별 학생 수">
+        <h3 className="mb-4 text-sm font-semibold">학교급별 학생 수</h3>
+        <dl className="space-y-3">
+          {levelStudents.map(({ level, value: levelValue }) => <div key={level} className="grid grid-cols-[30px_minmax(0,1fr)] items-center gap-3 text-xs" data-testid={`region-level-${level}`}>
+            <dt className="text-ink-muted">{LEVEL_CHART_LABELS[level]}</dt>
+            <dd className="grid grid-cols-[minmax(0,1fr)_60px] items-center gap-3">
+              <span aria-hidden="true" className="h-1.5 overflow-hidden rounded-full bg-surface">
+                {levelValue !== null && <span className="block h-full rounded-full bg-accent" style={{ width: `${maxLevelStudents > 0 ? levelValue / maxLevelStudents * 100 : 0}%` }} />}
+              </span>
+              <span className="text-right font-medium tabular-nums">{levelValue === null ? "자료 없음" : levelValue.toLocaleString("ko-KR")}</span>
+            </dd>
+          </div>)}
+        </dl>
+      </section>
+
+      {hasTrend ? <div className="mb-6">
         <TimeSeriesChart
           key={`${indicatorId}:${regionCode}`}
           data={trendRows}
@@ -207,11 +237,20 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
           format={def.format}
           onShowStudents={indicatorId === "students_change_5y" ? () => setIndicator("students_total") : undefined}
         />
-      </div>
+      </div> : <div className="mb-5 text-xs leading-relaxed text-ink-muted">
+        <p><span>추이 없음</span> · 연도별 자료가 제공되지 않습니다.</p>
+        {indicatorId === "students_change_5y" && <button type="button" onClick={() => setIndicator("students_total")} className="mt-1 min-h-10 text-accent-text underline">학생수 연도별 추이 보기</button>}
+      </div>}
 
-      <section className="mb-4">
-        <p className="mb-1 text-xs text-ink-muted">다른 지표</p>
-        <table className="w-full border-collapse text-xs">
+      <details className="mb-2 border-t border-line" data-testid="region-indicator-notes">
+        <summary className="min-h-11 cursor-pointer py-3 text-[13px] font-medium">지표 설명 및 유의사항</summary>
+        <p data-testid="region-panel-description" className="pb-3 text-xs leading-relaxed text-ink-muted">{def.description}</p>
+        {def.caveat && <p data-testid="region-panel-caveat" className="pb-3 text-xs leading-relaxed text-ink-muted">{def.caveat}</p>}
+      </details>
+
+      <details className="mb-5 border-t border-line" data-testid="region-other-indicators">
+        <summary className="min-h-11 cursor-pointer py-3 text-[13px] font-medium">다른 지표 비교</summary>
+        <table className="w-full border-collapse text-[13px]">
           <tbody>
             {GROUP_ORDER.flatMap((group) => {
               const items = otherRows.filter((row) => row.group === group);
@@ -221,7 +260,7 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
                   <th
                     scope="colgroup"
                     colSpan={3}
-                    className="pt-2 pb-1 text-left text-[10px] font-normal uppercase tracking-wide text-ink-muted"
+                    className="pt-4 pb-2 text-left text-xs font-medium text-ink-muted"
                   >
                     {GROUP_LABELS[group]}
                   </th>
@@ -241,9 +280,9 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
                   <tr
                     key={row.id}
                     onClick={() => setIndicator(row.id)}
-                    className="cursor-pointer hover:bg-ink/5"
+                    className="cursor-pointer border-b border-line/60 hover:bg-surface"
                   >
-                    <td className="py-0.5">
+                    <td className="py-1 pr-2">
                       <button
                         type="button"
                         data-testid={`other-indicator-${row.id}`}
@@ -252,40 +291,40 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
                           event.stopPropagation();
                           setIndicator(row.id);
                         }}
-                        className={`w-full rounded px-1 py-0.5 text-left ${
+                        className={`min-h-10 w-full rounded-md px-2 py-1.5 text-left leading-relaxed ${
                           row.isCurrent ? "bg-accent-soft text-ink font-semibold" : ""
                         }`}
                       >
                         {row.label}
                       </button>
                     </td>
-                    <td className="py-0.5 text-right tabular-nums text-ink/80">{row.valueText}</td>
-                    <td className="py-0.5 pl-2 text-right tabular-nums text-ink-muted">{row.rankText}</td>
+                    <td className="py-2 text-right font-medium whitespace-nowrap tabular-nums text-ink">{row.valueText}</td>
+                    <td className="py-2 pl-2 text-right text-xs whitespace-nowrap tabular-nums text-ink-muted">{row.rankText}</td>
                   </tr>
                 )),
               ];
             })}
           </tbody>
         </table>
-      </section>
+      </details>
 
-      {showSchools && <section className="mb-4">
-        <div className="mb-2 flex items-baseline justify-between gap-2">
-          <p className="text-xs text-ink-muted">
+      {showSchools && <section className="mb-6">
+        <div className="mb-3 space-y-1.5">
+          <p className="text-[13px] font-medium">
             학교 {filteredSchools.length}개 · 소규모 {smallCount}개
             {noLocationCount > 0 && <> · 위치 없음 {noLocationCount}개</>}
           </p>
-          <p className="text-[10px] text-ink-muted">{bundle.schools.referenceDate.location ? `위치 기준 ${bundle.schools.referenceDate.location}` : "좌표 자료 미확보"}</p>
+          <p className="text-xs text-ink-muted">{bundle.schools.referenceDate.location ? `위치 기준 ${bundle.schools.referenceDate.location}` : "좌표 자료 미확보"}</p>
         </div>
 
-        <div className="mb-2 flex flex-wrap gap-1">
+        <div className="mb-3 flex flex-wrap gap-1.5">
           {LEVEL_FILTERS.map((level) => (
             <button
               key={level}
               type="button"
               onClick={() => setLevelFilter(level)}
               aria-pressed={levelFilter === level}
-              className={`rounded px-2 py-0.5 text-xs ${
+              className={`min-h-10 rounded-md border border-line px-3 py-1.5 text-[13px] ${
                 levelFilter === level ? "bg-accent-soft font-semibold text-ink" : "text-ink-muted hover:bg-ink/5"
               }`}
             >
@@ -297,7 +336,7 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
         {filteredSchools.length === 0 ? (
           <p className="text-xs text-ink-muted">해당 학교급의 학교가 없습니다</p>
         ) : (
-          <table className="w-full border-collapse text-xs">
+          <table className="w-full border-collapse text-[13px]">
             <tbody>
               {filteredSchools.map((school) => {
                 const isHighlighted = school.id === highlightedSchoolId;
@@ -307,10 +346,10 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
                     data-testid={`school-row-${school.id}`}
                     aria-current={isHighlighted ? "true" : undefined}
                     onClick={() => onHighlightSchool(isHighlighted ? null : school.id)}
-                    className={`cursor-pointer ${isHighlighted ? "bg-accent-soft text-ink" : "hover:bg-ink/5"}`}
+                    className={`cursor-pointer border-b border-line/60 ${isHighlighted ? "bg-accent-soft text-ink" : "hover:bg-surface"}`}
                   >
-                    <td className="py-0.5 pr-1">
-                      <span className="mr-1 inline-block rounded bg-ink/5 px-1 text-[10px] text-ink-muted">
+                    <td className="py-2 pr-1 leading-relaxed">
+                      <span className="mr-1 inline-block rounded bg-surface px-1.5 text-xs text-ink-muted">
                         {SCHOOL_LEVEL_LABELS[school.level]}
                       </span>
                       {/* fix round, review finding #2: the <tr>'s onClick above is a
@@ -327,33 +366,33 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
                           event.stopPropagation();
                           onHighlightSchool(isHighlighted ? null : school.id);
                         }}
-                        className={`rounded px-0.5 text-left ${isHighlighted ? "font-semibold" : ""}`}
+                        className={`min-h-10 rounded px-0.5 text-left ${isHighlighted ? "font-semibold" : ""}`}
                       >
                         {school.name}
                       </button>
                       {school.branch && (
-                        <span className="ml-1 inline-block rounded bg-ink/5 px-1 text-[10px] text-ink-muted">
+                        <span className="ml-1 inline-block rounded bg-surface px-1 text-xs text-ink-muted">
                           분교장
                         </span>
                       )}
                       {school.small && (
-                        <span className="ml-1 inline-block rounded bg-warning-soft px-1 text-[10px] text-warning-text">
+                        <span className="ml-1 inline-block rounded bg-warning-soft px-1 text-xs text-warning-text">
                           소규모
                         </span>
                       )}
                       {school.lat === null && (
                         <span
-                          className="ml-1 inline-block rounded bg-ink/5 px-1 text-[10px] text-ink-muted"
+                          className="ml-1 inline-block rounded bg-surface px-1 text-xs text-ink-muted"
                           title={school.locationMissingReason}
                         >
                           위치 없음
                         </span>
                       )}
                     </td>
-                    <td className="py-0.5 text-right tabular-nums text-ink/80">
+                    <td className="py-2 text-right whitespace-nowrap tabular-nums text-ink">
                       {school.students === null ? "자료 없음" : `${school.students.toLocaleString("ko-KR")}명`}
                     </td>
-                    <td className="py-0.5 pl-2 text-right tabular-nums text-ink-muted">
+                    <td className="py-2 pl-2 text-right tabular-nums text-ink-muted">
                       {school.studentsPerClass === null ? "–" : school.studentsPerClass.toFixed(1)}
                     </td>
                   </tr>
@@ -364,11 +403,11 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
         )}
       </section>}
 
-      <section className="mb-4">
-        {!bundle.closedSchools ? <p className="text-xs text-ink-muted">폐교 자료 미제공 · {bundle.manifest.features.closedSchools.status === "unavailable" && bundle.manifest.features.closedSchools.reason}</p> :
+      <section className="mb-5 border-t border-line pt-4">
+        {!bundle.closedSchools ? <p className="text-xs leading-relaxed text-ink-muted">폐교 자료 미제공 · {bundle.manifest.features.closedSchools.status === "unavailable" && bundle.manifest.features.closedSchools.reason}</p> :
         <details data-testid="closed-schools-section">
-          <summary className="cursor-pointer text-xs text-ink-muted hover:text-ink">
-            폐교 목록 ({regionClosedSchools.length}개)
+          <summary className="min-h-10 cursor-pointer text-[13px] font-medium text-ink-muted hover:text-ink">
+            {bundle.closedSchools.detailScope === "unused-only" ? "미활용 폐교 목록" : "폐교 목록"} ({regionClosedSchools.length}개)
           </summary>
           {regionClosedSchools.length === 0 ? (
             <p className="mt-2 text-xs text-ink-muted">이 명단에 등재된 폐교가 없습니다</p>
@@ -393,7 +432,7 @@ export default function RegionPanel({ bundle, highlightedSchoolId, onHighlightSc
         </details>}
       </section>
 
-      <footer className="text-[10px] text-ink-muted">
+      <footer className="text-xs leading-relaxed text-ink-muted">
         {file ? `${file.source.name} · ${referenceDateLabel(file)}` : "자료 미제공"}
       </footer>
     </div>

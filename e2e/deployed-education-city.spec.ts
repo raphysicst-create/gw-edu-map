@@ -11,7 +11,7 @@ test("deployed education view follows the limited 2022 Gangwon release", async (
   await expect(page.locator("#school-map")).toHaveAttribute("data-map-ready", "true");
   const legend = page.getByTestId("metric-legend");
   await expect(legend).toContainText("147,101명");
-  await expect(page.getByRole("complementary")).not.toBeVisible();
+  await expect(page.getByRole("complementary", { name: "학교 탐색 및 시군 통계" })).not.toBeVisible();
 
   await page.getByRole("button", { name: "교육여건", exact: true }).click();
   await expect(legend).toContainText("학급당 학생수");

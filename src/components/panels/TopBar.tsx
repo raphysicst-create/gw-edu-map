@@ -1,87 +1,107 @@
+"use client";
+
 import type { DataBundle } from "@/lib/data/types";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
+import { useMapQuery, type MapPanelView } from "@/lib/state/urlState";
 
-import MapTopicMenu from "./MapTopicMenu";
+import IndicatorMenu from "./IndicatorMenu";
 import KpiTiles, { KPI_INDICATOR_IDS } from "./KpiTiles";
 import MetricCommandRail from "./MetricCommandRail";
 
 export interface TopBarProps {
-  /**
-   * The current `indicator` URL param. NOT used for the "기준 …" caption
-   * (Task 5 fix round 1, coordinator ruling — see the caption's own
-   * comment below); kept as a prop because the caller (Dashboard.tsx)
-   * already has it on hand and IndicatorMenu's popover reads its own copy
-   * via useMapQuery() regardless, so this stays available for any future
-   * TopBar need without forcing a Dashboard.tsx change to add it back.
-   */
   indicatorId: string;
   onExploreIssues?: () => void;
-  /** null while DataProvider is loading/erroring — IndicatorMenu and KpiTiles show skeletons in that case. */
   bundle: DataBundle | null;
   preparing?: boolean;
 }
+
+const VIEWS: { id: MapPanelView; label: string }[] = [
+  { id: "schools", label: "학교 탐색" },
+  { id: "issues", label: "교육문제" },
+  { id: "statistics", label: "시군 통계" },
+];
 
 function SkeletonBar({ className }: { className: string }) {
   return <div aria-hidden className={`animate-pulse rounded bg-ink/10 ${className}`} />;
 }
 
-/**
- * The status-room header: title and indicator controls above a persistent
- * KPI rail. `relative z-40` keeps this whole header — and
- * IndicatorMenu's absolutely-positioned popover inside it — painted above
- * the deck.gl canvas below (which has no z-index of its own, but sits later
- * in DOM order in the same stacking context and would otherwise paint over
- * an unstacked header).
- */
+/** One shared navigation for the desktop sidebar and mobile tab strip. */
 export default function TopBar({ bundle, onExploreIssues, preparing = false }: TopBarProps) {
-  // Task 5 fix round 1 (coordinator ruling): this caption sits directly
-  // beside KpiTiles' 4 fixed KESS-sourced tiles, so it must show THEIR OWN
-  // reference date — never the currently-selected MAP indicator's (that
-  // stays exactly where it already showed, in Legend and RegionPanel's own
-  // footer). Anchored on KPI_INDICATOR_IDS[0] rather than the `indicatorId`
-  // prop; all 4 KPI tiles are KESS-sourced and share one referenceDate, so
-  // any of the 4 would give the same value. This bug was invisible before
-  // Task 5 because every indicator file happened to share one referenceDate
-  // — 폐교 지표 (2026-07-16) is the first to genuinely differ from KESS's
-  // (2026-04-01). Rendered as the raw ISO date string (not the
-  // no-zero-pad "년.월.일" `referenceDateLabel` format RegionPanel's footer
-  // still uses) to match Legend's own "기준일 {referenceDate}" convention —
-  // one consistent date format for the two reference-date captions that
-  // now coexist in the same view.
+  const query = useMapQuery();
+  // This date belongs to the fixed province-wide KPIs. A selected map
+  // indicator can have a different reference date (for example 폐교).
   const kpiFile = bundle?.indicators[KPI_INDICATOR_IDS[0]];
 
   return (
     <div className="cyber-command" data-map-obstacle="header">
-    <header className="cyber-header flex w-full min-w-0 flex-col items-stretch gap-1 px-3 py-1 lg:flex-row lg:items-center lg:gap-5 lg:px-5 lg:py-0">
-      <span className="cyber-brand flex min-h-11 shrink-0 items-center pl-1 text-sm font-bold tracking-wide text-ink lg:text-base">{ACTIVE_PROFILE.province.shortName} 교육지도<span className="ml-3 text-[10px] font-normal text-accent-text">개인 업무 참고용</span></span>
-      {bundle?.manifest.releaseStatus === "limited" && <span className="text-[11px] text-warning-text">{bundle.manifest.latestYear}년 통계 · 제한 공개</span>}
+      <header className="cyber-header atlas-header">
+        <span className="cyber-brand">{ACTIVE_PROFILE.province.name} 교육지도</span>
+        <a className="atlas-header-context" href="https://blog.naver.com/raphysicst" target="_blank" rel="noopener noreferrer">https://blog.naver.com/raphysicst</a>
+        <div className="atlas-header-meta">
+          {bundle?.manifest.releaseStatus === "limited" && (
+            <span className="atlas-release-status">일부 자료 공개</span>
+          )}
+          <span data-testid="topbar-reference-date" className="atlas-reference-date tabular-nums">
+            {bundle && kpiFile ? `기준 ${kpiFile.referenceDate}` : preparing ? "자료 준비 중" : <SkeletonBar className="h-4 w-24" />}
+          </span>
+        </div>
+      </header>
 
-      {bundle ? (
-        <MapTopicMenu series={bundle.series} onExploreIssues={onExploreIssues} />
-      ) : preparing ? <span className="text-sm text-ink-muted">공식 자료 확인 중</span> : (
-        <SkeletonBar className="h-7 w-56" />
-      )}
+      <aside className="atlas-sidebar" aria-label="교육지도 탐색">
+        <div className="atlas-sidebar-label">탐색</div>
+        <nav className="atlas-primary-nav" aria-label="주요 탐색">
+          {VIEWS.map(({ id, label }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={query.view === id}
+              onClick={() => {
+                query.setView(id);
+                onExploreIssues?.();
+              }}
+            >
+              <span>{label}</span>
+              <span className="atlas-nav-indicator" aria-hidden="true" />
+            </button>
+          ))}
+        </nav>
 
-    </header>
-    <section aria-label="강원 교육 현황" className="cyber-kpi-rail flex min-w-0 items-center gap-3">
-      <span className="hidden shrink-0 text-[11px] font-bold tracking-[0.08em] text-accent-text lg:block">강원 현황</span>
-      <div className="min-w-0 flex-1 overflow-x-auto overscroll-x-contain">
-        {bundle ? (
-          <KpiTiles indicators={bundle.indicators} series={bundle.series} manifest={bundle.manifest} />
-        ) : preparing ? <p className="py-3 text-xs text-ink-muted">자료 확인 후 지표를 공개합니다.</p> : (
-          <div className="flex items-center gap-2" aria-hidden>
-            {Array.from({ length: 4 }).map((_, i) => (
-              <SkeletonBar key={i} className="h-14 min-w-36 flex-1" />
-            ))}
-          </div>
+        {bundle && (
+          <>
+            <div className="atlas-metric-scroll">
+              <MetricCommandRail />
+            </div>
+            <div className="atlas-all-indicators">
+              <IndicatorMenu series={bundle.series} />
+            </div>
+          </>
         )}
+        <div className="atlas-sidebar-scope">
+          <strong>{ACTIVE_PROFILE.province.name}</strong>
+          <span>18개 시군 · 초·중·고·특수학교</span>
+        </div>
+      </aside>
 
-      </div>
-      <span data-testid="topbar-reference-date" className="hidden shrink-0 text-[11px] tabular-nums text-ink-muted lg:block">
-        {bundle && kpiFile ? `기준 ${kpiFile.referenceDate}` : preparing ? "자료 준비 중" : <SkeletonBar className="h-4 w-20" />}
-      </span>
-    </section>
-    {bundle && <MetricCommandRail />}
+      <section className="atlas-overview" aria-label="강원 교육 현황">
+        <div className="atlas-overview-heading">
+          <div>
+            <h1>지역별 교육 현황</h1>
+            <p>강원 18개 시군의 학교와 교육 여건을 살펴보세요.</p>
+          </div>
+          {bundle && <span className="atlas-year">{bundle.manifest.latestYear}년 통계</span>}
+        </div>
+        <div className="cyber-kpi-rail">
+          {bundle ? (
+            <KpiTiles indicators={bundle.indicators} series={bundle.series} manifest={bundle.manifest} />
+          ) : preparing ? (
+            <p className="py-5 text-sm text-ink-muted">공식 자료를 확인하고 있습니다. 확인된 지표부터 공개합니다.</p>
+          ) : (
+            <div className="grid grid-cols-2 gap-5 py-5 md:grid-cols-4" aria-hidden>
+              {Array.from({ length: 4 }).map((_, i) => <SkeletonBar key={i} className="h-20" />)}
+            </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

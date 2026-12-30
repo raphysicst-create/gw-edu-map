@@ -4,6 +4,37 @@ import type { BitmapLayerProps } from "@deck.gl/layers";
 
 import type { BasemapMode } from "@/components/map/basemapPref";
 
+export type BasemapStatus = "loading" | "ready" | "error";
+
+/** Browser requests only visible tiles; its HTTP cache honors OSM cache headers. */
+export function makeOpenStreetMapLayer(onStatus: (status: BasemapStatus) => void) {
+  return new TileLayer<ImageBitmap>({
+    id: "basemap-osm",
+    data: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    tileSize: 256,
+    minZoom: 6,
+    maxZoom: 19,
+    extent: BASEMAP_EXTENT,
+    maxRequests: 4,
+    maxCacheSize: 64,
+    pickable: false,
+    parameters: { depthWriteEnabled: false },
+    onTileLoad: () => onStatus("ready"),
+    onTileError: () => onStatus("error"),
+    renderSubLayers: (props) => {
+      const { boundingBox } = props.tile;
+      return new BitmapLayer(props as unknown as BitmapLayerProps, {
+        data: undefined,
+        image: props.data,
+        bounds: [
+          boundingBox[0][0], boundingBox[0][1],
+          boundingBox[1][0], boundingBox[1][1],
+        ],
+      });
+    },
+  });
+}
+
 /** The two modes that actually draw tiles — `off` never reaches these factories (DeckMap keeps the layer slots `null`). */
 export type BasemapTiles = Exclude<BasemapMode, "off">;
 
@@ -147,7 +178,7 @@ export function makeBasemapLayer(key: string, tiles: BasemapTiles) {
   });
 }
 
-/** Navy wash strength per source; the night wash blends tile edges into the HUD floor. */
+/** Paper wash strength per source; keeps imagery quiet behind the data. */
 const WASH_ALPHA: Record<BasemapTiles, number> = { night: 210, satellite: 158, base: 182 };
 
 /** One datum: a single closed ring (deck.gl `Position[]`, i.e. `[lng, lat]` tuples). */
@@ -173,8 +204,8 @@ const WASH_RING: [number, number][] = [
 const WASH_DATA: WashDatum[] = [{ polygon: WASH_RING }];
 
 /**
- * A translucent navy wash drawn over the tiles to keep map labels and data
- * symbols legible against the HUD floor.
+ * A translucent paper wash drawn over the tiles to keep map labels and data
+ * symbols legible against the light canvas.
  * It's a polygon, not a `tintColor` on the BitmapLayer, because `tintColor`
  * is multiplicative and can only darken (spec "검증된 사실"). Flat (not
  * extruded → no lighting applied, so the color is exactly the literal
@@ -187,7 +218,7 @@ export function makeBasemapWashLayer(tiles: BasemapTiles) {
     id: "basemap-wash",
     data: WASH_DATA,
     getPolygon: (d) => d.polygon,
-    getFillColor: [8, 20, 33, WASH_ALPHA[tiles]],
+    getFillColor: [239, 241, 233, WASH_ALPHA[tiles]],
     filled: true,
     extruded: false,
     pickable: false,

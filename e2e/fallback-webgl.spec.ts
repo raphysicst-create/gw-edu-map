@@ -1,4 +1,4 @@
-import { expect, test } from "./fixtures";
+import { openPanel, expect, test } from "./fixtures";
 
 // Task 6, Section A.1 — MapShell shows MapFallback's table instead of the 3D
 // map when `document.createElement('canvas').getContext('webgl2')` fails.
@@ -22,7 +22,7 @@ test("WebGL2 컨텍스트를 생성할 수 없으면 지도 대신 표를 보여
   });
   page.on("pageerror", (error) => consoleErrors.push(error.message));
 
-  await page.goto("/");
+  await page.goto("/?view=schools");
 
   // Confirms the launch flag actually took effect, independent of this
   // app's own MapShell logic — if this assertion ever fails, the flag
@@ -44,9 +44,9 @@ test("WebGL2 컨텍스트를 생성할 수 없으면 지도 대신 표를 보여
 for (const width of [1440, 390]) {
   test(`WebGL 대체 화면 ${width}px: 학교 선택·공유 링크·통계·선택 해제`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto("/");
+    await page.goto("/?view=schools");
     await expect(page.getByTestId("map-fallback-reason")).toBeVisible();
-    await page.getByRole("button", { name: "학교·통계", exact: true }).click();
+    await openPanel(page);
     await page.getByRole("searchbox", { name: "학교명 검색" }).fill("강원테스트초등학교");
     await page.getByTestId("school-row-e2e-school-01").click();
     const detail = page.getByTestId("fallback-school-detail");
@@ -55,15 +55,14 @@ for (const width of [1440, 390]) {
     await expect(detail).toBeFocused();
     await expect(detail.getByRole("heading")).toBeInViewport();
     const heading = (await detail.getByRole("heading").boundingBox())!;
-    const header = (await page.locator(".cyber-command").boundingBox())!;
+    const header = (await page.getByRole("banner").boundingBox())!;
     expect(heading.y).toBeGreaterThanOrEqual(header.y + header.height);
     await expect(page).toHaveURL(/school=e2e-school-01/);
     await page.reload();
     await expect(detail).toBeVisible();
     await detail.getByRole("button", { name: "해당 시군 통계 보기" }).click();
-    await expect(page.getByRole("tab", { name: "시군 통계" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("button", { name: "시군 통계", exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page).toHaveURL(/region=51110/);
-    await page.getByRole("button", { name: "패널 닫기", exact: true }).click();
     await detail.getByRole("button", { name: "학교 선택 해제" }).click();
     await expect(detail).toHaveCount(0);
     await expect(page).not.toHaveURL(/school=/);

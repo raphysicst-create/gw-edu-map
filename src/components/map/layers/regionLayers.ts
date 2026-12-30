@@ -9,7 +9,7 @@ import { mix, type RGB } from "@/lib/colors";
 type RGBA = [number, number, number, number];
 
 /** 시군 바닥판(`footprint`) 채움 색이자 바닥판(plate) 색 — 비선택 시군은 이 색 쪽으로 45% 페이드(라이트 테마: 어둡게 하면 탁해진다). 단일 원천: 바닥판 `getFillColor` 도 이 상수를 쓴다. */
-const PLATE: RGB = [255, 252, 246];
+const PLATE: RGB = [253, 252, 248];
 const UNSELECTED_FADE = 0.45;
 /** Default deck.gl `transitions` duration (ms) for this layer's animated props — see the `transitionDuration` option below. */
 const DEFAULT_TRANSITION_DURATION = 600;
@@ -46,8 +46,8 @@ export function makeNeighborsLayer(fc: NeighborFeatureCollection, opts: Neighbor
     data: fc,
     filled: true,
     stroked: true,
-    getFillColor: masked ? [255, 255, 255, 90] : [232, 228, 220],
-    getLineColor: masked ? [120, 110, 100, 120] : [190, 182, 170],
+    getFillColor: masked ? [253, 252, 248, 90] : [229, 232, 221],
+    getLineColor: masked ? [116, 127, 112, 120] : [183, 193, 177],
     lineWidthMinPixels: 1,
     pickable: false,
     updateTriggers: {
@@ -64,7 +64,7 @@ type RegionsFeatureCollection = FeatureCollection<
 
 /**
  * Ground-level 바닥판 of all 14 시군, drawn under the extruded `regions`
- * layer: a paper-colored plate (`PLATE` [255,252,246] — 밝은 디오라마, spec §4) with a
+ * layer: a paper-colored plate (`PLATE` [253,252,248] — 밝은 디오라마, spec §4) with a
  * warm gray outline. `extruded: true` on a GeoJsonLayer suppresses its own
  * stroke sub-layer, so this flat footprint is what makes the base outline
  * visible; the fill is what sits under the flat `region-islands` parts.
@@ -79,7 +79,7 @@ export function makeFootprintLayer(fc: RegionsFeatureCollection) {
     stroked: true,
     lineWidthUnits: "pixels",
     getLineWidth: 1,
-    getLineColor: [200, 192, 180, 200],
+    getLineColor: [189, 199, 181, 200],
     pickable: false,
   });
 }
@@ -280,7 +280,7 @@ export function makeRegionTopRingsLayer(rings: RegionTopRingDatum[], opts: Regio
     getPath: (d): Point3[] => d.ring.map(([x, y]) => [x, y, opts.elevationOf(d.code) + 5]),
     widthUnits: "pixels",
     getWidth: (d) => (d.code === selectedCode ? 2 : 1),
-    getColor: (d): RGBA => (d.code === selectedCode ? [28, 35, 49, 230] : [60, 60, 70, 120]),
+    getColor: (d): RGBA => (d.code === selectedCode ? [37, 99, 79, 230] : [84, 106, 87, 120]),
     jointRounded: true,
     shadowEnabled: false,
     pickable: false,

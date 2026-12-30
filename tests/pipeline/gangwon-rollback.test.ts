@@ -8,6 +8,9 @@ import { preparationManifest, publishRelease, readGangwonRegister, validateRelea
 import type { ReleaseManifest } from "../../src/lib/data/release";
 import type { SourceRegister } from "../../scripts/pipeline/gangwon/source-register";
 
+// Copies and hashes two complete releases; Windows disk scanning can exceed 5s.
+vi.setConfig({ testTimeout: 30_000, hookTimeout: 30_000 });
+
 vi.mock("node:fs/promises", async importOriginal => {
   const actual = await importOriginal<typeof import("node:fs/promises")>();
   return { ...actual, rename: vi.fn(actual.rename) };

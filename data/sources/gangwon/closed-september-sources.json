@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "profileId": "gangwon",
+  "sources": [
+    {
+      "sourceId": "gwe-closed-20260901",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "2026-09-01 폐교재산 관리현황",
+      "landingUrl": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307210725134&bbsSn=55934",
+      "downloadUrl": "https://www.gwe.go.kr/cmm/fileDown.do?encKey=MTI4Njgy&type=bbs",
+      "officialEvidenceUrl": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307210725134&bbsSn=55934",
+      "referenceDate": "2026-09-01",
+      "publishedAt": "2026-09-15",
+      "retrievedAt": "2026-09-27T00:36:06.472Z",
+      "scope": "2026-09-01 보유재산 200건(자체활용29·대부121·미활용50). 누적폐지491·처리종결291. 직접 게시 집계와 전체명단 17교육지원청·활용구분별 대조. 속초0·양양6 분리. 초계초 시군은 원문 주소 및 교육청 합계로 고성 보정. 미활용 면적은 교육청 직접 게시 엑셀 우선. 위치 좌표 없음.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "폐교명",
+        "학교급",
+        "시군",
+        "주소",
+        "폐교연도",
+        "활용상태",
+        "면적",
+        "교육지원청별 합계"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "a55d0717889db9dfd72a6055a60c6486914196a946821559c31e1d1850afa0db",
+      "localPath": "data/raw/gangwon/national/closed-20260901.xlsx",
+      "parserVersion": "gangwon-closed-september-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 직접 게시물 55934 첨부2건과 공공데이터포털 제공기관7801000·강원교육청·동일기준일 전체200건 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "3개 공식 원문의 전체·지역·활용구분 합계 및 미활용50건 학교명·폐교연도 연결 검사. 이름표기 대응2건, 지역보정1건과 면적 차이는 가공 보고서 기록. 사실값만 추출."
+      },
+      "limitations": [
+        "기준일 시점 보유재산이며 누적 폐지학교 전체 명단은 아님",
+        "원문 시군·면적 충돌은 출처 우선순위와 대조 근거를 가공 보고서에 남김",
+        "공식 좌표 미수록으로 폐교 위치 점 미제공",
+        "최근10년 폐지44건은 처분된 재산 포함 도 전체 집계; 지역별 추정 금지"
+      ],
+      "requiresSession": true,
+      "requestHeaders": {
+        "Referer": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307210725134&bbsSn=55934"
+      }
+    },
+    {
+      "sourceId": "gwe-unused-20260901",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "2026-09-01 미활용 폐교재산 50건",
+      "landingUrl": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307210725134&bbsSn=55934",
+      "downloadUrl": "https://www.gwe.go.kr/cmm/fileDown.do?encKey=MTI4Njgz&type=bbs",
+      "officialEvidenceUrl": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307210725134&bbsSn=55934",
+      "referenceDate": "2026-09-01",
+      "publishedAt": "2026-09-15",
+      "retrievedAt": "2026-09-27T00:36:06.473Z",
+      "scope": "2026-09-01 보유재산 200건(자체활용29·대부121·미활용50). 누적폐지491·처리종결291. 직접 게시 집계와 전체명단 17교육지원청·활용구분별 대조. 속초0·양양6 분리. 초계초 시군은 원문 주소 및 교육청 합계로 고성 보정. 미활용 면적은 교육청 직접 게시 엑셀 우선. 위치 좌표 없음.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "폐교명",
+        "학교급",
+        "시군",
+        "주소",
+        "폐교연도",
+        "활용상태",
+        "면적",
+        "교육지원청별 합계"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "e23afe3e2eb5d59b79b866c3c00471248de77153eb8a8671f1d1095022d3e99b",
+      "localPath": "data/raw/gangwon/national/unused-20260901.xlsx",
+      "parserVersion": "gangwon-closed-september-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 직접 게시물 55934 첨부2건과 공공데이터포털 제공기관7801000·강원교육청·동일기준일 전체200건 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "3개 공식 원문의 전체·지역·활용구분 합계 및 미활용50건 학교명·폐교연도 연결 검사. 이름표기 대응2건, 지역보정1건과 면적 차이는 가공 보고서 기록. 사실값만 추출."
+      },
+      "limitations": [
+        "기준일 시점 보유재산이며 누적 폐지학교 전체 명단은 아님",
+        "원문 시군·면적 충돌은 출처 우선순위와 대조 근거를 가공 보고서에 남김",
+        "공식 좌표 미수록으로 폐교 위치 점 미제공",
+        "최근10년 폐지44건은 처분된 재산 포함 도 전체 집계; 지역별 추정 금지"
+      ],
+      "requiresSession": true,
+      "requestHeaders": {
+        "Referer": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307210725134&bbsSn=55934"
+      }
+    },
+    {
+      "sourceId": "gwe-closed-directory-20260901",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "전국폐교재산표준데이터 중 강원교육청 보유재산 200건",
+      "landingUrl": "https://www.data.go.kr/data/15107729/standard.do",
+      "downloadUrl": "https://www.data.go.kr/download/standard.json?publicDataPk=15107729&svcTableNm=tn_pubr_public_cls_co_svc&totalCount=1320&perPage=10000&page=1&colNmList=CTPV_ED_CD&colNmList=CTPV_ED_NM&colNmList=ED_CD&colNmList=ED_NM&colNmList=CTPV_CD&colNmList=CTPV_NM&colNmList=SGG_CD&colNmList=SGG_NM&colNmList=CLS_CO_NM&colNmList=CLS_CO_YR&colNmList=SCHL_RK_SE_NM&colNmList=PRCUSE_STUS_SE_NM&colNmList=BLDG_TOTAREA&colNmList=SITE&colNmList=PIC_DEPT_NM&colNmList=PIC_TELNO&colNmList=RDNMADR&colNmList=LNMADR&colNmList=CRTR_YMD",
+      "officialEvidenceUrl": "https://www.data.go.kr/data/15107729/standard.do",
+      "referenceDate": "2026-09-01",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:36:06.475Z",
+      "scope": "2026-09-01 보유재산 200건(자체활용29·대부121·미활용50). 누적폐지491·처리종결291. 직접 게시 집계와 전체명단 17교육지원청·활용구분별 대조. 속초0·양양6 분리. 초계초 시군은 원문 주소 및 교육청 합계로 고성 보정. 미활용 면적은 교육청 직접 게시 엑셀 우선. 위치 좌표 없음.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "폐교명",
+        "학교급",
+        "시군",
+        "주소",
+        "폐교연도",
+        "활용상태",
+        "면적",
+        "교육지원청별 합계"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "5765126d86dc68d7cc1ef6a28445973a4173cb7e4bf2aa3f776624fa38002c27",
+      "localPath": "data/raw/gangwon/national/closed-standard-data.json",
+      "parserVersion": "gangwon-closed-september-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 직접 게시물 55934 첨부2건과 공공데이터포털 제공기관7801000·강원교육청·동일기준일 전체200건 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "3개 공식 원문의 전체·지역·활용구분 합계 및 미활용50건 학교명·폐교연도 연결 검사. 이름표기 대응2건, 지역보정1건과 면적 차이는 가공 보고서 기록. 사실값만 추출."
+      },
+      "limitations": [
+        "기준일 시점 보유재산이며 누적 폐지학교 전체 명단은 아님",
+        "원문 시군·면적 충돌은 출처 우선순위와 대조 근거를 가공 보고서에 남김",
+        "공식 좌표 미수록으로 폐교 위치 점 미제공",
+        "최근10년 폐지44건은 처분된 재산 포함 도 전체 집계; 지역별 추정 금지"
+      ]
+    }
+  ]
+}

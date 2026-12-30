@@ -1,0 +1,806 @@
+{
+  "schemaVersion": 1,
+  "profileId": "gangwon",
+  "sources": [
+    {
+      "sourceId": "kess-school-level-2022",
+      "profileId": "gangwon",
+      "providerName": "한국교육개발원",
+      "providerType": "public-institution",
+      "title": "KESS 2022년 학교별 주요통계",
+      "landingUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "downloadUrl": "https://kess.kedi.re.kr/contents/dataSet/downLoad.do?fileNm=20247303352490.xlsx&userfileNm=x.xlsx",
+      "officialEvidenceUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2022-04-01",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:31.664Z",
+      "scope": "전국 학교별 주요통계 중 강원 초·중·고·특수학교. 폐교 제외·휴교 포함, 본분교 구분.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [
+        "초등학교",
+        "중학교",
+        "고등학교",
+        "특수학교"
+      ],
+      "fields": [
+        "학교명",
+        "시도",
+        "행정구",
+        "본분교",
+        "상태",
+        "학생수_총계_계",
+        "편성학급수_계",
+        "교원수_총계_계"
+      ],
+      "license": "KESS 공개 학교별 데이터셋의 통계 가공 이용; 출처 표기. 제공 페이지의 산출물 송부 안내는 보존하며 원본 XLSX는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "638dea6aef77d13c248a0bbcbb995c8e84aabd689f94f75e6b1c47a8beb86c19",
+      "localPath": "data/raw/gangwon/national/kess-2022.xlsx",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "2026-09-26 공식 KESS 데이터셋 페이지의 학교별(상반기) 연도별 직접 다운로드와 제공기관 확인. 사용자가 전북과 같은 출처 사용을 명시적으로 요청함."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 학교별 통계에서 지역 집계와 학교 사실값만 사용. 원본 출처·기준일·해시 보존; 학교수 원문 열과 본분교/상태 대조. 독립 기관 검증을 뜻하지 않음."
+      },
+      "limitations": [
+        "정부 직접 제공기관 한정 정책은 사용자 요청에 따라 이 공공기관에 대해 확대",
+        "KEDI 학교코드 미수록; 학교별 다년 결합에 사용하지 않음",
+        "원본 엑셀 재배포 제외; 정책 효과를 추정하지 않음"
+      ]
+    },
+    {
+      "sourceId": "kess-school-level-2023",
+      "profileId": "gangwon",
+      "providerName": "한국교육개발원",
+      "providerType": "public-institution",
+      "title": "KESS 2023년 학교별 주요통계",
+      "landingUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "downloadUrl": "https://kess.kedi.re.kr/contents/dataSet/downLoad.do?fileNm=202511821715160.xlsx&userfileNm=x.xlsx",
+      "officialEvidenceUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2023-04-01",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:31.743Z",
+      "scope": "전국 학교별 주요통계 중 강원 초·중·고·특수학교. 폐교 제외·휴교 포함, 본분교 구분.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [
+        "초등학교",
+        "중학교",
+        "고등학교",
+        "특수학교"
+      ],
+      "fields": [
+        "학교명",
+        "시도",
+        "행정구",
+        "본분교",
+        "상태",
+        "학생수_총계_계",
+        "편성학급수_계",
+        "교원수_총계_계"
+      ],
+      "license": "KESS 공개 학교별 데이터셋의 통계 가공 이용; 출처 표기. 제공 페이지의 산출물 송부 안내는 보존하며 원본 XLSX는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "8ac30c1438b9fccf2eb41c54e290340cb534f45890bf18359693eb28b31bf877",
+      "localPath": "data/raw/gangwon/national/kess-2023.xlsx",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "2026-09-26 공식 KESS 데이터셋 페이지의 학교별(상반기) 연도별 직접 다운로드와 제공기관 확인. 사용자가 전북과 같은 출처 사용을 명시적으로 요청함."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 학교별 통계에서 지역 집계와 학교 사실값만 사용. 원본 출처·기준일·해시 보존; 학교수 원문 열과 본분교/상태 대조. 독립 기관 검증을 뜻하지 않음."
+      },
+      "limitations": [
+        "정부 직접 제공기관 한정 정책은 사용자 요청에 따라 이 공공기관에 대해 확대",
+        "KEDI 학교코드 미수록; 학교별 다년 결합에 사용하지 않음",
+        "원본 엑셀 재배포 제외; 정책 효과를 추정하지 않음"
+      ]
+    },
+    {
+      "sourceId": "kess-school-level-2024",
+      "profileId": "gangwon",
+      "providerName": "한국교육개발원",
+      "providerType": "public-institution",
+      "title": "KESS 2024년 학교별 주요통계",
+      "landingUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "downloadUrl": "https://kess.kedi.re.kr/contents/dataSet/downLoad.do?fileNm=202511821729896.xlsx&userfileNm=x.xlsx",
+      "officialEvidenceUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2024-04-01",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:31.814Z",
+      "scope": "전국 학교별 주요통계 중 강원 초·중·고·특수학교. 폐교 제외·휴교 포함, 본분교 구분.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [
+        "초등학교",
+        "중학교",
+        "고등학교",
+        "특수학교"
+      ],
+      "fields": [
+        "학교명",
+        "시도",
+        "행정구",
+        "본분교",
+        "상태",
+        "학생수_총계_계",
+        "편성학급수_계",
+        "교원수_총계_계"
+      ],
+      "license": "KESS 공개 학교별 데이터셋의 통계 가공 이용; 출처 표기. 제공 페이지의 산출물 송부 안내는 보존하며 원본 XLSX는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "30e48d710148057f159c8848fbd9fdbc8943946c7bc6f1cc9de1799e88adbc74",
+      "localPath": "data/raw/gangwon/national/kess-2024.xlsx",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "2026-09-26 공식 KESS 데이터셋 페이지의 학교별(상반기) 연도별 직접 다운로드와 제공기관 확인. 사용자가 전북과 같은 출처 사용을 명시적으로 요청함."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 학교별 통계에서 지역 집계와 학교 사실값만 사용. 원본 출처·기준일·해시 보존; 학교수 원문 열과 본분교/상태 대조. 독립 기관 검증을 뜻하지 않음."
+      },
+      "limitations": [
+        "정부 직접 제공기관 한정 정책은 사용자 요청에 따라 이 공공기관에 대해 확대",
+        "원본 엑셀 재배포 제외; 정책 효과를 추정하지 않음"
+      ]
+    },
+    {
+      "sourceId": "kess-school-level-2025",
+      "profileId": "gangwon",
+      "providerName": "한국교육개발원",
+      "providerType": "public-institution",
+      "title": "KESS 2025년 학교별 주요통계",
+      "landingUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "downloadUrl": "https://kess.kedi.re.kr/contents/dataSet/downLoad.do?fileNm=2026162291710.xlsx&userfileNm=x.xlsx",
+      "officialEvidenceUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2025-04-01",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:31.894Z",
+      "scope": "전국 학교별 주요통계 중 강원 초·중·고·특수학교. 폐교 제외·휴교 포함, 본분교 구분.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [
+        "초등학교",
+        "중학교",
+        "고등학교",
+        "특수학교"
+      ],
+      "fields": [
+        "학교명",
+        "시도",
+        "행정구",
+        "본분교",
+        "상태",
+        "학생수_총계_계",
+        "편성학급수_계",
+        "교원수_총계_계"
+      ],
+      "license": "KESS 공개 학교별 데이터셋의 통계 가공 이용; 출처 표기. 제공 페이지의 산출물 송부 안내는 보존하며 원본 XLSX는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "ed8df2b15d00917d88ab9338fcf90567491af80d7bba41d259e2189342bd0fbb",
+      "localPath": "data/raw/gangwon/national/kess-2025.xlsx",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "2026-09-26 공식 KESS 데이터셋 페이지의 학교별(상반기) 연도별 직접 다운로드와 제공기관 확인. 사용자가 전북과 같은 출처 사용을 명시적으로 요청함."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 학교별 통계에서 지역 집계와 학교 사실값만 사용. 원본 출처·기준일·해시 보존; 학교수 원문 열과 본분교/상태 대조. 독립 기관 검증을 뜻하지 않음."
+      },
+      "limitations": [
+        "정부 직접 제공기관 한정 정책은 사용자 요청에 따라 이 공공기관에 대해 확대",
+        "원본 엑셀 재배포 제외; 정책 효과를 추정하지 않음"
+      ]
+    },
+    {
+      "sourceId": "kess-school-level-2026",
+      "profileId": "gangwon",
+      "providerName": "한국교육개발원",
+      "providerType": "public-institution",
+      "title": "KESS 2026년 학교별 주요통계",
+      "landingUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "downloadUrl": "https://kess.kedi.re.kr/contents/dataSet/downLoad.do?fileNm=2026835615251.xlsx&userfileNm=x.xlsx",
+      "officialEvidenceUrl": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2026-04-01",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:31.964Z",
+      "scope": "전국 학교별 주요통계 중 강원 초·중·고·특수학교. 폐교 제외·휴교 포함, 본분교 구분.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [
+        "초등학교",
+        "중학교",
+        "고등학교",
+        "특수학교"
+      ],
+      "fields": [
+        "학교명",
+        "시도",
+        "행정구",
+        "본분교",
+        "상태",
+        "학생수_총계_계",
+        "편성학급수_계",
+        "교원수_총계_계"
+      ],
+      "license": "KESS 공개 학교별 데이터셋의 통계 가공 이용; 출처 표기. 제공 페이지의 산출물 송부 안내는 보존하며 원본 XLSX는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "5c198da8b32085c2cb6966dde5e9f9c7ce7da1567362f5a6df18ff928520685e",
+      "localPath": "data/raw/gangwon/national/kess-2026.xlsx",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "2026-09-26 공식 KESS 데이터셋 페이지의 학교별(상반기) 연도별 직접 다운로드와 제공기관 확인. 사용자가 전북과 같은 출처 사용을 명시적으로 요청함."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 학교별 통계에서 지역 집계와 학교 사실값만 사용. 원본 출처·기준일·해시 보존; 학교수 원문 열과 본분교/상태 대조. 독립 기관 검증을 뜻하지 않음."
+      },
+      "limitations": [
+        "정부 직접 제공기관 한정 정책은 사용자 요청에 따라 이 공공기관에 대해 확대",
+        "원본 엑셀 재배포 제외; 정책 효과를 추정하지 않음"
+      ]
+    },
+    {
+      "sourceId": "koies-school-locations-20260320",
+      "profileId": "gangwon",
+      "providerName": "한국교육시설안전원",
+      "providerType": "public-institution",
+      "title": "한국교육시설안전원 초중등학교위치 20260320",
+      "landingUrl": "https://www.data.go.kr/data/15159184/fileData.do",
+      "downloadUrl": "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000003630534&fileDetailSn=1&insertDataPrcus=N",
+      "officialEvidenceUrl": "https://www.data.go.kr/data/15159184/fileData.do",
+      "referenceDate": "2026-03-20",
+      "publishedAt": "2026-04-22",
+      "retrievedAt": "2026-09-26T06:51:32.018Z",
+      "scope": "전국 초·중·고 위치 CSV 중 강원 학교. 특수학교 미수록.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [
+        "초등학교",
+        "중학교",
+        "고등학교"
+      ],
+      "fields": [
+        "학교ID",
+        "학교명",
+        "학교급구분",
+        "본교분교구분",
+        "운영상태",
+        "소재지도로명주소",
+        "위도",
+        "경도",
+        "데이터기준일자"
+      ],
+      "license": "공공데이터포털 이용허락범위 제한 없음",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "f11857f1a7347d25bfa4b3398de1efee45dafea21c18f996f692f12032ee168c",
+      "localPath": "data/raw/gangwon/national/locations-20260320.csv",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공공데이터포털 제공기관 한국교육시설안전원 및 파일데이터 로그인 없이 다운로드 가능 안내 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 CSV와 제공 페이지 이용허락범위 제한 없음 확인; 시군·학교급·본분교·학교명 유일 매칭만 사용"
+      },
+      "limitations": [
+        "통계 기준일 2026-04-01과 위치 기준일 2026-03-20을 구별",
+        "특수학교 및 매칭 불확실 학교는 좌표 결측 유지"
+      ]
+    },
+    {
+      "sourceId": "gwe-school-map-420061800",
+      "profileId": "gangwon",
+      "providerName": "강원명진학교",
+      "providerType": "school",
+      "title": "강원명진학교 공식 찾아오시는 길",
+      "landingUrl": "https://mj.gwe.sc.kr/openMap/view.do?m=0210&s=mj",
+      "downloadUrl": "https://mj.gwe.sc.kr/openMap/view.do?m=0210&s=mj",
+      "officialEvidenceUrl": "https://mj.gwe.sc.kr/openMap/view.do?m=0210&s=mj",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:32.033Z",
+      "scope": "학교가 공식 찾아오시는 길에 게시한 위치 사실값. 기준일은 확인일이며 과거 학교 위치를 뜻하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [
+        "특수학교"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "license": "학교 공식 안내의 공개 위치 사실값만 사용·출처표시. 지도 타일·이미지·웹페이지는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "96ca69fe9b95539ca35eba3850be2b06dede5335e0e2e9c054263cc15c8802e5",
+      "localPath": "data/raw/gangwon/national/special-420061800-map.html",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "KESS 학교별 원문의 학교 홈페이지에서 실제 메인 메뉴의 찾아오시는 길로 이동하여 학교명과 게시 좌표 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "전북과 같은 학교 공식 안내 보완 방식. 공식 페이지에 게시된 좌표만 사용하며 지도 제공업체의 API·지오코더·타일은 호출/저장하지 않음"
+      },
+      "limitations": [
+        "학교가 게시한 좌표의 확인일 기준",
+        "통계와 위치의 기준일이 다름"
+      ]
+    },
+    {
+      "sourceId": "gwe-school-map-420062400",
+      "profileId": "gangwon",
+      "providerName": "춘천계성학교",
+      "providerType": "school",
+      "title": "춘천계성학교 공식 찾아오시는 길",
+      "landingUrl": "https://kds76.gwe.sc.kr/openMap/view.do?m=0108&s=kds",
+      "downloadUrl": "https://kds76.gwe.sc.kr/openMap/view.do?m=0108&s=kds",
+      "officialEvidenceUrl": "https://kds76.gwe.sc.kr/openMap/view.do?m=0108&s=kds",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:32.034Z",
+      "scope": "학교가 공식 찾아오시는 길에 게시한 위치 사실값. 기준일은 확인일이며 과거 학교 위치를 뜻하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [
+        "특수학교"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "license": "학교 공식 안내의 공개 위치 사실값만 사용·출처표시. 지도 타일·이미지·웹페이지는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "be42cd39d8265211f24b596fe441828ec9b98b320e80ac22966806446f215301",
+      "localPath": "data/raw/gangwon/national/special-420062400-map.html",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "KESS 학교별 원문의 학교 홈페이지에서 실제 메인 메뉴의 찾아오시는 길로 이동하여 학교명과 게시 좌표 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "전북과 같은 학교 공식 안내 보완 방식. 공식 페이지에 게시된 좌표만 사용하며 지도 제공업체의 API·지오코더·타일은 호출/저장하지 않음"
+      },
+      "limitations": [
+        "학교가 게시한 좌표의 확인일 기준",
+        "통계와 위치의 기준일이 다름"
+      ]
+    },
+    {
+      "sourceId": "gwe-school-map-420063015",
+      "profileId": "gangwon",
+      "providerName": "봉대가온학교",
+      "providerType": "school",
+      "title": "봉대가온학교 공식 찾아오시는 길",
+      "landingUrl": "https://gaon.gwe.sc.kr/openMap/view.do?m=0103&s=gaon",
+      "downloadUrl": "https://gaon.gwe.sc.kr/openMap/view.do?m=0103&s=gaon",
+      "officialEvidenceUrl": "https://gaon.gwe.sc.kr/openMap/view.do?m=0103&s=gaon",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:32.034Z",
+      "scope": "학교가 공식 찾아오시는 길에 게시한 위치 사실값. 기준일은 확인일이며 과거 학교 위치를 뜻하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [
+        "특수학교"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "license": "학교 공식 안내의 공개 위치 사실값만 사용·출처표시. 지도 타일·이미지·웹페이지는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "f24f02e137078c5962673f72bfeb82d263da5af43d938fe73191a2e1265d223e",
+      "localPath": "data/raw/gangwon/national/special-420063015-map.html",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "KESS 학교별 원문의 학교 홈페이지에서 실제 메인 메뉴의 찾아오시는 길로 이동하여 학교명과 게시 좌표 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "전북과 같은 학교 공식 안내 보완 방식. 공식 페이지에 게시된 좌표만 사용하며 지도 제공업체의 API·지오코더·타일은 호출/저장하지 않음"
+      },
+      "limitations": [
+        "학교가 게시한 좌표의 확인일 기준",
+        "통계와 위치의 기준일이 다름"
+      ]
+    },
+    {
+      "sourceId": "gwe-school-map-420063020",
+      "profileId": "gangwon",
+      "providerName": "태백라온학교",
+      "providerType": "school",
+      "title": "태백라온학교 공식 찾아오시는 길",
+      "landingUrl": "https://tbraon.gwe.sc.kr/openMap/view.do?m=1387434&s=tbmirae",
+      "downloadUrl": "https://tbraon.gwe.sc.kr/openMap/view.do?m=1387434&s=tbmirae",
+      "officialEvidenceUrl": "https://tbraon.gwe.sc.kr/openMap/view.do?m=1387434&s=tbmirae",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:32.036Z",
+      "scope": "학교가 공식 찾아오시는 길에 게시한 위치 사실값. 기준일은 확인일이며 과거 학교 위치를 뜻하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [
+        "특수학교"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "license": "학교 공식 안내의 공개 위치 사실값만 사용·출처표시. 지도 타일·이미지·웹페이지는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "3a6471e00b09fd93838655787a0dc7f833f85127d97de20f1a728e0d288af1b0",
+      "localPath": "data/raw/gangwon/national/special-420063020-map.html",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "KESS 학교별 원문의 학교 홈페이지에서 실제 메인 메뉴의 찾아오시는 길로 이동하여 학교명과 게시 좌표 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "전북과 같은 학교 공식 안내 보완 방식. 공식 페이지에 게시된 좌표만 사용하며 지도 제공업체의 API·지오코더·타일은 호출/저장하지 않음"
+      },
+      "limitations": [
+        "학교가 게시한 좌표의 확인일 기준",
+        "통계와 위치의 기준일이 다름"
+      ]
+    },
+    {
+      "sourceId": "gwe-school-map-420063200",
+      "profileId": "gangwon",
+      "providerName": "강릉오성학교",
+      "providerType": "school",
+      "title": "강릉오성학교 공식 찾아오시는 길",
+      "landingUrl": "https://knose.gwe.sc.kr/openMap/view.do?m=0107&s=knose",
+      "downloadUrl": "https://knose.gwe.sc.kr/openMap/view.do?m=0107&s=knose",
+      "officialEvidenceUrl": "https://knose.gwe.sc.kr/openMap/view.do?m=0107&s=knose",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:32.037Z",
+      "scope": "학교가 공식 찾아오시는 길에 게시한 위치 사실값. 기준일은 확인일이며 과거 학교 위치를 뜻하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [
+        "특수학교"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "license": "학교 공식 안내의 공개 위치 사실값만 사용·출처표시. 지도 타일·이미지·웹페이지는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "7b92940a88ecb5ddc464142cb83ef8fac3c63c92f74bcde0faf5f4b62683a1b2",
+      "localPath": "data/raw/gangwon/national/special-420063200-map.html",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "KESS 학교별 원문의 학교 홈페이지에서 실제 메인 메뉴의 찾아오시는 길로 이동하여 학교명과 게시 좌표 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "전북과 같은 학교 공식 안내 보완 방식. 공식 페이지에 게시된 좌표만 사용하며 지도 제공업체의 API·지오코더·타일은 호출/저장하지 않음"
+      },
+      "limitations": [
+        "학교가 게시한 좌표의 확인일 기준",
+        "통계와 위치의 기준일이 다름"
+      ]
+    },
+    {
+      "sourceId": "gwe-school-map-420063300",
+      "profileId": "gangwon",
+      "providerName": "원주청원학교",
+      "providerType": "school",
+      "title": "원주청원학교 공식 찾아오시는 길",
+      "landingUrl": "https://chongwon.gwe.sc.kr/openMap/view.do?m=0107&s=chongwon",
+      "downloadUrl": "https://chongwon.gwe.sc.kr/openMap/view.do?m=0107&s=chongwon",
+      "officialEvidenceUrl": "https://chongwon.gwe.sc.kr/openMap/view.do?m=0107&s=chongwon",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:32.038Z",
+      "scope": "학교가 공식 찾아오시는 길에 게시한 위치 사실값. 기준일은 확인일이며 과거 학교 위치를 뜻하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [
+        "특수학교"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "license": "학교 공식 안내의 공개 위치 사실값만 사용·출처표시. 지도 타일·이미지·웹페이지는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "d4cd35e7a549f5cefd14c499b6a276fbd4b7472dbe1a49f68f7855ed92e55057",
+      "localPath": "data/raw/gangwon/national/special-420063300-map.html",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "KESS 학교별 원문의 학교 홈페이지에서 실제 메인 메뉴의 찾아오시는 길로 이동하여 학교명과 게시 좌표 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "전북과 같은 학교 공식 안내 보완 방식. 공식 페이지에 게시된 좌표만 사용하며 지도 제공업체의 API·지오코더·타일은 호출/저장하지 않음"
+      },
+      "limitations": [
+        "학교가 게시한 좌표의 확인일 기준",
+        "통계와 위치의 기준일이 다름"
+      ]
+    },
+    {
+      "sourceId": "gwe-school-map-420063314",
+      "profileId": "gangwon",
+      "providerName": "동해해솔학교",
+      "providerType": "school",
+      "title": "동해해솔학교 공식 찾아오시는 길",
+      "landingUrl": "https://haesol.gwe.sc.kr/openMap/view.do?m=0106&s=haesol",
+      "downloadUrl": "https://haesol.gwe.sc.kr/openMap/view.do?m=0106&s=haesol",
+      "officialEvidenceUrl": "https://haesol.gwe.sc.kr/openMap/view.do?m=0106&s=haesol",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:32.039Z",
+      "scope": "학교가 공식 찾아오시는 길에 게시한 위치 사실값. 기준일은 확인일이며 과거 학교 위치를 뜻하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [
+        "특수학교"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "license": "학교 공식 안내의 공개 위치 사실값만 사용·출처표시. 지도 타일·이미지·웹페이지는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "51c4da3fa2f78a38d3a99f696b837b00c16dd2e8bea1ec89815b130c386fd307",
+      "localPath": "data/raw/gangwon/national/special-420063314-map.html",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "KESS 학교별 원문의 학교 홈페이지에서 실제 메인 메뉴의 찾아오시는 길로 이동하여 학교명과 게시 좌표 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "전북과 같은 학교 공식 안내 보완 방식. 공식 페이지에 게시된 좌표만 사용하며 지도 제공업체의 API·지오코더·타일은 호출/저장하지 않음"
+      },
+      "limitations": [
+        "학교가 게시한 좌표의 확인일 기준",
+        "통계와 위치의 기준일이 다름"
+      ]
+    },
+    {
+      "sourceId": "gwe-school-map-420063500",
+      "profileId": "gangwon",
+      "providerName": "춘천동원학교",
+      "providerType": "school",
+      "title": "춘천동원학교 공식 찾아오시는 길",
+      "landingUrl": "https://dongwon.gwe.sc.kr/openMap/view.do?m=0107&s=dongwon",
+      "downloadUrl": "https://dongwon.gwe.sc.kr/openMap/view.do?m=0107&s=dongwon",
+      "officialEvidenceUrl": "https://dongwon.gwe.sc.kr/openMap/view.do?m=0107&s=dongwon",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:32.040Z",
+      "scope": "학교가 공식 찾아오시는 길에 게시한 위치 사실값. 기준일은 확인일이며 과거 학교 위치를 뜻하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [
+        "특수학교"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "license": "학교 공식 안내의 공개 위치 사실값만 사용·출처표시. 지도 타일·이미지·웹페이지는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "ad845ea9bbf97f3f0a10f80f5ec4de0013151830ac6ad640b8624488ae83c70e",
+      "localPath": "data/raw/gangwon/national/special-420063500-map.html",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "KESS 학교별 원문의 학교 홈페이지에서 실제 메인 메뉴의 찾아오시는 길로 이동하여 학교명과 게시 좌표 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "전북과 같은 학교 공식 안내 보완 방식. 공식 페이지에 게시된 좌표만 사용하며 지도 제공업체의 API·지오코더·타일은 호출/저장하지 않음"
+      },
+      "limitations": [
+        "학교가 게시한 좌표의 확인일 기준",
+        "통계와 위치의 기준일이 다름"
+      ]
+    },
+    {
+      "sourceId": "gwe-school-map-420063600",
+      "profileId": "gangwon",
+      "providerName": "속초청해학교",
+      "providerType": "school",
+      "title": "속초청해학교 공식 찾아오시는 길",
+      "landingUrl": "https://cheonghae.gwe.sc.kr/openMap/view.do?m=0108&s=cheonghae",
+      "downloadUrl": "https://cheonghae.gwe.sc.kr/openMap/view.do?m=0108&s=cheonghae",
+      "officialEvidenceUrl": "https://cheonghae.gwe.sc.kr/openMap/view.do?m=0108&s=cheonghae",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T06:51:32.041Z",
+      "scope": "학교가 공식 찾아오시는 길에 게시한 위치 사실값. 기준일은 확인일이며 과거 학교 위치를 뜻하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [
+        "특수학교"
+      ],
+      "fields": [
+        "latitude",
+        "longitude"
+      ],
+      "license": "학교 공식 안내의 공개 위치 사실값만 사용·출처표시. 지도 타일·이미지·웹페이지는 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "d826b59a09a72e97cbeb7905e142fd734e6384da0e757eb952b8dcbb46433fa0",
+      "localPath": "data/raw/gangwon/national/special-420063600-map.html",
+      "parserVersion": "gangwon-national-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "KESS 학교별 원문의 학교 홈페이지에서 실제 메인 메뉴의 찾아오시는 길로 이동하여 학교명과 게시 좌표 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "전북과 같은 학교 공식 안내 보완 방식. 공식 페이지에 게시된 좌표만 사용하며 지도 제공업체의 API·지오코더·타일은 호출/저장하지 않음"
+      },
+      "limitations": [
+        "학교가 게시한 좌표의 확인일 기준",
+        "통계와 위치의 기준일이 다름"
+      ]
+    }
+  ]
+}

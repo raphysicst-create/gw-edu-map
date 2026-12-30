@@ -3,6 +3,7 @@ import { PROVINCE_CODE, REGION_CODES, regionName, type RegionCode } from "../geo
 import { ACTIVE_PROFILE } from "../profiles";
 import type { School } from "../schools/types";
 import { changeYearRange } from "../stats";
+import { NULL_COLOR, paletteFor } from "../colors";
 import { METRIC_LABELS, resolveIssueMetric } from "./registry";
 import type {
   Designation,
@@ -18,19 +19,13 @@ export const DESIGNATION_LABELS: Record<Designation, string> = {
   attention: "관심지역",
   none: "해당 지정 없음",
 };
-const MISSING: IssueColor = [96, 116, 134, 110];
+const MISSING: IssueColor = [...NULL_COLOR, 110];
 const CATEGORY: Record<Designation, IssueColor> = {
-  decline: [131, 152, 230, 115],
-  attention: [242, 140, 98, 115],
-  none: [57, 79, 98, 70],
+  decline: [122, 102, 149, 130],
+  attention: [175, 105, 72, 130],
+  none: [173, 179, 164, 70],
 };
-const PURPLE = [
-  [48, 58, 108],
-  [70, 87, 154],
-  [95, 116, 196],
-  [131, 152, 230],
-  [176, 185, 255],
-];
+const COUNT_RAMP = paletteFor("neutral");
 const count = (v: number) => v.toLocaleString("ko-KR");
 const strictSum = (values: (number | null)[]) =>
   values.some((v) => v === null)
@@ -42,8 +37,10 @@ export const RESOURCE_METRIC_ISSUES: Readonly<Record<string, string>> = {
   libraries: "reading",
   "care-pilots": "care",
   "care-centers": "care",
+  "together-care-centers": "care",
   "wee-centers": "wellbeing",
   "career-regions": "career",
+  "career-centers": "career",
   "ai-focus-schools": "ai-education",
 };
 export const isResourceMetric = (metric: string) => metric in RESOURCE_METRIC_ISSUES;
@@ -72,9 +69,12 @@ export function issueValue(
 ): number | Designation | null {
   const resourceIssue = RESOURCE_METRIC_ISSUES[metric];
   if (resourceIssue) {
-    const source = data.resourceSources?.[metric] ?? data.resourceSources?.[resourceIssue];
+    const source = data.resourceSources?.[metric] ?? (["care", "career"].includes(resourceIssue) ? undefined : data.resourceSources?.[resourceIssue]);
     if (!data.resources || !source) return null;
-    if (code !== PROVINCE_CODE && source.coveredRegions && !source.coveredRegions.includes(code)) return null;
+    if (code !== PROVINCE_CODE && data.resources.some(r => r.issue === resourceIssue && (r.metric ?? metric) === metric && r.regionCandidates?.includes(code))) return null;
+    if (source.coveredRegions && (code === PROVINCE_CODE
+      ? REGION_CODES.some(region => !source.coveredRegions!.includes(region))
+      : !source.coveredRegions.includes(code))) return null;
     return data.resources.filter((resource) => resource.issue === resourceIssue &&
       (resource.metric ?? (resource.issue === "care" ? "care-pilots" : metric)) === metric &&
       (code === PROVINCE_CODE || resource.regionCode === code)).length;
@@ -84,6 +84,9 @@ export function issueValue(
   if (metric === "student-change" || metric === "decline-small") return studentChange(bundle, code);
   if (metric === "unused-count" || metric === "unused-share") {
     if (!bundle.closedSchools) return null;
+    const summary = bundle.closedSchools.inventorySummary?.find(r => r.regionCode === code);
+    if (summary) return metric === "unused-count" ? summary.unused : summary.retained ? summary.unused / summary.retained * 100 : null;
+    if (bundle.closedSchools.detailScope === "unused-only") return null;
     const assets = bundle.closedSchools.rows.filter(r => code === PROVINCE_CODE || r.regionCode === code);
     const unused = assets.filter(r => r.usage === "미활용").length;
     return metric === "unused-count" ? unused : assets.length ? unused / assets.length * 100 : null;
@@ -125,7 +128,7 @@ export function formatIssueValue(
   value: number | Designation | null,
 ): string {
   if (value === null)
-    return metric === "unused-share" ? "해당 없음" : ["student-change", "decline-small"].includes(metric) ? "계산 불가" : "자료 없음";
+    return ["unused-share", "student-change", "decline-small"].includes(metric) ? "계산 불가" : "자료 없음";
   if (typeof value === "string") return DESIGNATION_LABELS[value];
   if (metric === "student-change" || metric === "decline-small")
     return `${value > 0 ? "+" : ""}${value.toFixed(1)}%`;
@@ -178,14 +181,15 @@ export function buildIssueModel(
     if (typeof value === "string") return CATEGORY[value];
     if (metric === "student-change" || metric === "decline-small") {
       const strength = Math.min(1, Math.abs(value) / max);
-      const end = value < 0 ? [242, 140, 98] : [114, 229, 189];
+      const end = value < 0 ? [166, 101, 69] : [37, 99, 79];
+      const middle = [230, 229, 216];
       return [
-        ...end.map((v, i) => Math.round([48, 58, 82][i] + (v - [48, 58, 82][i]) * strength)),
+        ...end.map((v, i) => Math.round(middle[i] + (v - middle[i]) * strength)),
         130,
       ] as IssueColor;
     }
     return [
-      ...PURPLE[Math.min(4, Math.floor((value / max) * 5))],
+      ...COUNT_RAMP[Math.min(4, Math.floor((value / max) * 5))],
       130,
     ] as IssueColor;
   };
@@ -241,7 +245,7 @@ export function buildIssueModel(
   } else {
     legend = Array.from({ length: 5 }, (_, i) => ({
       label: `${((max * i) / 5).toFixed(1)}–${((max * (i + 1)) / 5).toFixed(1)}`,
-      color: [...PURPLE[i], 100] as IssueColor,
+      color: [...COUNT_RAMP[i], 100] as IssueColor,
     }));
   }
   if (raw.some((r) => r.value === null))
@@ -251,7 +255,7 @@ export function buildIssueModel(
     : metric === "librarian-schools" ? `${data.statsReferenceDate} 기준 학교별 정규 사서교사가 1명 이상인 본교 수입니다. 도서관의 장서·개방시간·사서직원 수를 뜻하지 않습니다.`
     : metric === "counselor-schools" ? `${data.statsReferenceDate} 기준 학교별 정규 전문상담교사가 1명 이상인 본교 수입니다. 상담 이용 가능 시간이나 기간제·외부 상담인력을 뜻하지 않습니다.`
     : metric === "school-size" ? "본교 기준 · 60명 이하 / 61~999명 / 1,000명 이상은 앱의 탐색 구간이며 과밀·부실 판정이 아닙니다. 휴교 포함, 분교 제외."
-    : metric.startsWith("unused-") ? "자료에 수록된 폐교재산 기준입니다. 전체 폐교 이력이 아니며, 비율은 해당 지역 수록 재산을 분모로 합니다. 주소만 제공되므로 개별 위치는 표시하지 않습니다."
+    : metric.startsWith("unused-") ? bundle.closedSchools?.detailScope === "unused-only" ? "미활용 수는 전체 49건 상세명단 기준. 비율의 분모는 처리종결을 제외한 보유재산 201건입니다. 속초·양양은 보유재산이 합산 공시되어 비율을 제공하지 않습니다. 상세목록은 미활용 재산만 수록합니다." : "자료에 수록된 폐교재산 기준입니다. 전체 폐교 이력이 아니며, 비율은 해당 지역 수록 재산을 분모로 합니다. 주소만 제공되므로 개별 위치는 표시하지 않습니다."
     : metric === "decline-small" ? "면 색은 시군 학생수 증감률, 점은 학생 60명 이하 본교입니다. 서로 다른 집계 단위이며 통폐합 예정이나 정책 효과를 뜻하지 않습니다."
     : metric === "designation"
       ? "공식 지정 현황입니다. 지정 없음은 안전을 뜻하지 않으며, 지역 소멸을 예측하는 지수가 아닙니다."
@@ -273,8 +277,12 @@ export function buildIssueModel(
     issue,
     level,
     regionOverlay: metric === "decline-small",
-    readingGuide: isResourceMetric(metric) ? (metric === "ai-focus-schools"
-      ? "시군의 색은 공식 명단의 AI 중점학교 수입니다. 학교 점을 누르면 해당 학교 정보를 볼 수 있습니다."
+    readingGuide: isResourceMetric(metric) ? (metric === "basic-centers"
+      ? "시군의 색은 공식 안내를 확인한 지역 학습클리닉센터 수입니다. 지역을 누르면 지원 안내와 게시된 연락처·공식 링크를 볼 수 있습니다. 좌표가 확인되지 않아 센터 위치의 점은 표시하지 않습니다."
+      : metric === "ai-focus-schools"
+      ? "시군의 색은 공식 선정 명단의 AI 중점학교 수입니다. 학교 통계와 연결된 학교만 점으로 표시합니다. 점이 없는 선정학교도 지역 집계와 목록에 포함합니다."
+      : metric === "career-centers"
+      ? "시군의 색은 해당 지역을 지원하는 꿈길 등재 센터 수입니다. 지역을 누르면 운영기관 주소와 연락처를 볼 수 있습니다. 주소와 좌표가 일치하지 않는 사례가 있어 센터 위치 점은 표시하지 않습니다."
       : "시군의 색은 공식 명단에서 확인한 기관·신청 지역 수입니다. 지역을 누르면 이름과 주소·연락처를 볼 수 있습니다. 주소만 있는 기관은 점 위치를 표시하지 않습니다.")
       : ["librarian-schools", "counselor-schools"].includes(metric) ? "시군의 색은 해당 정규교사가 배치된 본교 수입니다. 학교 점을 누르면 해당 학교를 확인할 수 있습니다."
       : metric === "school-size" ? "원의 크기는 학생 수, 색은 규모 구간입니다. 원을 누르면 학교별 수치를 볼 수 있습니다."
@@ -296,6 +304,7 @@ export function buildIssueModel(
         : metric === "care-pilots" ? `${ACTIVE_PROFILE.province.shortName} 수록 ${formatIssueValue(metric, issueValue(bundle, data, metric, PROVINCE_CODE, level))} · 지역 확인 ${raw.reduce((sum, row) => sum + (typeof row.value === "number" ? row.value : 0), 0)}곳`
         : metric === "care-centers" ? `${ACTIVE_PROFILE.province.shortName} 수록 ${formatIssueValue(metric, issueValue(bundle, data, metric, PROVINCE_CODE, level))} · ${raw.filter((row) => row.value !== null).length}개 시군 자료`
         : metric === "career-regions" ? `${ACTIVE_PROFILE.province.shortName} ${issueValue(bundle, data, metric, PROVINCE_CODE, level)}개 지역 상담 신청 안내`
+        : metric === "basic-centers" ? `${ACTIVE_PROFILE.province.shortName} 지역 센터 안내 ${formatIssueValue(metric, issueValue(bundle, data, metric, PROVINCE_CODE, level))}`
         : `${ACTIVE_PROFILE.province.shortName} 전체 ${formatIssueValue(metric, issueValue(bundle, data, metric, PROVINCE_CODE, level))}`,
     schools: bundle.schools.schools
       .filter((s) => isResourceMetric(metric) ? metric === "ai-focus-schools" && !!data.resources?.some((resource) => resource.issue === "ai-education" && resource.schoolId === s.id)

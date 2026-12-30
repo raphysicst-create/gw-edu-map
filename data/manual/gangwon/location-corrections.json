@@ -1,0 +1,5 @@
+[
+  { "kediCode": "420052165", "schoolName": "한국국방과학고등학교", "locationId": "B000011565", "locationName": "김화공업고등학교", "address": "강원특별자치도 철원군 서면 와수1로 72", "reason": "교명 변경. 학교급·시군·본분교 및 두 원본의 도로명주소 일치", "evidenceUrl": "https://www.gwe.go.kr/promotion/bbs/view.do?bbsSn=41396&key=m2411225294640" },
+  { "kediCode": "420052945", "schoolName": "한국의료마이스터고등학교", "locationId": "B000011871", "locationName": "원주의료고등학교", "address": "강원특별자치도 원주시 문막읍 원문로 1756", "reason": "2026 교명 변경. 학교급·시군·본분교 및 두 원본의 도로명주소 일치", "evidenceUrl": "https://www.gwe.go.kr/promotion/bbs/view.do?bbsSn=49539&key=m2411225294640" },
+  { "kediCode": "421521411", "schoolName": "운산초등학교", "locationId": "B000004930", "locationName": "운산초등학교", "address": "강원특별자치도 강릉시 운산길 79-15", "reason": "동일 학교명·시군·학교급·도로명주소. 위치 CSV는 분교, KESS는 본교로 불일치. 좌표만 사용하고 본교 판정은 KESS 공식 학교수 열 유지", "evidenceUrl": "https://us.gwe.es.kr/main.do" }
+]

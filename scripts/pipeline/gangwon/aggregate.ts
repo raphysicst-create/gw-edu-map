@@ -115,17 +115,24 @@ function mainRows(population: SchoolPopulation, rows: readonly SchoolDetailRecor
 }
 
 /** True only for an explicit `면` token in the original official address. */
-function ruralStatus(row: SchoolDetailRecord): boolean | null {
+export function ruralStatus(row: SchoolDetailRecord): boolean | null {
   if (row.officialAreaType === "면") return true;
   if (row.officialAreaType === "시" || row.officialAreaType === "읍") return false;
   // `특수지역` does not establish whether the address is an 읍 or 면.
-  if (!row.address) return null;
-  const address = row.address.replace(/^\(\d{5}\s*\)\s*/, "").trim();
+  return addressArea(row.address, row.regionName) ?? addressArea(row.verifiedAreaAddress?.address, row.regionName);
+}
+
+function addressArea(value: string | null | undefined, regionName: string): boolean | null {
+  if (!value) return null;
+  const address = value.replace(/^\(\d{5}\s*\)\s*/, "").trim();
   const prefix = /^(?:강원특별자치도|강원도)?\s*([^\s]+[시군])\s+([^\s]+)/.exec(address);
-  if (!prefix || prefix[1] !== row.regionName) return null;
+  if (!prefix || prefix[1] !== regionName) return null;
   const subdivision = prefix[2];
   if (subdivision.endsWith("면")) return true;
   if (subdivision.endsWith("읍") || subdivision.endsWith("동")) return false;
+  // Official road addresses put the legal dong first in parentheses.
+  // Do not interpret a building name elsewhere in the address as a dong.
+  if (/\(\s*[가-힣0-9]+동(?=[,.)\s])/.test(address)) return false;
   // City road addresses often omit the legal dong. Without an explicit
   // administrative token the rural/non-rural split is not established.
   return null;
@@ -151,9 +158,9 @@ function computeCurrent(id: SchoolIndicatorId, population: SchoolPopulation, reg
     }
     case "classrooms_per_school": {
       const selected = main();
-      // The registry definition uses all operating classrooms over main schools.
-      // Publication review must establish that branch facilities are not duplicated.
-      return selected.issue ? missing(selected.issue) : ratio(sum(active, "classrooms"), ok(selected.rows.length));
+      // Main-school reported facilities / main schools. Branch rows are excluded
+      // from both sides, so potentially shared facilities are not added twice.
+      return selected.issue ? missing(selected.issue) : ratio(sum(selected.rows, "classrooms"), ok(selected.rows.length));
     }
     case "small_schools":
     case "small_school_share":

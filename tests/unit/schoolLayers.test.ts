@@ -89,11 +89,11 @@ describe("SCHOOL_LEVEL_COLORS — 급별 색 alpha 255", () => {
 
   // 밝은 디오라마 (spec §5) — deeper, more saturated hues than the dark theme's
   // pastel-on-dark set, so a column reads against a light pastel top face.
-  it("SCHOOL_LEVEL_COLORS are vivid against the dark map", () => {
-    expect(SCHOOL_LEVEL_COLORS.elem).toEqual([67, 207, 224, 255]);
-    expect(SCHOOL_LEVEL_COLORS.mid).toEqual([242, 184, 92, 255]);
-    expect(SCHOOL_LEVEL_COLORS.high).toEqual([242, 140, 98, 255]);
-    expect(SCHOOL_LEVEL_COLORS.special).toEqual([130, 226, 199, 255]);
+  it("SCHOOL_LEVEL_COLORS remain distinct against the paper map", () => {
+    expect(SCHOOL_LEVEL_COLORS.elem).toEqual([53, 107, 82, 255]);
+    expect(SCHOOL_LEVEL_COLORS.mid).toEqual([166, 134, 64, 255]);
+    expect(SCHOOL_LEVEL_COLORS.high).toEqual([175, 105, 72, 255]);
+    expect(SCHOOL_LEVEL_COLORS.special).toEqual([122, 102, 149, 255]);
   });
 });
 
@@ -387,9 +387,9 @@ describe("makeSchoolLabelsLayer", () => {
   it("renders a smaller white background chip than region-labels, same ink text", () => {
     const layer = makeSchoolLabelsLayer([], baseOpts);
     expect(layer.props.background).toBe(true);
-    expect(layer.props.getBackgroundColor).toEqual([18, 36, 56, 235]);
-    expect(layer.props.getColor).toEqual([235, 245, 252, 255]);
-    expect(layer.props.outlineColor).toEqual([18, 36, 56, 255]);
+    expect(layer.props.getBackgroundColor).toEqual([253, 252, 248, 240]);
+    expect(layer.props.getColor).toEqual([37, 55, 46, 255]);
+    expect(layer.props.outlineColor).toEqual([253, 252, 248, 255]);
     expect(layer.props.backgroundPadding).toEqual([4, 2]);
     expect(layer.props.backgroundBorderRadius).toBe(4);
   });

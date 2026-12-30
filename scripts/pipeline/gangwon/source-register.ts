@@ -6,7 +6,7 @@ export interface SourceRecord {
   sourceId: string;
   profileId: "gangwon";
   providerName: string;
-  providerType: "education-office" | "province" | "national-agency";
+  providerType: "education-office" | "province" | "national-agency" | "public-institution" | "school";
   title: string;
   landingUrl: string;
   downloadUrl: string | null;
@@ -46,11 +46,17 @@ const PROVIDERS: Record<SourceRecord["providerType"], readonly string[]> = {
   "education-office": ["강원특별자치도교육청"],
   province: ["강원특별자치도"],
   "national-agency": ["교육부", "행정안전부", "국토교통부", "국가데이터처", "통계청"],
+  // User authorized the upstream national sources on 2026-09-26.
+  "public-institution": ["한국교육개발원", "한국교육시설안전원", "한국청소년정책연구원", "국가아동권리보장원"],
+  school: ["강원명진학교", "춘천계성학교", "봉대가온학교", "태백라온학교", "강릉오성학교", "원주청원학교", "동해해솔학교", "춘천동원학교", "속초청해학교"],
 };
 const PROVIDER_DOMAINS: Record<string, string[]> = {
   강원특별자치도교육청: ["gwe.go.kr"], 강원특별자치도: ["state.gwd.go.kr"],
-  교육부: ["moe.go.kr"], 행정안전부: ["mois.go.kr", "code.go.kr", "juso.go.kr"],
+  교육부: ["moe.go.kr", "ggoomgil.go.kr"], 행정안전부: ["mois.go.kr", "code.go.kr", "juso.go.kr"],
   국토교통부: ["molit.go.kr", "vworld.kr"], 국가데이터처: ["mods.go.kr"], 통계청: ["kostat.go.kr"],
+  한국교육개발원: ["kedi.re.kr"], 한국교육시설안전원: ["koies.or.kr", "schoolzone.emac.kr"],
+  한국청소년정책연구원: ["wee.go.kr", "nypi.re.kr"],
+  국가아동권리보장원: ["ncrc.or.kr"],
 };
 
 export function sha256(bytes: Uint8Array): string {
@@ -89,7 +95,7 @@ export function assertSourceRegister(register: SourceRegister): void {
     for (const value of [source.landingUrl, source.officialEvidenceUrl, source.downloadUrl, source.requestHeaders?.Referer].filter(Boolean)) {
       const url = new URL(value!);
       if (url.protocol !== "https:" || url.username || url.password) fail("유효한 HTTPS 출처 URL 필요");
-      const allowed = ["data.go.kr", ...(PROVIDER_DOMAINS[source.providerName] ?? [])];
+      const allowed = ["data.go.kr", ...(PROVIDER_DOMAINS[source.providerName] ?? []), ...(source.providerType === "school" ? ["gwe.sc.kr"] : [])];
       if (!allowed.some((domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`))) fail("제공기관과 연결되지 않은 출처 도메인");
     }
     if (!source.landingUrl || !source.officialEvidenceUrl || !source.scope || !source.title) fail("출처 근거·범위 누락");

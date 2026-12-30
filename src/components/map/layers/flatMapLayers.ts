@@ -7,6 +7,21 @@ import type { RegionsFeatureCollection } from "@/lib/data/types";
 import type { PositionedSchool } from "./schoolLayers";
 import { SCHOOL_LEVEL_COLORS } from "@/lib/schoolVisuals";
 
+/** Always present underneath raster tiles, including offline and tiles-off views. */
+export function makeGeographyLayer(regions: RegionsFeatureCollection) {
+  return new GeoJsonLayer({
+    id: "geography",
+    data: regions,
+    filled: true,
+    stroked: true,
+    getFillColor: [218, 229, 211, 255],
+    getLineColor: [105, 131, 112, 255],
+    lineWidthMinPixels: 1,
+    pickable: false,
+    parameters: { depthWriteEnabled: false },
+  });
+}
+
 /** Transparent picking surface and thin boundaries over the road map. */
 export function makeFlatRegionsLayer(
   regions: RegionsFeatureCollection,
@@ -22,7 +37,7 @@ export function makeFlatRegionsLayer(
     stroked: true,
     getFillColor: issueModel ? (feature) => issueModel.regions.find((row) => row.code === feature.properties.code)?.color ?? [255, 255, 255, 0] : [255, 255, 255, 0],
     getLineColor: (feature) =>
-      feature.properties.code === selectedCode ? [131, 230, 239, 255] : [104, 144, 172, 190],
+      feature.properties.code === selectedCode ? [37, 99, 79, 255] : [115, 139, 117, 190],
     getLineWidth: (feature) => feature.properties.code === selectedCode ? 2 : 1,
     lineWidthUnits: "pixels",
     pickable: true,
@@ -55,7 +70,7 @@ export function makeFlatSchoolsLayer(
     stroked: true,
     lineWidthUnits: "pixels",
     getLineWidth: (school) => school.id === highlightedId ? 3 : 1.5,
-    getLineColor: [8, 20, 33, 255],
+    getLineColor: [253, 252, 248, 255],
     getFillColor: (school) => SCHOOL_LEVEL_COLORS[school.level],
     getPosition: (school) => [school.lng, school.lat, 1],
     parameters: { depthCompare: "always", depthWriteEnabled: false },

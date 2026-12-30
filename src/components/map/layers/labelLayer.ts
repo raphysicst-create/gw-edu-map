@@ -103,26 +103,12 @@ export function makeRegionLabelLayer(
       fontFamily: opts.fontFamily,
       fontWeight: 600,
       characterSet: opts.characterSet,
-      // Task B — 라벨 칩: `buffer: 8` (up from the SDF default) gives each
-      // glyph enough padding in the atlas for the wider 0.25 outline (up from
-      // 0.15) plus the background chip below to not clip a glyph's edge.
+      // A thin paper halo keeps names readable without covering region shapes.
       fontSettings: { sdf: true, fontSize: 48, buffer: 8 },
-      // 밝은 디오라마 (spec §5) — 흰 칩 + 진한 글자: ink text with a white outline
-      // on a near-opaque white chip (the dark theme's colors inverted; padding,
-      // radius, SDF and collision settings unchanged).
-      outlineWidth: 0.25,
-      outlineColor: [18, 36, 56, 255],
-      getColor: [235, 245, 252, 255],
-      // Task B — 라벨 칩: a near-opaque background chip behind each label so it
-      // stays readable over the VWorld basemap tiles (Task C) and busy
-      // top-face colors alike, not just its outline. Renders via TextLayer's
-      // own `background` sub-layer (TextBackgroundLayer) —
-      // `_subLayerProps.background` below still excludes it from shadow
-      // casting.
-      background: true,
-      getBackgroundColor: [18, 36, 56, 235],
-      backgroundPadding: [6, 3],
-      backgroundBorderRadius: 6,
+      outlineWidth: 0.12,
+      outlineColor: [253, 252, 248, 255],
+      getColor: [37, 55, 46, 255],
+      background: false,
       // Task B — CollisionFilterExtension: hides an overlapping label instead
       // of letting two region names stack illegibly. `sizeScale: 1.3` tests
       // collision against a slightly larger-than-drawn hitbox (a bit of

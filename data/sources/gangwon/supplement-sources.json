@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "profileId": "gangwon",
+  "sources": [
+    {
+      "sourceId": "gwe-closed-20260601",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "폐교재산 관리현황",
+      "landingUrl": "https://www.gwe.go.kr/main/bbs/view.do?bbsSn=52538&key=bTIzMDcyMTA3MjUxMzQ%3D",
+      "downloadUrl": "https://www.gwe.go.kr/cmm/fileDown.do?encKey=MTIyNzg3&type=bbs",
+      "officialEvidenceUrl": "https://www.gwe.go.kr/main/bbs/view.do?bbsSn=52538&key=bTIzMDcyMTA3MjUxMzQ%3D",
+      "referenceDate": "2026-06-01",
+      "publishedAt": "2026-06-02",
+      "retrievedAt": "2026-09-26T08:05:52.093Z",
+      "scope": "17개 교육지원청별 폐교재산 집계. 속초·양양 합산값을 두 시군에 복제하지 않음.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "교육지원청",
+        "처리종결",
+        "자체활용",
+        "대부",
+        "미활용",
+        "폐교연도별 수"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "0c737160f13e31957306e7193b54cde54a3df719a496e7483579779598af255e",
+      "localPath": "data/raw/gangwon/national/closed-20260601.xlsx",
+      "parserVersion": "gangwon-supplement-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관 도메인과 원문 제목·내용 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 사실값 추출 범위를 검토. 합계·지역·중복 검사를 파서에서 수행하며 독립기관 검증을 의미하지 않음."
+      },
+      "limitations": [
+        "수치와 기관 안내 사실값만 공개; 원문은 재배포하지 않음",
+        "갱신 시 해시 변경 자료를 다시 검토해야 함"
+      ]
+    },
+    {
+      "sourceId": "gwe-unused-20260601",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "미활용 폐교재산 상세명단",
+      "landingUrl": "https://www.gwe.go.kr/main/bbs/view.do?bbsSn=52538&key=bTIzMDcyMTA3MjUxMzQ%3D",
+      "downloadUrl": "https://www.gwe.go.kr/cmm/fileDown.do?encKey=MTIyNzg4&type=bbs",
+      "officialEvidenceUrl": "https://www.gwe.go.kr/main/bbs/view.do?bbsSn=52538&key=bTIzMDcyMTA3MjUxMzQ%3D",
+      "referenceDate": "2026-06-01",
+      "publishedAt": "2026-06-02",
+      "retrievedAt": "2026-09-26T08:05:52.116Z",
+      "scope": "미활용 재산 49건 상세명단. 전체 재산 명단이 아님.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "폐교명",
+        "주소",
+        "폐교일",
+        "면적"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "7070dd880e2b111919f2bd11120febcc7cedfd39c9af826373b8b7040926f823",
+      "localPath": "data/raw/gangwon/national/unused-20260601.xlsx",
+      "parserVersion": "gangwon-supplement-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관 도메인과 원문 제목·내용 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 사실값 추출 범위를 검토. 합계·지역·중복 검사를 파서에서 수행하며 독립기관 검증을 의미하지 않음."
+      },
+      "limitations": [
+        "수치와 기관 안내 사실값만 공개; 원문은 재배포하지 않음",
+        "갱신 시 해시 변경 자료를 다시 검토해야 함"
+      ]
+    },
+    {
+      "sourceId": "gwe-libraries-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "교육청 통합도서관 22개관 안내",
+      "landingUrl": "https://lib.gwe.go.kr/portal/main",
+      "downloadUrl": "https://lib.gwe.go.kr/portal/main",
+      "officialEvidenceUrl": "https://lib.gwe.go.kr/portal/main",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T08:05:52.118Z",
+      "scope": "교육문화관 5곳 및 교육도서관 17곳. 확인일 기준이며 시립도서관은 포함하지 않음.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "주소",
+        "대표전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "1d34509e596f455eaa95a223745d5f62df2d6a538c2149e55725fc711d0e05cc",
+      "localPath": "data/raw/gangwon/national/libraries.html",
+      "parserVersion": "gangwon-supplement-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관 도메인과 원문 제목·내용 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 사실값 추출 범위를 검토. 합계·지역·중복 검사를 파서에서 수행하며 독립기관 검증을 의미하지 않음."
+      },
+      "limitations": [
+        "수치와 기관 안내 사실값만 공개; 원문은 재배포하지 않음",
+        "갱신 시 해시 변경 자료를 다시 검토해야 함"
+      ]
+    },
+    {
+      "sourceId": "mois-designations-20260926",
+      "profileId": "gangwon",
+      "providerName": "행정안전부",
+      "providerType": "national-agency",
+      "title": "인구감소지역 및 관심지역 지정 현황",
+      "landingUrl": "https://www.mois.go.kr/frt/sub/a06/b06/populationDecline/screen.do",
+      "downloadUrl": "https://www.mois.go.kr/frt/sub/a06/b06/populationDecline/screen.do",
+      "officialEvidenceUrl": "https://www.mois.go.kr/frt/sub/a06/b06/populationDecline/screen.do",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T08:05:52.119Z",
+      "scope": "공식 지정 현황 중 강원 인구감소지역 12곳·관심지역 4곳. 확인일은 지정일이 아님.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "지역명",
+        "지정구분"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "6951b98749dc981cd2398befb94d86529c962c68b7bbf43eece96473b0aad6c3",
+      "localPath": "data/raw/gangwon/national/designations.html",
+      "parserVersion": "gangwon-supplement-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관 도메인과 원문 제목·내용 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 사실값 추출 범위를 검토. 합계·지역·중복 검사를 파서에서 수행하며 독립기관 검증을 의미하지 않음."
+      },
+      "limitations": [
+        "수치와 기관 안내 사실값만 공개; 원문은 재배포하지 않음",
+        "갱신 시 해시 변경 자료를 다시 검토해야 함"
+      ]
+    },
+    {
+      "sourceId": "nypi-wee-20260926",
+      "profileId": "gangwon",
+      "providerName": "한국청소년정책연구원",
+      "providerType": "public-institution",
+      "title": "공식 Wee 기관찾기 강원 Wee센터",
+      "landingUrl": "https://www.wee.go.kr/center?menuId=MENU002100100000000&cntrTypeCd=1&rowCnt=300&pageNum=1",
+      "downloadUrl": "https://www.wee.go.kr/center?menuId=MENU002100100000000&cntrTypeCd=1&rowCnt=300&pageNum=1",
+      "officialEvidenceUrl": "https://www.wee.go.kr/",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T08:05:52.118Z",
+      "scope": "공식 Wee기관찾기 중 강원 소재 일반 Wee센터17곳. 가정형·병원형·Wee스쿨 제외. 소재지 기준이며 양양의 0은 지원 대상 제외를 뜻하지 않음. 확인일2026-09-26.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "주소",
+        "대표전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "7dad8edbe8ed83cf936758597b653db7181744e9c28a18daa9db672d19448077",
+      "localPath": "data/raw/gangwon/national/wee-centers.html",
+      "parserVersion": "gangwon-supplement-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 wee.go.kr 홈페이지 하단 운영기관 한국청소년정책연구원 위(Wee)프로젝트 연구·지원센터 확인. 교육청2026주요업무계획109쪽의17센터와 대조."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 사실값 추출 범위를 검토. 합계·지역·중복 검사를 파서에서 수행하며 독립기관 검증을 의미하지 않음."
+      },
+      "limitations": [
+        "수치와 기관 안내 사실값만 공개; 원문은 재배포하지 않음",
+        "갱신 시 해시 변경 자료를 다시 검토해야 함"
+      ]
+    }
+  ]
+}

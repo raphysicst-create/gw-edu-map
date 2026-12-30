@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { preparationManifest, publishRelease, readGangwonRegister, validateReleaseDirectory } from "./release";
 import { compileGangwonRelease, LIMITED_RELEASE_SOURCE_IDS } from "./compile";
+import { compileNationalRelease, NATIONAL_SOURCE_IDS } from "./national";
 
 export async function runGangwonBuild(root = process.cwd(), mode = "build"): Promise<void> {
   const register = await readGangwonRegister(root);
@@ -13,7 +14,8 @@ export async function runGangwonBuild(root = process.cwd(), mode = "build"): Pro
     return;
   }
   if (LIMITED_RELEASE_SOURCE_IDS.every(id => register.sources.some(source => source.sourceId === id && source.reviewStatus === "publishable"))) {
-    const { manifest, documents } = await compileGangwonRelease(root, register);
+    const useNational = NATIONAL_SOURCE_IDS.some(id => register.sources.some(source => source.sourceId === id));
+    const { manifest, documents } = await (useNational ? compileNationalRelease : compileGangwonRelease)(root, register);
     await publishRelease(root, register, manifest, documents);
     console.log(`강원 ${manifest.latestYear}년 제한 공개 산출물을 생성했습니다. 좌표·미검증 자료는 결측 또는 미제공 상태입니다.`);
     return;

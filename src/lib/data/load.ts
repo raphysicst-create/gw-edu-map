@@ -73,5 +73,15 @@ export function assertBundle(bundle: DataBundle): void {
     if (series.id !== id || series.rows.some(row => (!isRegionCode(row.regionCode) && row.regionCode !== PROVINCE_CODE) || !years.includes(row.year) || (row.value !== null && !Number.isFinite(row.value))) || new Set(series.rows.map(row => `${row.regionCode}/${row.year}`)).size !== series.rows.length) problems.push(`시계열 지역·연도·중복 오류: ${id}`);
   }
   if (bundle.closedSchools?.rows.some(s => !isRegionCode(s.regionCode))) problems.push("강원 밖 폐교가 포함되어 있습니다.");
+  const closed = bundle.closedSchools;
+  if (closed?.detailScope === "unused-only") {
+    const summary = closed.inventorySummary;
+    const codes = [PROVINCE_CODE, ...REGION_CODES];
+    if (!summary || summary.length !== codes.length || new Set(summary.map(r => r.regionCode)).size !== codes.length ||
+      summary.some(r => !codes.includes(r.regionCode) || !Number.isInteger(r.unused) || r.unused < 0 ||
+        (r.retained !== null && (!Number.isInteger(r.retained) || r.retained < r.unused)) ||
+        r.unused !== closed.rows.filter(s => r.regionCode === PROVINCE_CODE || s.regionCode === r.regionCode).length) ||
+      closed.rows.some(r => r.usage !== "미활용" || [r.siteArea, r.buildingArea].some(n => n !== null && (!Number.isFinite(n) || n < 0)))) problems.push("미활용 상세목록과 보유재산 집계 불일치");
+  }
   if (problems.length) throw new Error(`강원 자료 정합성 오류:\n${problems.join("\n")}`);
 }

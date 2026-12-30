@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 1,
+  "profileId": "gangwon",
+  "sources": [
+    {
+      "sourceId": "gwe-basic-chuncheon-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "춘천 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwcce.gwe.go.kr/sub/info.do?m=050901&s=gwcce",
+      "downloadUrl": "https://gwcce.gwe.go.kr/sub/info.do?m=050901&s=gwcce",
+      "officialEvidenceUrl": "https://gwcce.gwe.go.kr/sub/info.do?m=050901&s=gwcce",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.096Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "춘천시"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "d6ed388ad5df1fccd4279d5df152de5eaed477be0203db537355092d63a27570",
+      "localPath": "data/raw/gangwon/basic-learning/chuncheon.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-chuncheon-image-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "춘천 학습종합클리닉센터 공식 안내 이미지",
+      "landingUrl": "https://gwcce.gwe.go.kr/sub/info.do?m=050901&s=gwcce",
+      "downloadUrl": "https://gwcce.gwe.go.kr/board/x_free/upload/20231106/IMG_094124.png",
+      "officialEvidenceUrl": "https://gwcce.gwe.go.kr/sub/info.do?m=050901&s=gwcce",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.101Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "춘천시"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "8992affe95573711f828185c1d4ddaf0233d22a61f0d343549aa89c6ea8a1db3",
+      "localPath": "data/raw/gangwon/basic-learning/chuncheon.png",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-wonju-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "원주 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwwjed.gwe.go.kr/sub/info.do?m=031201&s=kwwje",
+      "downloadUrl": "https://gwwjed.gwe.go.kr/sub/info.do?m=031201&s=kwwje",
+      "officialEvidenceUrl": "https://gwwjed.gwe.go.kr/sub/info.do?m=031201&s=kwwje",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.102Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "원주시"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "3831f05ee3acabfbc93a78b24ecd2585bd6c63794c4c336393cfb8f12f764a7d",
+      "localPath": "data/raw/gangwon/basic-learning/wonju.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-wonju-image-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "원주 학습종합클리닉센터 공식 안내 이미지",
+      "landingUrl": "https://gwwjed.gwe.go.kr/sub/info.do?m=031201&s=kwwje",
+      "downloadUrl": "https://gwwjed.gwe.go.kr/board/x_free/upload/20240430/IMG_100118.jpg",
+      "officialEvidenceUrl": "https://gwwjed.gwe.go.kr/sub/info.do?m=031201&s=kwwje",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.103Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "원주시"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "d50a0286cc0da6b15f269022800922cc72a66aa7ac5f2eddd2501dc45e6067b3",
+      "localPath": "data/raw/gangwon/basic-learning/wonju.jpg",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-gangneung-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "강릉 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwgned.gwe.go.kr/sub/info.do?m=100301&s=gwgned",
+      "downloadUrl": "https://gwgned.gwe.go.kr/sub/info.do?m=100301&s=gwgned",
+      "officialEvidenceUrl": "https://gwgned.gwe.go.kr/sub/info.do?m=100301&s=gwgned",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.104Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "강릉시"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "1dc7aa8478853d0c4ad3fbed91e167d3000093dbff619135d9d4f4fec356390f",
+      "localPath": "data/raw/gangwon/basic-learning/gangneung.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-donghae-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "동해 학습클리닉센터 공식 안내",
+      "landingUrl": "https://kwthe.gwe.go.kr/sub/info.do?m=100401&s=kwthe",
+      "downloadUrl": "https://kwthe.gwe.go.kr/sub/info.do?m=100401&s=kwthe",
+      "officialEvidenceUrl": "https://kwthe.gwe.go.kr/sub/info.do?m=100401&s=kwthe",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.105Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "동해시"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "72a0f95ed2b9957386ba268be7b92b93795431fa3b29027feb630c1dd8c7716c",
+      "localPath": "data/raw/gangwon/basic-learning/donghae.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-taebaek-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "태백 학습클리닉센터 공식 안내",
+      "landingUrl": "https://kwtbe.gwe.go.kr/sub/info.do?m=030801&s=kwtbe",
+      "downloadUrl": "https://kwtbe.gwe.go.kr/sub/info.do?m=030801&s=kwtbe",
+      "officialEvidenceUrl": "https://kwtbe.gwe.go.kr/sub/info.do?m=030801&s=kwtbe",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.109Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "태백시"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "1de728cbf6251556c3aee986710475958d82a71997420adeb220c99bad3140eb",
+      "localPath": "data/raw/gangwon/basic-learning/taebaek.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-sokcho-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "속초 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwsyed.gwe.go.kr/sub/info.do?m=050701&s=kwsyed",
+      "downloadUrl": "https://gwsyed.gwe.go.kr/sub/info.do?m=050701&s=kwsyed",
+      "officialEvidenceUrl": "https://gwsyed.gwe.go.kr/sub/info.do?m=050701&s=kwsyed",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.111Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "속초시"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "f10f28f754a05c1d59792e2bb5cc54ddbac15b3c733bfbef75bbbb46cc3a0cd2",
+      "localPath": "data/raw/gangwon/basic-learning/sokcho.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-samcheok-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "삼척 학습클리닉센터 공식 안내",
+      "landingUrl": "https://sce.gwe.go.kr/sub/info.do?m=020301&s=kwsche",
+      "downloadUrl": "https://sce.gwe.go.kr/sub/info.do?m=020301&s=kwsche",
+      "officialEvidenceUrl": "https://sce.gwe.go.kr/sub/info.do?m=020301&s=kwsche",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.112Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "삼척시"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "25d97597e7243d79d4c9a19ae9cbcb484d8ccb6d8e24f2671f511dc4c74b2986",
+      "localPath": "data/raw/gangwon/basic-learning/samcheok.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-hongcheon-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "홍천 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwhce.gwe.go.kr/sub/info.do?m=030601&s=gwhce",
+      "downloadUrl": "https://gwhce.gwe.go.kr/sub/info.do?m=030601&s=gwhce",
+      "officialEvidenceUrl": "https://gwhce.gwe.go.kr/sub/info.do?m=030601&s=gwhce",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.113Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "홍천군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "6415f478e2e3eba4c670db862363eb266c9628f46f5ff6a6156215599a1c05fc",
+      "localPath": "data/raw/gangwon/basic-learning/hongcheon.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-hoengseong-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "횡성 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwhsed.gwe.go.kr/sub/info.do?m=080601&s=gwhsed",
+      "downloadUrl": "https://gwhsed.gwe.go.kr/sub/info.do?m=080601&s=gwhsed",
+      "officialEvidenceUrl": "https://gwhsed.gwe.go.kr/sub/info.do?m=080601&s=gwhsed",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.114Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "횡성군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "15533fd5ddbd62c690f21ab5ed1035733038eaef5509dd4b077ea456ab322e21",
+      "localPath": "data/raw/gangwon/basic-learning/hoengseong.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-yeongwol-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "영월 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwywed.gwe.go.kr/sub/info.do?m=372325&s=gwywed",
+      "downloadUrl": "https://gwywed.gwe.go.kr/sub/info.do?m=372325&s=gwywed",
+      "officialEvidenceUrl": "https://gwywed.gwe.go.kr/sub/info.do?m=372325&s=gwywed",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.115Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "영월군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "87d1506befa5f399d921b47a88479206d8db75298b0ae1d6f4743669c1a44050",
+      "localPath": "data/raw/gangwon/basic-learning/yeongwol.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-yeongwol-image-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "영월 학습종합클리닉센터 공식 안내 이미지",
+      "landingUrl": "https://gwywed.gwe.go.kr/sub/info.do?m=372325&s=gwywed",
+      "downloadUrl": "https://gwywed.gwe.go.kr/board/x_free/upload/20260527/IMG_110639.png",
+      "officialEvidenceUrl": "https://gwywed.gwe.go.kr/sub/info.do?m=372325&s=gwywed",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.116Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "영월군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "d44db09677b5779efb63a99fa0e6fd4c858d71421547dad99e91c28e3504c4c7",
+      "localPath": "data/raw/gangwon/basic-learning/yeongwol.png",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-pyeongchang-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "평창 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwpce.gwe.go.kr/sub/info.do?m=090101&s=gwpce",
+      "downloadUrl": "https://gwpce.gwe.go.kr/sub/info.do?m=090101&s=gwpce",
+      "officialEvidenceUrl": "https://gwpce.gwe.go.kr/sub/info.do?m=090101&s=gwpce",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.117Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "평창군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "0ae4abc7f995824b3501fd4ff02e3761fca1650594be8f867fe0a681f987baf8",
+      "localPath": "data/raw/gangwon/basic-learning/pyeongchang.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-jeongseon-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "정선 학습클리닉센터 공식 안내",
+      "landingUrl": "https://gwjsed.gwe.go.kr/sub/info.do?m=061001&s=gwjsed",
+      "downloadUrl": "https://gwjsed.gwe.go.kr/sub/info.do?m=061001&s=gwjsed",
+      "officialEvidenceUrl": "https://gwjsed.gwe.go.kr/sub/info.do?m=061001&s=gwjsed",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.118Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "정선군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "9295e2aee3bc22f79671ffb153de67b58cae7e5df4a67f8eda12b614a2ef19d2",
+      "localPath": "data/raw/gangwon/basic-learning/jeongseon.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-cheorwon-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "철원 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwcwed.gwe.go.kr/sub/info.do?m=090501&s=gwcwed",
+      "downloadUrl": "https://gwcwed.gwe.go.kr/sub/info.do?m=090501&s=gwcwed",
+      "officialEvidenceUrl": "https://gwcwed.gwe.go.kr/sub/info.do?m=090501&s=gwcwed",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.119Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "철원군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "273bcd182bb27e7a25ff37e87add72f9e2022b2513619b6b208f2a448335f12e",
+      "localPath": "data/raw/gangwon/basic-learning/cheorwon.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-hwacheon-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "화천 학습클리닉센터 공식 안내",
+      "landingUrl": "https://gwhced.gwe.go.kr/sub/info.do?m=060501&s=gwhced",
+      "downloadUrl": "https://gwhced.gwe.go.kr/sub/info.do?m=060501&s=gwhced",
+      "officialEvidenceUrl": "https://gwhced.gwe.go.kr/sub/info.do?m=060501&s=gwhced",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.121Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "화천군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "a62104fc40f1f3eb195cf98dcbee0dc768f67e4e5ea0e8889ed74d96761a2f12",
+      "localPath": "data/raw/gangwon/basic-learning/hwacheon.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-yanggu-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "양구 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwyged.gwe.go.kr/boardCnts/view.do?boardID=2370&boardSeq=7697277&lev=0&m=0414&s=kwyged",
+      "downloadUrl": "https://gwyged.gwe.go.kr/boardCnts/view.do?boardID=2370&boardSeq=7697277&lev=0&m=0414&s=kwyged",
+      "officialEvidenceUrl": "https://gwyged.gwe.go.kr/boardCnts/view.do?boardID=2370&boardSeq=7697277&lev=0&m=0414&s=kwyged",
+      "referenceDate": "2026-09-26",
+      "publishedAt": "2026-02-10",
+      "retrievedAt": "2026-09-26T12:26:14.122Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "양구군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "4f83d5e7e69070b4017c87ea1a9e0f8e3cd6f36e601b6fc3cf2af49c5c38e1e2",
+      "localPath": "data/raw/gangwon/basic-learning/yanggu.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-inje-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "인제 학습클리닉센터 공식 안내",
+      "landingUrl": "https://gwijed.gwe.go.kr/sub/info.do?m=070401&s=kwije",
+      "downloadUrl": "https://gwijed.gwe.go.kr/sub/info.do?m=070401&s=kwije",
+      "officialEvidenceUrl": "https://gwijed.gwe.go.kr/sub/info.do?m=070401&s=kwije",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.126Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "인제군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "bd34208c14c8b2982cd17aadbf5d43d14abc3119a004d114df4970e4610d9e8d",
+      "localPath": "data/raw/gangwon/basic-learning/inje.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-goseong-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "고성 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwgsed.gwe.go.kr/sub/info.do?m=050701&s=kwksed",
+      "downloadUrl": "https://gwgsed.gwe.go.kr/sub/info.do?m=050701&s=kwksed",
+      "officialEvidenceUrl": "https://gwgsed.gwe.go.kr/sub/info.do?m=050701&s=kwksed",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.127Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "고성군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "9934aaee508d181319a297627938a1a325a6b7840044881c009fba74442bd339",
+      "localPath": "data/raw/gangwon/basic-learning/goseong.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-yangyang-20260926",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "양양교육지원센터 학습종합클리닉센터 공식 안내",
+      "landingUrl": "https://gwsyed.gwe.go.kr/sub/info.do?m=080501&s=kwsyed",
+      "downloadUrl": "https://gwsyed.gwe.go.kr/sub/info.do?m=080501&s=kwsyed",
+      "officialEvidenceUrl": "https://gwsyed.gwe.go.kr/sub/info.do?m=080501&s=kwsyed",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T12:26:14.129Z",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공.",
+      "coveredRegions": [
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "지역",
+        "지원 안내",
+        "명시된 장소",
+        "명시된 기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "4848e610a07031146f3c642584a85bd81dd168f8d4b178ec488446f8224d8f1d",
+      "localPath": "data/raw/gangwon/basic-learning/yangyang.html",
+      "parserVersion": "gangwon-basic-learning-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 안내 사실값만 요약. 18개 지역 안내 각각 대조, 이미지 3건 직접 판독. 원문·이미지 미재배포. 기준일은 확인일이며 운영 현황 실사는 아님."
+      },
+      "limitations": [
+        "페이지 갱신일·운영 기준일 미표기; referenceDate는 수집 확인일",
+        "지역 센터 안내 18건 범위; 도 단위 센터와 학교 내 조직 제외",
+        "연락처는 게시 안내 값이며 유효성 전화 확인은 하지 않음",
+        "공식 좌표 미확인으로 지도 점 없음",
+        "원문 변경 시 해시·본문 및 이미지 재검토 필요"
+      ]
+    }
+  ]
+}

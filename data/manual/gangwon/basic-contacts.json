@@ -1,0 +1,135 @@
+[
+  {
+    "slug": "gangneung",
+    "sourceSlug": "gangneung",
+    "url": "https://gwgned.gwe.go.kr/jobShare/main.do?m=0806&s=gwgned",
+    "phone": "033-640-1264 / 033-640-1263",
+    "numbers": [
+      "640-1264",
+      "640-1263"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "taebaek",
+    "sourceSlug": "taebaek",
+    "url": "https://kwtbe.gwe.go.kr/jobShare/main.do?m=0709&s=kwtbe",
+    "phone": "033-580-5563",
+    "numbers": [
+      "580-5563"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "sokcho",
+    "sourceSlug": "sokcho",
+    "url": "https://gwsyed.gwe.go.kr/jobShare/main.do?m=0109&s=kwsyed",
+    "phone": "033-639-6024",
+    "numbers": [
+      "639-6024"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "hoengseong",
+    "sourceSlug": "hoengseong",
+    "url": "https://gwhsed.gwe.go.kr/jobShare/main.do?m=090401&s=gwhsed",
+    "phone": "033-340-0325",
+    "numbers": [
+      "340-0325"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "yeongwol",
+    "sourceSlug": "yeongwol",
+    "url": "https://gwywed.gwe.go.kr/jobShare/main.do?m=0106&s=gwywed",
+    "phone": "033-370-1132",
+    "numbers": [
+      "370-1132"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "pyeongchang",
+    "sourceSlug": "pyeongchang",
+    "url": "https://gwpce.gwe.go.kr/jobShare/main.do?m=0108&s=gwpce",
+    "phone": "033-330-1753",
+    "numbers": [
+      "330-1753"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "jeongseon",
+    "sourceSlug": "jeongseon",
+    "url": "https://gwjsed.gwe.go.kr/jobShare/main.do?m=0103&s=gwjsed",
+    "phone": "033-560-8122",
+    "numbers": [
+      "560-8122"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "cheorwon",
+    "sourceSlug": "cheorwon",
+    "url": "https://gwcwed.gwe.go.kr/jobShare/main.do?m=0205&s=gwcwed",
+    "phone": "033-450-1054",
+    "numbers": [
+      "450-1054"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "yanggu",
+    "sourceSlug": "yanggu",
+    "url": "https://gwyged.gwe.go.kr/jobShare/main.do?m=0204&s=kwyged",
+    "phone": "033-480-1462",
+    "numbers": [
+      "480-1462"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "inje",
+    "sourceSlug": "inje",
+    "url": "https://gwijed.gwe.go.kr/jobShare/main.do?m=371535&s=kwije",
+    "phone": "033-460-1062",
+    "numbers": [
+      "460-1062"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "goseong",
+    "sourceSlug": "goseong",
+    "url": "https://gwgsed.gwe.go.kr/jobShare/main.do?m=0704&s=kwksed",
+    "phone": "033-680-6038",
+    "numbers": [
+      "680-6038"
+    ],
+    "evidence": "학습클리닉",
+    "note": "교육지원청 업무분장의 학습클리닉 담당 연락처."
+  },
+  {
+    "slug": "yangyang",
+    "sourceSlug": "sokcho",
+    "url": "https://gwsyed.gwe.go.kr/jobShare/main.do?m=0109&s=kwsyed",
+    "phone": "033-670-9232",
+    "numbers": [
+      "670-9232"
+    ],
+    "evidence": "순회 교육 프로그램 운영",
+    "note": "업무분장에 게시된 학습클리닉 담당 연락처. 센터 소개의 종전 번호 033-639-9232 대신 담당 업무와 직접 연결된 033-670-9232 안내."
+  }
+]

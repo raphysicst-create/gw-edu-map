@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { ACTIVE_PROFILE } from "@/lib/profiles";
-import { Noto_Sans_KR } from "next/font/google";
+import localFont from "next/font/local";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 
-const notoSansKr = Noto_Sans_KR({
-  weight: ["400", "600", "700"],
-  subsets: ["latin"],
+const pretendard = localFont({
+  src: "./fonts/PretendardVariable.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-sans",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const siteTitle = `${ACTIVE_PROFILE.province.shortName} 교육지도`;
+const siteTitle = `${ACTIVE_PROFILE.province.name} 교육지도`;
 const siteDescription = "강원 학교와 시군별 교육 현황을 살펴보는 개인 제작 업무 참고용 도구입니다.";
 
 export const metadata: Metadata = {
@@ -42,7 +42,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko">
-      <body className={notoSansKr.variable}>
+      <body className={pretendard.variable}>
         <NuqsAdapter>{children}</NuqsAdapter>
       </body>
     </html>

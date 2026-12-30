@@ -234,7 +234,7 @@ export interface SchoolLabelsLayerOptions {
   heightOf: (students: number | null) => number;
   /** Same as makeSchoolsLayer's heightKey — included in updateTriggers.getPosition since z now depends on heightOf too. */
   heightKey: string | number;
-  /** Computed by the caller as `!!selectedCode && zoom >= 10` (see DeckMap.tsx's SCHOOL_LABEL_MIN_ZOOM, Task B: 11 -> 10) — this layer has no zoom/selection awareness of its own. */
+  /** The live map supplies only the selected school and hides names until selection. */
   visible: boolean;
   fontFamily: string;
   characterSet: string[];
@@ -279,13 +279,13 @@ export function makeSchoolLabelsLayer(
     // 밝은 디오라마 (spec §5) — same white-chip/ink-text/white-outline colors
     // as region-labels (labelLayer.ts).
     outlineWidth: 0.15,
-      outlineColor: [18, 36, 56, 255],
-      getColor: [235, 245, 252, 255],
+    outlineColor: [253, 252, 248, 255],
+    getColor: [37, 55, 46, 255],
     // Task B — 칩 배경은 더 작게: same chip palette as region-labels
     // (labelLayer.ts), tighter padding/radius for the smaller (11px)
     // school-name text.
     background: true,
-      getBackgroundColor: [18, 36, 56, 235],
+    getBackgroundColor: [253, 252, 248, 240],
     backgroundPadding: [4, 2],
     backgroundBorderRadius: 4,
     // Task D, fix round 1 — CollisionFilterExtension: `collisionGroup:

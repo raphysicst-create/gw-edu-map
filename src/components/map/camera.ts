@@ -193,7 +193,7 @@ type OverviewViewState = {
   zoom: number;
   pitch: number;
   bearing: number;
-} & Omit<typeof VIEW_LIMITS, "maxZoom"> & { maxZoom: number };
+} & Omit<typeof VIEW_LIMITS, "maxZoom" | "minZoom"> & { minZoom: number; maxZoom: number };
 
 /**
  * Computes the camera view state that frames `bbox` (e.g. `unionBbox` of all
@@ -205,11 +205,12 @@ type OverviewViewState = {
  */
 export function fitOverview(bbox: Bbox, labelPoints: readonly LngLat[], size: Size, mode: MapDisplayMode = "terrain"): OverviewViewState {
   const points = [...bboxCorners(bbox), ...labelPoints];
+  const compact = mode === "road" && size.width < 600;
   const { longitude, latitude, zoom } = fitViewToPoints(points, size, {
     pitch: mode === "road" ? 0 : OVERVIEW_PITCH,
     bearing: OVERVIEW_BEARING,
-    padding: 60,
-    minZoom: VIEW_LIMITS.minZoom,
+    padding: mode === "road" ? 28 : 60,
+    minZoom: compact ? 0 : VIEW_LIMITS.minZoom,
     maxZoom: VIEW_LIMITS.maxZoom,
   });
   return {
@@ -219,6 +220,9 @@ export function fitOverview(bbox: Bbox, labelPoints: readonly LngLat[], size: Si
     pitch: mode === "road" ? 0 : OVERVIEW_PITCH,
     bearing: OVERVIEW_BEARING,
     ...VIEW_LIMITS,
+    // A short mobile map must be able to show the complete province. If the
+    // controller clamps the fitted zoom to the desktop floor, the north clips.
+    minZoom: Math.min(VIEW_LIMITS.minZoom, zoom),
     maxZoom: mode === "road" ? 18 : 14,
   };
 }
