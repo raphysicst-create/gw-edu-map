@@ -1,106 +1,82 @@
 import { openPanel, openMapSettings, expect, test } from "./fixtures";
 import type { Page } from "@playwright/test";
-import { GANGWON_VIEW } from "../src/lib/profiles/gangwon";
+import type { WebMercatorViewport } from "@deck.gl/core";
 
-const columns = (page: Page) => page.evaluate(() => {
-  type School = { id: string; students: number; teachers: number };
-  const layer = (window.__jbmap?.deck.props.layers as unknown as { id: string; props: { data: School[]; getElevation: (s: School) => number } }[])?.find(l => l?.id === "school-columns");
-  return layer ? layer.props.data.map(s => ({ id: s.id, students: s.students, teachers: s.teachers, height: layer.props.getElevation(s) })) : [];
-});
+type School = { id: string; name: string; lng: number; lat: number };
+async function mapState(page: Page) {
+  return page.evaluate(() => {
+    const deck = window.__jbmap!.deck;
+    const layers = deck.props.layers as unknown as ({ id: string; props: { data: School[]; getRadius: number; visible: boolean } } | null)[];
+    const labels = layers.find(layer => layer?.id === "school-labels");
+    return {
+      pitch: (deck.getViewports()[0] as WebMercatorViewport).pitch,
+      ids: layers.filter(Boolean).map(layer => layer!.id),
+      radius: layers.find(layer => layer?.id === "schools")?.props.getRadius,
+      labelIds: labels?.props.visible ? labels.props.data.map(school => school.id) : [],
+    };
+  });
+}
 
-test("원통은 현재 지표에 비례하고 검색·점 전환·뒤로가기에 반응한다", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", e => errors.push(e.message));
-  await page.goto("/?schoolChart=columns&scene=city&region=51110");
+test("이전 원통 링크도 점으로 열리고 삭제한 설정은 나타나지 않는다", async ({ page }) => {
+  await page.goto("/?schoolChart=columns&scene=city&region=51110&view=schools");
   await openPanel(page);
   await openMapSettings(page);
-  await expect(page.locator("#school-map")).toHaveAttribute("data-map-ready", "true");
-  await expect(page.getByTestId("school-chart-legend")).toContainText("원통 높이 · 학생수");
-  const rows = (await columns(page)).filter(s => s.students > 0);
-  expect(rows.length).toBeGreaterThan(10);
-  expect(rows[0].height / rows[1].height).toBeCloseTo(rows[0].students / rows[1].students, 7);
-  await page.getByRole("searchbox", { name: "학교명 검색" }).fill("강원테스트초등학교");
-  await expect.poll(async () => (await columns(page)).length).toBe(1);
-  const filtered = (await columns(page))[0];
-  expect(filtered.height).toBeCloseTo(rows.find(s => s.id === filtered.id)!.height, 5);
-  await page.getByRole("radio", { name: "점", exact: true }).click();
-  await expect.poll(async () => (await columns(page)).length).toBe(0);
-  await expect(page).toHaveURL(/schoolChart=dots/);
-  await page.goBack();
-  await expect.poll(async () => (await columns(page)).length).toBe(1);
+  await expect(page).toHaveURL(/scene=flat/);
+  await expect(page).not.toHaveURL(/schoolChart=/);
+  await expect(page.getByText("평면 지도 · 현황판 점", { exact: true })).toBeVisible();
+  for (const name of ["입체 현황판", "자동", "원통"]) {
+    await expect(page.getByRole("radio", { name, exact: true })).toHaveCount(0);
+  }
+  await expect(page.getByRole("button", { name: "학교명", exact: true })).toHaveCount(0);
+  const state = await mapState(page);
+  expect(state.pitch).toBe(0);
+  expect(state.radius).toBe(5);
+  expect(state.ids).toContain("schools");
+  expect(state.ids).not.toContain("school-columns");
+  await expect.poll(async () => (await mapState(page)).ids).toContain("education-density");
   await page.reload();
   await openPanel(page);
-  await openMapSettings(page);
-  await expect(page.getByRole("radio", { name: "원통", exact: true })).toHaveAttribute("aria-checked", "true");
-  await page.goto("/?schoolChart=columns&scene=city&indicator=teachers_total&region=51110");
-  await openPanel(page);
-  await openMapSettings(page);
-  await expect(page.getByTestId("school-chart-legend")).toContainText("원통 높이 · 교원수");
-  await expect.poll(async () => (await columns(page)).length).toBeGreaterThan(10);
-  const teachers = (await columns(page)).filter(s => s.teachers > 0);
-  expect(teachers[0].height / teachers[1].height).toBeCloseTo(teachers[0].teachers / teachers[1].teachers, 7);
-  await page.screenshot({ path: "test-results/school-columns-region.png" });
-  expect(errors).toEqual([]);
+  expect((await mapState(page)).pitch).toBe(0);
 });
 
-test("지역 전용 지표와 평면은 점을 유지하고 교육문제는 선택한 값을 쓴다", async ({ page }) => {
-  await page.goto("/?schoolChart=columns&scene=city&indicator=students_change_5y");
-  await openPanel(page);
-  await openMapSettings(page);
-  await expect(page.getByTestId("school-chart-legend")).toContainText("학교별 높이 자료가 없어");
-  expect(await columns(page)).toHaveLength(0);
-  await page.goto("/?schoolChart=columns&scene=flat");
-  await openPanel(page);
-  await openMapSettings(page);
-  await expect(page.getByTestId("school-chart-legend")).toContainText("입체 현황판에서 표시");
-  expect(await columns(page)).toHaveLength(0);
-  await page.goto("/?schoolChart=columns&scene=city&view=issues&issue=special-education&issueMetric=special-students");
-  await openPanel(page);
-  await openMapSettings(page);
-  await expect(page.getByTestId("school-chart-legend")).toContainText("일반학교 특수학급 학생수");
-  await expect.poll(async () => (await columns(page)).length).toBeGreaterThan(0);
-});
-
-test("원통 클릭은 학교를 선택하고 모바일에서도 전환할 수 있다", async ({ page }) => {
-  await page.goto("/?schoolChart=columns&scene=city&region=51110");
-  await openPanel(page);
-  await openMapSettings(page);
-  await expect(page.locator("#school-map")).toHaveAttribute("data-map-ready", "true");
-  await page.getByRole("searchbox", { name: "학교명 검색" }).fill("강원테스트초등학교");
-  await expect.poll(async () => (await columns(page)).length).toBe(1);
-  const point = await page.evaluate(() => {
-    type S = { id: string; lng: number; lat: number };
-    const deck = window.__jbmap!.deck;
-    const layer = (deck.props.layers as unknown as { id: string; props: { data: S[]; getElevation: (s: S) => number } }[]).find(l => l?.id === "school-columns")!;
-    const s = layer.props.data[0];
-    const [x, y] = deck.getViewports()[0].project([s.lng, s.lat, layer.props.getElevation(s) / 2]);
-    return { x, y };
+for (const width of [1600, 390]) {
+  test(`${width}px에서 점을 클릭하면 해당 학교명만 표시되고 닫으면 사라진다`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/?region=51110&view=schools");
+    await openPanel(page);
+    await page.getByRole("searchbox", { name: "학교명 검색" }).fill("강원테스트초등학교");
+    await expect(page.getByTestId("school-result-count")).toContainText("검색 결과 1개");
+    // On mobile, close the drawer before interacting with the canvas.
+    const close = page.getByRole("button", { name: "패널 닫기", exact: true });
+    if (await close.isVisible()) await close.click();
+    const point = await page.evaluate(() => {
+      const deck = window.__jbmap!.deck;
+      const layers = deck.props.layers as unknown as { id: string; props: { data: School[] } }[];
+      const school = layers.find(layer => layer?.id === "schools")!.props.data[0];
+      const old = deck.getViewports()[0];
+      (deck as unknown as { _onViewStateChange: (args: unknown) => void })._onViewStateChange({
+        viewId: old.id, interactionState: {},
+        viewState: { longitude: school.lng, latitude: school.lat, zoom: 16, pitch: 0, bearing: 0, minZoom: 7.5, maxZoom: 18, transitionDuration: 0 },
+      });
+      return school;
+    });
+    await expect.poll(() => page.evaluate(() => window.__jbmap!.deck.getViewports()[0].zoom)).toBeCloseTo(16, 2);
+    await expect(page.locator("#school-map")).toHaveAttribute("data-labels-ready", "true");
+    expect((await mapState(page)).labelIds).toEqual([]);
+    const pixel = await page.evaluate(school => {
+      const [x, y] = window.__jbmap!.deck.getViewports()[0].project([school.lng, school.lat]);
+      return { x, y };
+    }, point);
+    const bounds = (await page.locator("#school-map").boundingBox())!;
+    await page.mouse.click(bounds.x + pixel.x, bounds.y + pixel.y);
+    await expect(page.getByTestId("school-hud")).toContainText("강원테스트초등학교");
+    await expect.poll(async () => (await mapState(page)).labelIds).toEqual([point.id]);
+    await page.getByRole("button", { name: "학교 HUD 닫기", exact: true }).click();
+    await expect.poll(async () => (await mapState(page)).labelIds).toEqual([]);
+    expect((await mapState(page)).pitch).toBe(0);
+    expect(errors).toEqual([]);
+    await page.screenshot({ path: `test-results/flat-school-dots-${width}.png` });
   });
-  const bounds = (await page.locator("#school-map").boundingBox())!;
-  await page.mouse.move(bounds.x + point.x, bounds.y + point.y);
-  await expect(page.locator(".deck-tooltip")).toContainText("학생수");
-  await page.mouse.click(bounds.x + point.x, bounds.y + point.y);
-  await expect(page.getByRole("heading", { name: "강원테스트초등학교" })).toBeVisible();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await openMapSettings(page);
-  await page.getByRole("radio", { name: "점", exact: true }).click();
-  await page.getByRole("radio", { name: "원통", exact: true }).click();
-  await page.getByRole("button", { name: "범례 펼치기" }).click();
-  await expect(page.getByTestId("school-chart-legend")).toBeVisible();
-  await page.screenshot({ path: "test-results/school-columns-mobile.png" });
-});
-
-
-test("학교수는 낮은 동일 높이로 표시한다", async ({ page }) => {
-  await page.goto("/?schoolChart=columns&scene=city&region=51110&indicator=schools_total");
-  await openPanel(page);
-  await openMapSettings(page);
-  await expect(page.getByTestId("school-chart-legend")).toContainText("원통 1개 = 학교 1교 · 낮은 동일 높이");
-  await expect.poll(async () => (await columns(page)).length).toBeGreaterThan(10);
-  const rows = (await columns(page)).filter(s => s.height > 0);
-  expect(new Set(rows.map(s => s.height)).size).toBe(1);
-  const zoom = await page.evaluate(() => window.__jbmap!.deck.getViewports()[0].zoom);
-  const metersPerPixel = 40075016.686 * Math.cos(GANGWON_VIEW.latitude * Math.PI / 180) / (512 * 2 ** zoom);
-  expect(rows[0].height / metersPerPixel).toBeCloseTo(12, 1);
-  await page.screenshot({ path: "test-results/school-count-short-columns.png" });
-});
+}

@@ -36,6 +36,7 @@ export interface LocationRow {
   status: string;
   /** 소재지도로명주소, falling back to 소재지지번주소 when the road address is blank. */
   address: string;
+  cadastralAddress?: string;
   lat: number;
   lng: number;
   /** Always a known REGION_TABLE code — rows whose address didn't parse to one are reported separately (see RegionParseFailure) and never appear here. */
@@ -151,6 +152,7 @@ export function parseLocationCsv(csvText: string): ParseLocationCsvResult {
       branch: (raw[col["본교분교구분"]] ?? "") === "분교",
       status: raw[col["운영상태"]] ?? "",
       address,
+      cadastralAddress: jibunAddress,
       lat: Number(raw[col["위도"]]),
       lng: Number(raw[col["경도"]]),
       regionCode,

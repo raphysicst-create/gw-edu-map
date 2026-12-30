@@ -118,14 +118,23 @@ export function assertIssueData(
         (resource.regionCode !== null && !REGION_CODES.includes(resource.regionCode)) ||
         (resource.schoolId !== null && !schoolIds.has(resource.schoolId))) return fail();
       if (resource.metric && !published.find((issue) => issue.id === resource.issue)?.metrics.includes(resource.metric)) return fail();
+      if (resource.regionCandidates && (resource.regionCode !== null || !resource.schoolMissingReason || !Array.isArray(resource.regionCandidates) || resource.regionCandidates.length < 2 || new Set(resource.regionCandidates).size !== resource.regionCandidates.length || resource.regionCandidates.some(code => !REGION_CODES.includes(code)))) return fail();
+      if (resource.informationSource && (!resource.informationSource.name || !/^https:\/\//.test(resource.informationSource.url) || !(resource.informationSource.checkedAt || resource.informationSource.referenceDate))) return fail();
+      if (resource.contactSource && (!resource.phone || !resource.contactSource.name || !/^https:\/\//.test(resource.contactSource.url) || !resource.contactSource.checkedAt)) return fail();
       if ([resource.capacity, resource.enrolled].some((n) => n !== undefined && n !== null && (!Number.isInteger(n) || n < 0))) return fail();
       if ((resource.lat != null || resource.lng != null) &&
-        (resource.lat == null || resource.lng == null || !Number.isFinite(resource.lat) || !Number.isFinite(resource.lng))) return fail();
+        (resource.lat == null || resource.lng == null || !Number.isFinite(resource.lat) || !Number.isFinite(resource.lng) ||
+          resource.lat < -90 || resource.lat > 90 || resource.lng < -180 || resource.lng > 180 ||
+          !resource.locationSource?.name || !/^https:\/\//.test(resource.locationSource.url) ||
+          !(resource.locationSource.referenceDate || resource.locationSource.checkedAt))) return fail();
       const key = `${resource.issue}:${resource.metric ?? "default"}:${resource.regionCode}:${resource.name}:${resource.address}`;
       if (names.has(key)) return fail();
       names.add(key);
-      if (resource.issue === "ai-education" &&
-        (!resource.schoolId || schools.schools.find((school) => school.id === resource.schoolId)?.regionCode !== resource.regionCode)) return fail();
+      if (resource.issue === "ai-education") {
+        if (resource.schoolId) {
+          if (schools.schools.find((school) => school.id === resource.schoolId)?.regionCode !== resource.regionCode || resource.schoolMissingReason) return fail();
+        } else if (!resource.schoolMissingReason?.trim() || !resource.informationSource || (!resource.regionCode && !resource.regionCandidates) || resource.lat != null || resource.lng != null) return fail();
+      }
     }
   }
 

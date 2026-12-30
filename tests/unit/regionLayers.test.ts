@@ -213,12 +213,12 @@ describe("makeRegionsLayer", () => {
     });
 
     // 밝은 디오라마 — a non-selected region fades TOWARD the paper color
-    // ([255,252,246]) rather than darkening: scaling a pastel down just
+    // ([253,252,248]) rather than darkening: scaling a pastel down just
     // muddies it, whereas a paper fade keeps the hue and reads as "in the
     // background". Expected value is computed BY HAND (not via colors.ts's
     // `mix`, so this test can't pass by mirroring a bug in it):
-    //   [40,50,60] → paper [255,252,246] at 45%
-    //   = [40+(255-40)*.45, 50+(252-50)*.45, 60+(246-60)*.45]
+    //   [40,50,60] → paper [253,252,248] at 45%
+    //   = [40+(253-40)*.45, 50+(252-50)*.45, 60+(248-60)*.45]
     //   = [136.75, 140.9, 143.7] → rounded [137, 141, 144]
     it("fades a non-selected region 45% toward paper, alpha stays 255", () => {
       const fixture = regionsFixture();
@@ -232,7 +232,7 @@ describe("makeRegionsLayer", () => {
       type Ctx = typeof ctx;
       const getFillColor = layer.props.getFillColor as (f: typeof featureA, ctx: Ctx) => Color;
       const [r, g, b, a] = getFillColor(fixture.features[1], ctx) as [number, number, number, number];
-      expect([r, g, b, a]).toEqual([137, 141, 144, 255]);
+      expect([r, g, b, a]).toEqual([136, 141, 145, 255]);
       expect(a).toBe(255);
       // Genuinely lighter than the raw color (a fade toward paper), never darker.
       expect(r).toBeGreaterThan(40);
@@ -396,8 +396,8 @@ describe("makeRegionTopRingsLayer", () => {
     type Ctx = { index: number; data: Datum[]; target: number[] };
     const getColor = layer.props.getColor as unknown as (d: Datum, ctx: Ctx) => [number, number, number, number];
     const ctx: Ctx = { index: 0, data: rings, target: [] };
-    expect(getColor(rings[0], ctx)).toEqual([28, 35, 49, 230]);
-    expect(getColor(rings[1], ctx)).toEqual([60, 60, 70, 120]);
+    expect(getColor(rings[0], ctx)).toEqual([37, 99, 79, 230]);
+    expect(getColor(rings[1], ctx)).toEqual([84, 106, 87, 120]);
   });
 
   it("getWidth/getColor read as unselected (1px, translucent gray) when selectedCode is null", () => {
@@ -408,7 +408,7 @@ describe("makeRegionTopRingsLayer", () => {
     const getColor = layer.props.getColor as unknown as (d: Datum, ctx: Ctx) => [number, number, number, number];
     const ctx: Ctx = { index: 0, data: rings, target: [] };
     expect(getWidth(rings[0], ctx)).toBe(1);
-    expect(getColor(rings[0], ctx)).toEqual([60, 60, 70, 120]);
+    expect(getColor(rings[0], ctx)).toEqual([84, 106, 87, 120]);
   });
 
   it("updateTriggers.getPath includes triggerKey; getWidth/getColor include selectedCode", () => {
@@ -454,20 +454,20 @@ describe("makeNeighborsLayer", () => {
   describe("masked option (Task C — VWorld basemap)", () => {
     it("defaults to the opaque backdrop colors when masked is omitted", () => {
       const layer = makeNeighborsLayer({ type: "FeatureCollection", features: [] });
-      expect(layer.props.getFillColor).toEqual([232, 228, 220]);
-      expect(layer.props.getLineColor).toEqual([190, 182, 170]);
+      expect(layer.props.getFillColor).toEqual([229, 232, 221]);
+      expect(layer.props.getLineColor).toEqual([183, 193, 177]);
     });
 
     it("renders the same opaque backdrop colors when masked: false", () => {
       const layer = makeNeighborsLayer({ type: "FeatureCollection", features: [] }, { masked: false });
-      expect(layer.props.getFillColor).toEqual([232, 228, 220]);
-      expect(layer.props.getLineColor).toEqual([190, 182, 170]);
+      expect(layer.props.getFillColor).toEqual([229, 232, 221]);
+      expect(layer.props.getLineColor).toEqual([183, 193, 177]);
     });
 
     it("renders a translucent white mask when masked: true, so the basemap shows through", () => {
       const layer = makeNeighborsLayer({ type: "FeatureCollection", features: [] }, { masked: true });
-      expect(layer.props.getFillColor).toEqual([255, 255, 255, 90]);
-      expect(layer.props.getLineColor).toEqual([120, 110, 100, 120]);
+      expect(layer.props.getFillColor).toEqual([253, 252, 248, 90]);
+      expect(layer.props.getLineColor).toEqual([116, 127, 112, 120]);
     });
 
     it("updateTriggers.getFillColor/getLineColor include masked", () => {
@@ -484,17 +484,17 @@ describe("makeNeighborsLayer", () => {
 
 describe("makeFootprintLayer", () => {
   // 밝은 디오라마 (spec §4) — the ground-level 바닥판 is now a filled paper plate
-  // ([255,252,246]) with a warm gray outline, not just an outline.
+  // ([253,252,248]) with a warm gray outline, not just an outline.
   it("is a non-extruded, paper-filled, outlined base plate", () => {
     const layer = makeFootprintLayer(regionsFixture());
     expect(layer.props.id).toBe("footprint");
     expect(layer.props.extruded).toBe(false);
     expect(layer.props.filled).toBe(true);
-    expect(layer.props.getFillColor).toEqual([255, 252, 246]);
+    expect(layer.props.getFillColor).toEqual([253, 252, 248]);
     expect(layer.props.stroked).toBe(true);
     expect(layer.props.lineWidthUnits).toBe("pixels");
     expect(layer.props.getLineWidth).toBe(1);
-    expect(layer.props.getLineColor).toEqual([200, 192, 180, 200]);
+    expect(layer.props.getLineColor).toEqual([189, 199, 181, 200]);
     expect(layer.props.pickable).toBe(false);
   });
 });
@@ -541,8 +541,8 @@ describe("makeIslandsLayer", () => {
     const getFillColor = layer.props.getFillColor as (f: typeof featureA, ctx: Ctx) => Color;
     expect(getFillColor(featureA, ctx)).toEqual([10, 20, 30, 255]); // 52110 — selected
     // Hand-computed (see makeRegionsLayer's fade test): [10,20,30] → paper
-    // [255,252,246] at 45% = [120.25, 124.4, 127.2] → [120, 124, 127].
-    expect(getFillColor(fixture.features[1], ctx)).toEqual([120, 124, 127, 255]); // 52130 — not selected
+    // [253,252,248] at 45% = [119.35, 124.4, 128.1] → [119, 124, 128].
+    expect(getFillColor(fixture.features[1], ctx)).toEqual([119, 124, 128, 255]); // 52130 — not selected
   });
 
   it("forwards clicks with the clicked feature's code, same as makeRegionsLayer", () => {

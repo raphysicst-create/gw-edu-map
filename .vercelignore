@@ -1,0 +1,71 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# data pipeline (raw sources are downloaded, not committed)
+data/raw/*
+!data/raw/.gitkeep
+
+# Gangwon intake intermediates are not reviewed publication artifacts.
+/data/interim/gangwon/
+
+# superpowers / agent scratch state
+.superpowers/
+
+# playwright
+playwright-report/
+test-results/
+test-results-*/
+
+# local env overrides
+.env*.local
+
+# Claude Code agent worktrees / local settings
+.claude/worktrees/
+.claude/settings.local.json
+
+# Local design drafts and agent configuration are not deployment inputs.
+/design-review/
+/public/design-proposals/
+/.agents/
+/.codex/
+/.claude/

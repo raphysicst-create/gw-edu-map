@@ -2,9 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { indicatorById } from "@/lib/indicators/registry";
 import type { SeriesFile } from "@/lib/indicators/types";
-import { displayLabel } from "@/lib/stats";
 import { useMapQuery } from "@/lib/state/urlState";
 
 import { METRIC_LABELS, PUBLISHED_ISSUES } from "@/lib/issues/registry";
@@ -12,19 +10,13 @@ import IndicatorPicker from "./IndicatorPicker";
 
 export interface IndicatorMenuProps {
   /**
-   * bundle.series, used only to compute students_change_5y's dynamic
-   * "{minYear}→{maxYear}" label span via displayLabel() — matching what
-   * Legend shows for the same indicator (see Dashboard.tsx's legendDef).
-   * Optional and defaults to {} (displayLabel() falls back to the static
-   * registry label when a series is unavailable), so this component stays
-   * mountable/testable without a loaded data bundle, per the task brief's
-   * test setup (only a nuqs testing adapter wrapper, no DataProvider).
+   * Available years for the indicator picker's dynamic trend labels.
    */
   series?: Record<string, SeriesFile>;
 }
 
 /**
- * Top-bar "조건별 맵" button + popover. Self-contained: reads/writes the
+ * Sidebar "그 외 전체 지표" button + popover. Self-contained: reads/writes the
  * `indicator` URL param itself via useMapQuery(), so callers (TopBar) don't
  * need to prop-drill indicatorId/setIndicator through it.
  */
@@ -54,14 +46,6 @@ export default function IndicatorMenu({ series = {} }: IndicatorMenuProps) {
   // produces — see the effect body and handlePopoverKeyUp below for the full
   // mechanism.
   const suppressNextRadioKeyupRef = useRef(false);
-
-  const def = indicatorById(indicatorId);
-  const label =
-    issueId && issueMetric
-      ? METRIC_LABELS[issueMetric]
-      : def
-        ? displayLabel(def, series)
-        : indicatorId;
 
   // Single effect, gated on `open`: the effect body runs the "just opened"
   // work (focus the first radio, attach ESC/outside-click listeners); its
@@ -240,10 +224,10 @@ export default function IndicatorMenu({ series = {} }: IndicatorMenuProps) {
           if (event.key === "Enter") openedByEnterRef.current = true;
         }}
         onClick={() => setOpen((v) => !v)}
-        className="flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2 py-1.5 text-sm text-ink hover:bg-ink/10"
+        className="atlas-indicator-trigger flex min-h-11 shrink-0 items-center gap-2 text-left text-sm text-ink"
       >
-        <span className="sm:hidden">전체 지표 ▾</span>
-        <span className="hidden truncate sm:inline sm:max-w-none">{`전체 지표 · ${label} ▾`}</span>
+        <span>그 외 전체 지표</span>
+        <span aria-hidden="true" className="ml-auto text-ink-muted">&gt;</span>
       </button>
 
       {open && (
@@ -255,8 +239,20 @@ export default function IndicatorMenu({ series = {} }: IndicatorMenuProps) {
           onClick={handlePopoverClick}
           onKeyDown={handlePopoverKeyDown}
           onKeyUp={handlePopoverKeyUp}
-          className="cyber-frame fixed left-3 right-3 top-[104px] z-50 mt-2 max-h-[calc(100dvh-128px)] overflow-y-auto p-3 lg:top-14 xl:absolute xl:left-auto xl:right-0 xl:top-full xl:w-[640px]"
+          className="cyber-frame atlas-indicator-popover fixed bottom-4 left-3 right-3 top-[124px] z-50 flex flex-col overflow-hidden md:bottom-auto md:max-h-[calc(100dvh-160px)]"
         >
+          <div className="flex shrink-0 items-center justify-between gap-4 border-b border-line px-4 py-3 md:px-5">
+            <h2 className="text-base font-semibold">전체 지표</h2>
+            <button
+              type="button"
+              aria-label="지표 선택 닫기"
+              onClick={() => setOpen(false)}
+              className="min-h-11 rounded-md border border-line px-3 text-sm text-ink-muted hover:bg-surface"
+            >
+              닫기
+            </button>
+          </div>
+          <div className="min-h-0 overflow-y-auto overscroll-contain p-4 md:p-5">
           <IndicatorPicker
             value={issueId ? "" : indicatorId}
             onChange={handleChange}
@@ -289,6 +285,7 @@ export default function IndicatorMenu({ series = {} }: IndicatorMenuProps) {
               </fieldset>
             ))}
           </section>
+          </div>
         </div>
       )}
     </div>

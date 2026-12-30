@@ -66,8 +66,8 @@ describe("paletteFor", () => {
 });
 
 describe("NULL_COLOR", () => {
-  it("is a fixed slate color distinct from data values", () => {
-    expect(NULL_COLOR).toEqual([96, 116, 134]);
+  it("is a fixed warm gray distinct from data values", () => {
+    expect(NULL_COLOR).toEqual([166, 169, 160]);
   });
 
   it("differs from every stop of every ramp (never mistaken for a data step)", () => {
@@ -77,48 +77,46 @@ describe("NULL_COLOR", () => {
   });
 });
 
-// 밝은 디오라마 (spec §4, Task 2 fix round 1 ruling) — step 1 of every ramp is
-// visibly darker than the paper floor (#f5f2eb) and the footprint plate
-// ([255,252,246]); the original near-white stops clipped to white under the
-// daylight lighting and could not be told from the floor.
-describe("paletteFor — night HUD ramps", () => {
-  it("higherWorse is dark coral → bright amber", () => {
+// The paper canvas uses darker colors for higher values. Warning hues stay
+// warm while neutral magnitude and positive direction use distinct greens.
+describe("paletteFor — paper and forest ramps", () => {
+  it("higherWorse is pale clay → deep terracotta", () => {
     expect(paletteFor("higherWorse")).toEqual([
-      [99, 55, 68],
-      [139, 67, 80],
-      [185, 86, 77],
-      [229, 117, 75],
-      [255, 173, 102],
+      [238, 217, 202],
+      [217, 180, 153],
+      [197, 141, 104],
+      [166, 101, 69],
+      [130, 70, 47],
     ]);
   });
 
-  it("higherBetter is dark teal → bright mint", () => {
+  it("higherBetter is pale sage → deep forest", () => {
     expect(paletteFor("higherBetter")).toEqual([
-      [23, 75, 85],
-      [30, 108, 105],
-      [34, 143, 123],
-      [43, 185, 155],
-      [114, 229, 189],
+      [217, 229, 218],
+      [179, 205, 185],
+      [131, 174, 148],
+      [82, 132, 103],
+      [37, 99, 79],
     ]);
   });
 
-  it("neutral is dark indigo → bright violet", () => {
+  it("neutral is pale sage → forest", () => {
     expect(paletteFor("neutral")).toEqual([
-      [48, 58, 108],
-      [70, 87, 154],
-      [95, 116, 196],
-      [131, 152, 230],
-      [176, 185, 255],
+      [227, 235, 226],
+      [193, 212, 192],
+      [148, 183, 153],
+      [99, 142, 113],
+      [53, 107, 82],
     ]);
   });
 
-  it.each(["higherWorse", "higherBetter", "neutral"] as const)("%s step 1 is lighter than the dark map floor", (polarity) => {
-    expect(luminance(paletteFor(polarity)[0])).toBeGreaterThan(luminance([8, 20, 33]));
+  it.each(["higherWorse", "higherBetter", "neutral"] as const)("%s step 1 is darker than the paper map floor", (polarity) => {
+    expect(luminance(paletteFor(polarity)[0])).toBeLessThan(luminance([239, 241, 233]));
   });
 
-  it.each(["higherWorse", "higherBetter", "neutral"] as const)("%s luminance strictly increases", (polarity) => {
+  it.each(["higherWorse", "higherBetter", "neutral"] as const)("%s luminance strictly decreases", (polarity) => {
     const lums = paletteFor(polarity).map(luminance);
-    for (let i = 1; i < lums.length; i++) expect(lums[i]).toBeGreaterThan(lums[i - 1]);
+    for (let i = 1; i < lums.length; i++) expect(lums[i]).toBeLessThan(lums[i - 1]);
   });
 });
 

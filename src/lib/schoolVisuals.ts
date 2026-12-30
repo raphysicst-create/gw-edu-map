@@ -13,17 +13,14 @@ import type { School } from "./schools/types";
 export type RGBA = [number, number, number, number];
 
 /**
- * 학교급별 4색 — distinct hue AND lightness steps, not just hue (colorblind-
- * safe), and deep/saturated enough to read as a column against this app's
- * light pastel top faces and paper backdrop (밝은 디오라마, 2026-09-21 spec
- * §5). The dark theme's lighter set (#4cc9f0/#f9c74f/#f3722c/#b5e48c) sank
- * into a cream/mint top face; these are the same four hues, deepened.
+ * 학교급별 4색 — muted forest, ochre, terracotta and plum. Each remains
+ * distinct against the light paper canvas and is shared by map and legend.
  */
 export const SCHOOL_LEVEL_COLORS: Record<SchoolLevel, RGBA> = {
-  elem: [67, 207, 224, 255],
-  mid: [242, 184, 92, 255],
-  high: [242, 140, 98, 255],
-  special: [130, 226, 199, 255],
+  elem: [53, 107, 82, 255],
+  mid: [166, 134, 64, 255],
+  high: [175, 105, 72, 255],
+  special: [122, 102, 149, 255],
 };
 
 export const SCHOOL_LEVEL_ORDER: SchoolLevel[] = ["elem", "mid", "high", "special"];

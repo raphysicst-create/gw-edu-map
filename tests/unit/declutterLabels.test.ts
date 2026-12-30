@@ -35,6 +35,13 @@ const candidates: LabelCandidate<string>[] = [
 ];
 const measure = (text: string, size: number) => text.length * size;
 describe("screen-space school labels", () => {
+  it("keeps nearby plain region names when their actual glyphs do not overlap", () => {
+    const regions: LabelCandidate<string>[] = [
+      { value: "화천", position: [100, 60], text: "화천군", size: 14, priority: 800, padding: 2 },
+      { value: "춘천", position: [100, 85], text: "춘천시", size: 14, priority: 800, padding: 2 },
+    ];
+    expect(declutterLabels(regions, { width: 300, height: 200, project: p => p }, measure)).toEqual(["화천", "춘천"]);
+  });
   it("keeps the selected label, hides overlaps and excludes off-screen anchors", () => {
     expect(
       declutterLabels(

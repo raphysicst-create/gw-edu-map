@@ -96,23 +96,97 @@ function MetricHarness() {
   const query = useMapQuery();
   return <>
     <span data-testid="active-issue">{query.issueId}:{query.issueMetric}</span>
+    <span data-testid="active-view">{query.view}</span>
+    <span data-testid="issue-filters">{query.issueLevel}:{String(query.zeroEntrants)}:{query.compareRegion ?? "none"}</span>
+    <button onClick={() => query.setView("schools")}>schools</button>
     <button onClick={() => query.setView("statistics")}>statistics</button>
+    <button onClick={() => query.setView("issues")}>issues</button>
+    <button onClick={() => query.setView("statistics", { preserveIssue: true })}>issue-statistics</button>
+    <button onClick={() => query.setView("schools", { preserveIssue: true })}>issue-schools</button>
     <button onClick={() => query.setIndicator("teachers_total")}>teachers</button>
     <button onClick={() => query.setIssue("special-education", "special-students")}>special-students</button>
   </>;
 }
 
-it("panel changes preserve the selected issue; selecting an indicator clears it atomically", async () => {
-  const user = userEvent.setup();
-  const onUrlUpdate = vi.fn();
-  render(<MetricHarness />, {wrapper:withNuqsTestingAdapter({searchParams:"?issue=special-education&issueMetric=special-classes&view=issues",onUrlUpdate,hasMemory:true})});
-  await user.click(screen.getByText("statistics"));
-  expect(screen.getByTestId("active-issue")).toHaveTextContent("special-education:special-classes");
-  await user.click(screen.getByText("special-students"));
-  expect(screen.getByTestId("active-issue")).toHaveTextContent("special-education:special-students");
-  await user.click(screen.getByText("teachers"));
-  const params = onUrlUpdate.mock.calls.at(-1)?.[0].searchParams;
-  expect(params.get("indicator")).toBe("teachers_total");
-  expect(params.get("issue")).toBeNull();
-  expect(params.get("issueMetric")).toBeNull();
+describe("leaving education-issue analysis", () => {
+  const issueParams = `?issue=special-education&issueMetric=special-classes&view=issues&indicator=schools_total&region=${A}&compareRegion=${B}&issueLevel=high&zeroEntrants=on`;
+
+  it.each(["schools", "statistics"])("main navigation to %s clears the stale issue and its filters in one update", async (view) => {
+    const user = userEvent.setup();
+    const onUrlUpdate = vi.fn();
+    render(<MetricHarness />, { wrapper: withNuqsTestingAdapter({ searchParams: issueParams, onUrlUpdate, hasMemory: true }) });
+
+    await user.click(screen.getByText(view));
+
+    expect(screen.getByTestId("active-view")).toHaveTextContent(view);
+    expect(screen.getByTestId("active-issue")).toHaveTextContent(/^:$/);
+    expect(screen.getByTestId("issue-filters")).toHaveTextContent("elem:false:none");
+    expect(onUrlUpdate).toHaveBeenCalledTimes(1);
+    const params = onUrlUpdate.mock.calls[0][0].searchParams;
+    for (const key of ["issue", "issueMetric", "compareRegion", "issueLevel", "zeroEntrants"]) {
+      expect(params.get(key)).toBeNull();
+    }
+    expect(params.get("indicator")).toBe("schools_total");
+    expect(params.get("region")).toBe(A);
+
+    // Opening the issue catalogue again must not resurrect the dismissed
+    // selection or the unavailable-data notice that depended on it.
+    await user.click(screen.getByText("issues"));
+    expect(screen.getByTestId("active-issue")).toHaveTextContent(/^:$/);
+  });
+
+  it("selecting a normal indicator exits the issue screen and clears the issue atomically", async () => {
+    const user = userEvent.setup();
+    const onUrlUpdate = vi.fn();
+    render(<MetricHarness />, { wrapper: withNuqsTestingAdapter({ searchParams: issueParams, onUrlUpdate, hasMemory: true }) });
+
+    await user.click(screen.getByText("teachers"));
+
+    expect(screen.getByTestId("active-view")).toHaveTextContent("statistics");
+    expect(screen.getByTestId("active-issue")).toHaveTextContent(/^:$/);
+    expect(screen.getByTestId("issue-filters")).toHaveTextContent("elem:false:none");
+    expect(onUrlUpdate).toHaveBeenCalledTimes(1);
+    const params = onUrlUpdate.mock.calls[0][0].searchParams;
+    expect(params.get("indicator")).toBe("teachers_total");
+    expect(params.get("view")).toBeNull(); // statistics is the default URL view
+    expect(params.get("region")).toBe(A);
+    for (const key of ["issue", "issueMetric", "compareRegion", "issueLevel", "zeroEntrants"]) {
+      expect(params.get(key)).toBeNull();
+    }
+  });
+
+  it("a metric selected during ordinary school search keeps that screen", async () => {
+    const user = userEvent.setup();
+    render(<MetricHarness />, { wrapper: withNuqsTestingAdapter({ searchParams: "?view=schools", hasMemory: true }) });
+    await user.click(screen.getByText("teachers"));
+    expect(screen.getByTestId("active-view")).toHaveTextContent("schools");
+  });
+});
+
+describe("education-issue detail navigation", () => {
+  it.each(["schools", "issues", "statistics"])("preserves a valid issue deep link in the %s view on initial load", (view) => {
+    const onUrlUpdate = vi.fn();
+    render(<MetricHarness />, { wrapper: withNuqsTestingAdapter({ searchParams: `?issue=special-education&issueMetric=special-classes&view=${view}`, onUrlUpdate, hasMemory: true }) });
+    expect(screen.getByTestId("active-view")).toHaveTextContent(view);
+    expect(screen.getByTestId("active-issue")).toHaveTextContent("special-education:special-classes");
+    expect(onUrlUpdate).not.toHaveBeenCalled();
+  });
+
+  it.each(["statistics", "schools"])("keeps the analysis for an issue's own %s detail link", async (view) => {
+    const user = userEvent.setup();
+    render(<MetricHarness />, { wrapper: withNuqsTestingAdapter({ searchParams: "?issue=special-education&issueMetric=special-classes&view=issues", hasMemory: true }) });
+    await user.click(screen.getByText(`issue-${view}`));
+    expect(screen.getByTestId("active-view")).toHaveTextContent(view);
+    expect(screen.getByTestId("active-issue")).toHaveTextContent("special-education:special-classes");
+  });
+
+  it("can select an issue again after leaving analysis", async () => {
+    const user = userEvent.setup();
+    render(<MetricHarness />, { wrapper: withNuqsTestingAdapter({ hasMemory: true }) });
+    await user.click(screen.getByText("special-students"));
+    await user.click(screen.getByText("statistics"));
+    await user.click(screen.getByText("special-students"));
+    expect(screen.getByTestId("active-view")).toHaveTextContent("issues");
+    expect(screen.getByTestId("active-issue")).toHaveTextContent("special-education:special-students");
+  });
 });

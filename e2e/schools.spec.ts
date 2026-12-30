@@ -13,7 +13,7 @@ const count = (page: Page) =>
 test("검색·학교급·시군 필터가 목록과 지도에 함께 적용된다", async ({
   page,
 }) => {
-  await page.goto("/?schoolChart=dots");
+  await page.goto("/?schoolChart=dots&view=schools");
   await openPanel(page);
   await openMapSettings(page);
   await expect(page.locator('[data-map-ready="true"]')).toBeAttached({ timeout: 20000 });
@@ -49,7 +49,7 @@ test("학교 선택은 지역 필터를 바꾸지 않고 확대하며 이름과 
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
-  await page.goto("/?schoolChart=dots");
+  await page.goto("/?schoolChart=dots&view=schools");
   await openPanel(page);
   await openMapSettings(page);
   await page
@@ -108,19 +108,19 @@ test("학교 선택은 지역 필터를 바꾸지 않고 확대하며 이름과 
     .toBeCloseTo(18, 2);
   expect(await style()).toEqual(expected);
   await docShot(page, "school-explorer-zoom18");
-  await page.getByRole("button", { name: "학교명", exact: true }).click();
-  expect((await style()).visible).toBe(false);
-  await page.getByRole("button", { name: "학교명", exact: true }).click();
+  await openMapSettings(page);
+  await expect(page.getByRole("button", { name: "학교명", exact: true })).toHaveCount(0);
   await openPanel(page);
   await page.getByRole("searchbox", { name: "학교명 검색" }).fill("원주");
   await expect(page.getByRole("region", { name: "선택한 학교" })).toHaveCount(
     0,
   );
+  await expect.poll(async () => (await style()).visible).toBe(false);
   expect(errors).toEqual([]);
 });
 
 test("합성 특수학교 좌표 11곳은 지도에 표시되고 선택 시 확대된다", async ({ page }) => {
-  await page.goto("/?schoolChart=dots");
+  await page.goto("/?schoolChart=dots&view=schools");
   await openPanel(page);
   await openMapSettings(page);
   await page
@@ -137,10 +137,10 @@ test("합성 특수학교 좌표 11곳은 지도에 표시되고 선택 시 확�
   await expect.poll(() => page.evaluate(() => {
     const view = window.__jbmap!.deck.getViewports()[0];
     return view.zoom;
-  })).toBeGreaterThanOrEqual(16);
+  })).toBeCloseTo(16, 2);
   await page.getByRole("button", { name: "해당 시군 통계 보기" }).click();
-  await expect(page.getByRole("tab", { name: "시군 통계" })).toHaveAttribute(
-    "aria-selected",
+  await expect(page.getByRole("button", { name: "시군 통계", exact: true })).toHaveAttribute(
+    "aria-pressed",
     "true",
   );
   await expect(page.getByTestId("region-panel-current-value")).toBeVisible();
@@ -161,7 +161,7 @@ test("좌표가 없는 자료의 검색·상세 조회 대체 경로를 유지�
     }
     await route.fulfill({ json: data });
   });
-  await page.goto("/?schoolChart=dots");
+  await page.goto("/?schoolChart=dots&view=schools");
   await openPanel(page);
   await openMapSettings(page);
   await page.getByRole("group", { name: "학교급 필터" }).getByRole("button", { name: "특수", exact: true }).click();

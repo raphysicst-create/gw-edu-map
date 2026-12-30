@@ -32,13 +32,13 @@ export default function IndicatorPicker({ value, onChange, series = {} }: Indica
   const state = useData();
   const manifest = state.status === "ready" ? state.bundle.manifest : state.status === "preparing" ? state.manifest : null;
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+    <div className="flex w-full min-w-0 flex-col gap-6">
       {GROUP_ORDER.map((group) => {
         const items = INDICATORS.filter((d) => d.group === group);
         if (items.length === 0) return null;
         return (
-          <fieldset key={group} className="m-0 flex min-w-0 w-full flex-wrap items-start gap-2 border-0 p-0">
-            <legend className="mr-1 text-[11px] uppercase tracking-wide text-ink-muted">
+          <fieldset key={group} className="m-0 flex w-full min-w-0 flex-col gap-3 border-0 p-0">
+            <legend className="mb-2 px-3 text-xs font-semibold text-ink-muted">
               {GROUP_LABELS[group]}
             </legend>
             {items.map((def) => {
@@ -58,9 +58,9 @@ export default function IndicatorPicker({ value, onChange, series = {} }: Indica
                 // query in IndicatorPicker.test.tsx/IndicatorMenu.test.tsx.
                 // `aria-describedby` links it as the accessible DESCRIPTION
                 // instead, leaving the NAME exactly `def.label`.
-                <div key={def.id} className="flex flex-col">
+                <div key={def.id} className="flex w-full min-w-0 flex-col">
                   <label
-                    className={`cursor-pointer rounded px-2 py-1 text-xs transition-colors ${
+                    className={`flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                       checked ? "bg-accent-soft text-ink" : "text-ink-muted hover:bg-ink/5"
                     }`}
                   >
@@ -71,11 +71,11 @@ export default function IndicatorPicker({ value, onChange, series = {} }: Indica
                       checked={checked}
                       onChange={() => onChange(def.id)}
                       aria-describedby={descriptionId}
-                      className="mr-1 align-middle accent-accent"
+                      className="m-0 h-4 w-4 shrink-0 accent-accent"
                     />
                     {displayLabel(def, series)}
                   </label>
-                  <span id={descriptionId} className="max-w-[220px] pl-2 text-[10px] leading-snug text-ink-muted">
+                  <span id={descriptionId} className="w-full px-3 pt-1 text-xs leading-5 text-ink-muted">
                     {def.description}
                     {availability?.status === "unavailable" && <span className="block">미제공 · {availability.reason}</span>}
                   </span>

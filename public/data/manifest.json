@@ -1,10 +1,10 @@
 {
   "profileId": "gangwon",
   "schemaVersion": 2,
-  "dataVersion": "gangwon-2022-563a6bb6162048a7",
+  "dataVersion": "gangwon-2026-753c593bb82e50e9",
   "releaseStatus": "limited",
-  "latestYear": 2022,
-  "builtAt": "2026-09-25T17:52:14.437Z",
+  "latestYear": 2026,
+  "builtAt": "2026-09-27T00:38:26.317Z",
   "sources": [
     {
       "sourceId": "moe-school-level-2022",
@@ -27,381 +27,1091 @@
       "name": "국토교통부_전국 법정동_20260630",
       "url": "https://www.data.go.kr/data/15063424/fileData.do",
       "referenceDate": "2026-06-30"
+    },
+    {
+      "sourceId": "kess-school-level-2022",
+      "name": "KESS 2022년 학교별 주요통계",
+      "providerName": "한국교육개발원",
+      "url": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2022-04-01"
+    },
+    {
+      "sourceId": "kess-school-level-2023",
+      "name": "KESS 2023년 학교별 주요통계",
+      "providerName": "한국교육개발원",
+      "url": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2023-04-01"
+    },
+    {
+      "sourceId": "kess-school-level-2024",
+      "name": "KESS 2024년 학교별 주요통계",
+      "providerName": "한국교육개발원",
+      "url": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2024-04-01"
+    },
+    {
+      "sourceId": "kess-school-level-2025",
+      "name": "KESS 2025년 학교별 주요통계",
+      "providerName": "한국교육개발원",
+      "url": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2025-04-01"
+    },
+    {
+      "sourceId": "kess-school-level-2026",
+      "name": "KESS 2026년 학교별 주요통계",
+      "providerName": "한국교육개발원",
+      "url": "https://kess.kedi.re.kr/contents/dataset",
+      "referenceDate": "2026-04-01"
+    },
+    {
+      "sourceId": "koies-school-locations-20260320",
+      "name": "한국교육시설안전원 초중등학교위치 20260320",
+      "providerName": "한국교육시설안전원",
+      "url": "https://www.data.go.kr/data/15159184/fileData.do",
+      "referenceDate": "2026-03-20"
+    },
+    {
+      "sourceId": "gwe-school-map-420061800",
+      "name": "강원명진학교 공식 찾아오시는 길",
+      "providerName": "강원명진학교",
+      "url": "https://mj.gwe.sc.kr/openMap/view.do?m=0210&s=mj",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-school-map-420062400",
+      "name": "춘천계성학교 공식 찾아오시는 길",
+      "providerName": "춘천계성학교",
+      "url": "https://kds76.gwe.sc.kr/openMap/view.do?m=0108&s=kds",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-school-map-420063015",
+      "name": "봉대가온학교 공식 찾아오시는 길",
+      "providerName": "봉대가온학교",
+      "url": "https://gaon.gwe.sc.kr/openMap/view.do?m=0103&s=gaon",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-school-map-420063020",
+      "name": "태백라온학교 공식 찾아오시는 길",
+      "providerName": "태백라온학교",
+      "url": "https://tbraon.gwe.sc.kr/openMap/view.do?m=1387434&s=tbmirae",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-school-map-420063200",
+      "name": "강릉오성학교 공식 찾아오시는 길",
+      "providerName": "강릉오성학교",
+      "url": "https://knose.gwe.sc.kr/openMap/view.do?m=0107&s=knose",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-school-map-420063300",
+      "name": "원주청원학교 공식 찾아오시는 길",
+      "providerName": "원주청원학교",
+      "url": "https://chongwon.gwe.sc.kr/openMap/view.do?m=0107&s=chongwon",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-school-map-420063314",
+      "name": "동해해솔학교 공식 찾아오시는 길",
+      "providerName": "동해해솔학교",
+      "url": "https://haesol.gwe.sc.kr/openMap/view.do?m=0106&s=haesol",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-school-map-420063500",
+      "name": "춘천동원학교 공식 찾아오시는 길",
+      "providerName": "춘천동원학교",
+      "url": "https://dongwon.gwe.sc.kr/openMap/view.do?m=0107&s=dongwon",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-school-map-420063600",
+      "name": "속초청해학교 공식 찾아오시는 길",
+      "providerName": "속초청해학교",
+      "url": "https://cheonghae.gwe.sc.kr/openMap/view.do?m=0108&s=cheonghae",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-closed-20260901",
+      "name": "2026-09-01 폐교재산 관리현황",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307210725134&bbsSn=55934",
+      "referenceDate": "2026-09-01"
+    },
+    {
+      "sourceId": "gwe-unused-20260901",
+      "name": "2026-09-01 미활용 폐교재산 50건",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307210725134&bbsSn=55934",
+      "referenceDate": "2026-09-01"
+    },
+    {
+      "sourceId": "gwe-closed-directory-20260901",
+      "name": "전국폐교재산표준데이터 중 강원교육청 보유재산 200건",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://www.data.go.kr/data/15107729/standard.do",
+      "referenceDate": "2026-09-01"
+    },
+    {
+      "sourceId": "gwe-libraries-20260926",
+      "name": "교육청 통합도서관 22개관 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://lib.gwe.go.kr/portal/main",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "mois-designations-20260926",
+      "name": "인구감소지역 및 관심지역 지정 현황",
+      "providerName": "행정안전부",
+      "url": "https://www.mois.go.kr/frt/sub/a06/b06/populationDecline/screen.do",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "nypi-wee-20260926",
+      "name": "공식 Wee 기관찾기 강원 Wee센터",
+      "providerName": "한국청소년정책연구원",
+      "url": "https://www.wee.go.kr/center?menuId=MENU002100100000000&cntrTypeCd=1&rowCnt=300&pageNum=1",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-library-locations-20260518",
+      "name": "전국도서관표준데이터 중 강원교육청 22개관 위치",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://www.data.go.kr/data/15013109/standard.do",
+      "referenceDate": "2026-05-18"
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-1",
+      "name": "다함께돌봄센터 강원 등재 명단",
+      "providerName": "국가아동권리보장원",
+      "url": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-2",
+      "name": "다함께돌봄센터 강원 등재 명단",
+      "providerName": "국가아동권리보장원",
+      "url": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-3",
+      "name": "다함께돌봄센터 강원 등재 명단",
+      "providerName": "국가아동권리보장원",
+      "url": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-4",
+      "name": "다함께돌봄센터 강원 등재 명단",
+      "providerName": "국가아동권리보장원",
+      "url": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-5",
+      "name": "다함께돌봄센터 강원 등재 명단",
+      "providerName": "국가아동권리보장원",
+      "url": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-6",
+      "name": "다함께돌봄센터 강원 등재 명단",
+      "providerName": "국가아동권리보장원",
+      "url": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-chuncheon-20260926",
+      "name": "춘천 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwcce.gwe.go.kr/sub/info.do?m=050901&s=gwcce",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-chuncheon-image-20260926",
+      "name": "춘천 학습종합클리닉센터 공식 안내 이미지",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwcce.gwe.go.kr/sub/info.do?m=050901&s=gwcce",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-wonju-20260926",
+      "name": "원주 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwwjed.gwe.go.kr/sub/info.do?m=031201&s=kwwje",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-wonju-image-20260926",
+      "name": "원주 학습종합클리닉센터 공식 안내 이미지",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwwjed.gwe.go.kr/sub/info.do?m=031201&s=kwwje",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-gangneung-20260926",
+      "name": "강릉 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwgned.gwe.go.kr/sub/info.do?m=100301&s=gwgned",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-donghae-20260926",
+      "name": "동해 학습클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://kwthe.gwe.go.kr/sub/info.do?m=100401&s=kwthe",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-taebaek-20260926",
+      "name": "태백 학습클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://kwtbe.gwe.go.kr/sub/info.do?m=030801&s=kwtbe",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-sokcho-20260926",
+      "name": "속초 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwsyed.gwe.go.kr/sub/info.do?m=050701&s=kwsyed",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-samcheok-20260926",
+      "name": "삼척 학습클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://sce.gwe.go.kr/sub/info.do?m=020301&s=kwsche",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-hongcheon-20260926",
+      "name": "홍천 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwhce.gwe.go.kr/sub/info.do?m=030601&s=gwhce",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-hoengseong-20260926",
+      "name": "횡성 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwhsed.gwe.go.kr/sub/info.do?m=080601&s=gwhsed",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-yeongwol-20260926",
+      "name": "영월 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwywed.gwe.go.kr/sub/info.do?m=372325&s=gwywed",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-yeongwol-image-20260926",
+      "name": "영월 학습종합클리닉센터 공식 안내 이미지",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwywed.gwe.go.kr/sub/info.do?m=372325&s=gwywed",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-pyeongchang-20260926",
+      "name": "평창 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwpce.gwe.go.kr/sub/info.do?m=090101&s=gwpce",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-jeongseon-20260926",
+      "name": "정선 학습클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwjsed.gwe.go.kr/sub/info.do?m=061001&s=gwjsed",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-cheorwon-20260926",
+      "name": "철원 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwcwed.gwe.go.kr/sub/info.do?m=090501&s=gwcwed",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-hwacheon-20260926",
+      "name": "화천 학습클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwhced.gwe.go.kr/sub/info.do?m=060501&s=gwhced",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-yanggu-20260926",
+      "name": "양구 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwyged.gwe.go.kr/boardCnts/view.do?boardID=2370&boardSeq=7697277&lev=0&m=0414&s=kwyged",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-inje-20260926",
+      "name": "인제 학습클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwijed.gwe.go.kr/sub/info.do?m=070401&s=kwije",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-goseong-20260926",
+      "name": "고성 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwgsed.gwe.go.kr/sub/info.do?m=050701&s=kwksed",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-yangyang-20260926",
+      "name": "양양교육지원센터 학습종합클리닉센터 공식 안내",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwsyed.gwe.go.kr/sub/info.do?m=080501&s=kwsyed",
+      "referenceDate": "2026-09-26"
+    },
+    {
+      "sourceId": "gwe-basic-contact-gangneung-20260927",
+      "name": "gangneung 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwgned.gwe.go.kr/jobShare/main.do?m=0806&s=gwgned",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-taebaek-20260927",
+      "name": "taebaek 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://kwtbe.gwe.go.kr/jobShare/main.do?m=0709&s=kwtbe",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-sokcho-20260927",
+      "name": "sokcho 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwsyed.gwe.go.kr/jobShare/main.do?m=0109&s=kwsyed",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-hoengseong-20260927",
+      "name": "hoengseong 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwhsed.gwe.go.kr/jobShare/main.do?m=090401&s=gwhsed",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-yeongwol-20260927",
+      "name": "yeongwol 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwywed.gwe.go.kr/jobShare/main.do?m=0106&s=gwywed",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-pyeongchang-20260927",
+      "name": "pyeongchang 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwpce.gwe.go.kr/jobShare/main.do?m=0108&s=gwpce",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-jeongseon-20260927",
+      "name": "jeongseon 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwjsed.gwe.go.kr/jobShare/main.do?m=0103&s=gwjsed",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-cheorwon-20260927",
+      "name": "cheorwon 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwcwed.gwe.go.kr/jobShare/main.do?m=0205&s=gwcwed",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-yanggu-20260927",
+      "name": "yanggu 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwyged.gwe.go.kr/jobShare/main.do?m=0204&s=kwyged",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-inje-20260927",
+      "name": "inje 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwijed.gwe.go.kr/jobShare/main.do?m=371535&s=kwije",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-basic-contact-goseong-20260927",
+      "name": "goseong 교육지원청 학습클리닉 담당 업무분장",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://gwgsed.gwe.go.kr/jobShare/main.do?m=0704&s=kwksed",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "moe-career-centers-20260927",
+      "name": "꿈길 강원 진로체험지원센터 등재 명단",
+      "providerName": "교육부",
+      "url": "https://www.ggoomgil.go.kr/front/center/centerInfoList.do",
+      "referenceDate": "2026-09-27"
+    },
+    {
+      "sourceId": "gwe-ai-schools-20260309",
+      "name": "2026년 AI 중점학교 선정교 현황",
+      "providerName": "강원특별자치도교육청",
+      "url": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307211199274&bbsSn=50012",
+      "referenceDate": "2026-03-09"
     }
   ],
   "files": {
     "schools.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/schools.json",
-      "sha256": "c102aadaa6588442372d3ec33feacd350fd46f88a07f8eea5c3511ab1c4da81a",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/schools.json",
+      "sha256": "2b6108eba2d1558863962fd76678776f7c83b87c49fb438722a601977fae94a5",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026",
+        "koies-school-locations-20260320",
+        "gwe-school-map-420061800",
+        "gwe-school-map-420062400",
+        "gwe-school-map-420063015",
+        "gwe-school-map-420063020",
+        "gwe-school-map-420063200",
+        "gwe-school-map-420063300",
+        "gwe-school-map-420063314",
+        "gwe-school-map-420063500",
+        "gwe-school-map-420063600"
       ]
     },
     "regions.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/regions.geojson",
-      "sha256": "4d6dfa112b472c493db91111f9bde6e886e42f7aa40fab01fc70a8f9134a956b",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/regions.geojson",
+      "sha256": "dc291a6cec99ef90e6a5e3b7af40b1bdd945247350313743d5bfb16c0f829d6b",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "neighbors.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/neighbors.geojson",
-      "sha256": "da7384ceb3f3bee0f4e163ca500d53e9042a204586f9511273b57e5f0032ba2e",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/neighbors.geojson",
+      "sha256": "90dba686474afe9f1fd485fe7af9e60a3f7561d359cbe482857636edaf8eed17",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "charset.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/charset.json",
-      "sha256": "24a7b08552eb3c209bea1da595921830f8452b8d608915c15bc56d1b484902c3",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/charset.json",
+      "sha256": "23073c9bb716fe3c25d5f659c2a7541eef5f015e11568e3f8955ce6ceffa3a87",
       "sourceIds": [
         "moe-school-level-2022",
         "mods-sgis-administrative-boundaries-2025q2",
-        "molit-legal-dong-code-20260630"
+        "molit-legal-dong-code-20260630",
+        "kess-school-level-2026"
       ]
     },
     "education-issues.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/education-issues.json",
-      "sha256": "d879bb3483a8d225a83018c9e8890a28d4707986b9597b60637cf0b78fef83a3",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/education-issues.json",
+      "sha256": "c93ce81dfc706fc2417b685a203f7766977ffc310a3ec2607f592c6e03e18754",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "mois-designations-20260926",
+        "gwe-libraries-20260926",
+        "nypi-wee-20260926",
+        "gwe-library-locations-20260518",
+        "ncrc-together-care-20260926-page-1",
+        "ncrc-together-care-20260926-page-2",
+        "ncrc-together-care-20260926-page-3",
+        "ncrc-together-care-20260926-page-4",
+        "ncrc-together-care-20260926-page-5",
+        "ncrc-together-care-20260926-page-6",
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927",
+        "moe-career-centers-20260927",
+        "gwe-ai-schools-20260309"
       ]
     },
     "emd/51110.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51110.geojson",
-      "sha256": "7ec0cf235ce25f09e58346b7ce342c4c9319ef6083fa188ed82e5d02267f6219",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51110.geojson",
+      "sha256": "7ac97e8698195a3034ab144cfa47fa4b63100db12a255c8b41a1102885c83a72",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51130.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51130.geojson",
-      "sha256": "07d632c84e35df1c5f0a1c6b78d17a0594a3ead7de834915f7a0c4dff8bc571a",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51130.geojson",
+      "sha256": "ad6a7f44ea020c8c446188641349a644908ff6ef85a72f5ad222bc108335b246",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51150.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51150.geojson",
-      "sha256": "99045336b7a790360e7b7c6b93fe0244cb8811a752a14b41e99785e13b29d567",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51150.geojson",
+      "sha256": "82fc2822a9322e142aa13aa72cff0840e47baa06e9f534d26d7669fb2de534c5",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51170.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51170.geojson",
-      "sha256": "9f0681a297e15505f774ad663ff3c1800209c5900fe9174be5bf2c8012d0122b",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51170.geojson",
+      "sha256": "a1964d07e8c0f2322489a7fc509c97eaaba1c6595d1750b6ebba81ebc4441c30",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51190.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51190.geojson",
-      "sha256": "0e25c979033ebb4ab866398af37acc7ea6dd0c584c7434dfb3a2b76ee377d6d7",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51190.geojson",
+      "sha256": "2ff9f15f0c62297588290e88db5cdf1c98070816e9141a41d9b7a13a0c4a2435",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51210.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51210.geojson",
-      "sha256": "e89f6ad9353e730cef923497c0e0c5c21c568eda55e29237ae4408abf74eb0a6",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51210.geojson",
+      "sha256": "0620c16b2f1509891e41142b52e2d1f11add06c484040f9f2bf04fbb2c9ed53a",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51230.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51230.geojson",
-      "sha256": "a7d4ccff31a218676f44d12c74b64b03e69a5bcfde1119566a91021a7fecb0f4",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51230.geojson",
+      "sha256": "a1af35080f111915c4681223e8f59cb1f2c58a73b8588e2780c18b3c042fd42a",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51720.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51720.geojson",
-      "sha256": "8d0a57e5ee976854a5dff65cd9ee6ddd247413b73cb803b909571bd37c28d034",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51720.geojson",
+      "sha256": "fcb0c39df5de8bad9f12980097dbffef8dceed28800f7567f7b6046c2b4aea8d",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51730.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51730.geojson",
-      "sha256": "d6ed7697bbba926494a2c3eec1967e507853140a920efef933bd085c98a9562d",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51730.geojson",
+      "sha256": "6c1e447d9c40e263673e36dd1bb4306663a7602ffb2236d3601ec0aad35a719c",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51750.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51750.geojson",
-      "sha256": "a2679bb813f1bc99f8b81d6d789c2493a0dd971086d07859f27971b8d38b0378",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51750.geojson",
+      "sha256": "2adc6060506b91d1ce29156fde7cac16392efb45e8289a11c85f8db7b15a4188",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51760.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51760.geojson",
-      "sha256": "2a6666659c249468ba316426ad7da83b1175ecd216f20602428c069f8df2035a",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51760.geojson",
+      "sha256": "240d253e973cc72082a7301741b6ed5b66ea8ee9ff6710a0e60cd05dc2aca5d1",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51770.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51770.geojson",
-      "sha256": "cef5b33b40ab6425d9cdb9ae5b9ee72ae12fbcd0ba5e28447be9bd20372d85a1",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51770.geojson",
+      "sha256": "63bb9b47af2396f5ff9173b5a0550baa320ff70e04062dfdd52451fd4f37a011",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51780.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51780.geojson",
-      "sha256": "90a680bc170cbd8b9db1b0e419130fe22a4d8d73f29ef29f0879ad9595854833",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51780.geojson",
+      "sha256": "be31698a9d1720281c8a04eebc4fceeec94cb8a51df878d04b95166ceb61e053",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51790.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51790.geojson",
-      "sha256": "3722ea0ce7d4a4c7183421261b8f0a7e76f2c448be6e7690d1ff045e646a1be3",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51790.geojson",
+      "sha256": "650b47978456cd0f9a497a29fbca0ab1243c104d287d552651276fed5a4af4c6",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51800.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51800.geojson",
-      "sha256": "3d86759934e892279e95bf7d8235f825cac254206dc2be1c4436964d992d73cb",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51800.geojson",
+      "sha256": "d726210edfc38358908cb5ca92d62938bcc3e9f7391d56de4b3bda121f8563b9",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51810.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51810.geojson",
-      "sha256": "50326a0a7991585b54e7d75478032c5032cb9cb3fc0a7cdc6e7ce90a243d572b",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51810.geojson",
+      "sha256": "964396e24834110295f33051b9a3508d1182ac90327d6623dfd13aeeddce2992",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51820.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51820.geojson",
-      "sha256": "7df681705d16fe6cfcd1c4473efa7dcbe145ce884c78754ef818f148a4ab928f",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51820.geojson",
+      "sha256": "1b8fd9965dfcf2e8a66a5f3c741f413ec3e8736881692fa4133786be722572a3",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "emd/51830.geojson": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/emd/51830.geojson",
-      "sha256": "cbdfff5d35264a63082737d9304a6185b56582b9025200ddad25a55bed62655d",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/emd/51830.geojson",
+      "sha256": "96bbb304785b26514fa852ec60b1b566cfb0283e2e45375d4f9ad082bfa72034",
       "sourceIds": [
         "mods-sgis-administrative-boundaries-2025q2",
         "molit-legal-dong-code-20260630"
       ]
     },
     "indicators/students_total.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/students_total.json",
-      "sha256": "f176c33b880ef78fcd89f2b88f81713defd7d8ed85fc793d941b566ddaa2889e",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/students_total.json",
+      "sha256": "ae06129cbe5477d2d176995c97c91e42dd159d315229afe19d3dcadb4d0dfb77",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/students_total.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/students_total.json",
-      "sha256": "ee1145f41820791c8e669f649e808e16a12b242e3cc2882693bbfed198370823",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/students_total.json",
+      "sha256": "cdccd583c90330fededbdad49346a6a8fe40f04517b4d080d3dbf0e21ef745f4",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/schools_total.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/schools_total.json",
-      "sha256": "696a9f01a5ee887e84ce11cb3f3c579f4e0ebdf1fb320a85fb12c2fd086c88de",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/schools_total.json",
+      "sha256": "8b8124ce77051c1cccfd4948d3a8607dee4945a354086cfe501c710d1156dc36",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/schools_total.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/schools_total.json",
-      "sha256": "122b1673bfa1b35c20fca6bea529f548781dd99743c62a63e5d5a8563640de89",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/schools_total.json",
+      "sha256": "eb563e0f6627e54993971f37d6298f4679bc0337c2e909146f40dfab9350bda4",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/classes_total.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/classes_total.json",
-      "sha256": "f3c36ffb819f45804e831426bf4c766b1b122978ce1c163d7fe958a90131922a",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/classes_total.json",
+      "sha256": "587b1e2b6e2ee646ed1c605f5d83c00e38ec9db0f317b54a8aba59d58460cdc1",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/classes_total.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/classes_total.json",
-      "sha256": "aa10c059d7aab158e8a0e3c9531e9e1ff06633a37d318e219e325cf941dd8bbf",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/classes_total.json",
+      "sha256": "a53e545d4c7f4e50f0457b316b8c153a16be4585433a5084ede9166370e141ef",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/students_per_class.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/students_per_class.json",
-      "sha256": "4c1ca7a257076f1b6005f001a6f3e2d98d2be595598ec9d6564cc16cc24d0918",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/students_per_class.json",
+      "sha256": "09b0b6be8c0790f2fb3999fffc0b158372b69d748cc8bf74ac571143d723a0bb",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/students_per_class.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/students_per_class.json",
-      "sha256": "e53d5dcee374d33d76e717b9e98eda787c9d391061bfb342d3079d03e8561ed1",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/students_per_class.json",
+      "sha256": "4bf532565f61d8d0774448267468948a98bf8ecebf368a6ab04fe585bec3bcbc",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/teachers_total.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/teachers_total.json",
-      "sha256": "a2217130f78f1c1519943b15115c00a2901f2e8edc107905deb456886b3b9c49",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/teachers_total.json",
+      "sha256": "c3c5a086c5fb7e0825d8d6e51fb75f32948538557d3d94dd55d8c1426860c13c",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/teachers_total.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/teachers_total.json",
-      "sha256": "0b78e76b74a050fb9fe339982d93b9efc2220751bb3f92a3b95ca93e2422d676",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/teachers_total.json",
+      "sha256": "b003a7279112546953495535aa4cac6453d8ab8afd4ada047724554d5bb469a8",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/students_per_teacher.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/students_per_teacher.json",
-      "sha256": "fe89abf414fcf4d7c580667e749cf9c6df1dd4d455968a4b9a5c03d715de9712",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/students_per_teacher.json",
+      "sha256": "d8a5438a6ca45d6df43e4237810424852405a962e99c721b469610867f2e2be8",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/students_per_teacher.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/students_per_teacher.json",
-      "sha256": "d21dfb9bfe03a58bc196b8ddd9b633e869e3a8ab923869a6de5c19ff1f53279a",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/students_per_teacher.json",
+      "sha256": "48c5c5a5340d6ccc0acd4792313ed3d217f6dcb3cf483e91424bb9bf8b859639",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/site_area_per_student.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/site_area_per_student.json",
-      "sha256": "c9711ceff6ce6cad9fa9447065c977614b40ffb278340931fb83311a58cfe101",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/site_area_per_student.json",
+      "sha256": "2d3a40af74286055de18593cbf68f3d8d2d64b9fa6def9a0b1ca19c100dc08b9",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/site_area_per_student.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/site_area_per_student.json",
-      "sha256": "19ebd256932bd9ceb9cf57e63723c6729d136fb1b943f6273119934bf5995a05",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/site_area_per_student.json",
+      "sha256": "b141c01898ad733c0305243fdc2bfdc7e6c4face99845452684f044c6f0cd7a8",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/small_schools.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/small_schools.json",
-      "sha256": "4f36dc891bbcd6acdba1bd4a6e6190f5e55884461734a062538d62d886464989",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/small_schools.json",
+      "sha256": "6c1d776bc5ffd58deec33808292b0703ab6bdb8df18902775ead1830cc683ba1",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/small_schools.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/small_schools.json",
-      "sha256": "3d9794d26b71b14d9b9d8865ca6aa53084d584ee3cae4cc342c92ab5f23382b6",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/small_schools.json",
+      "sha256": "f47b082e72290dffa12c3937aefd94b036cc420ee8e24363a9fd93b1f5231339",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/small_school_share.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/small_school_share.json",
-      "sha256": "891323e42d6608436eaa6c83479f9f8d20b34a971205df5f426ce439a4a27a1e",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/small_school_share.json",
+      "sha256": "88d17be0353215e310e90892920793965448fd607f698e248aeafcbd76adfafe",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/small_school_share.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/small_school_share.json",
-      "sha256": "535af63823f6914d1647dcf334a6686cd2e6fa054ec5666151cefaebf353fc78",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/small_school_share.json",
+      "sha256": "7a9e189a3a7366174330da629cd0ed5da21ebb423851d46a9d8981f3c356ec0a",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/zero_entrant_schools.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/zero_entrant_schools.json",
-      "sha256": "d446738c680278af54a247785cb6e98887e7a92a2502972f36503a41dbe3214b",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/zero_entrant_schools.json",
+      "sha256": "3a98a211b9fa4dffa19b7e54749d096fe481b8234baaafa605bc717fd713aa7c",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/zero_entrant_schools.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/zero_entrant_schools.json",
-      "sha256": "13a75d2e29f6471b1a56793b00c905f09817b761396cbfc589e680eb1cf51b1a",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/zero_entrant_schools.json",
+      "sha256": "fe989dc31cdf2fc9593bc9d7bff524412ec49fef518c5e82e28b7fe4044e6a81",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/rural_school_share.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/rural_school_share.json",
-      "sha256": "89bf5e49e718eb9db7b2ef6a62d4984d857cb88da417a51f56877e4384710d9d",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/rural_school_share.json",
+      "sha256": "b88fe646068bfe65beba75788180982abea12998975e9bb5836811053a26d0d9",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "koies-school-locations-20260320"
       ]
     },
     "series/rural_school_share.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/rural_school_share.json",
-      "sha256": "be31cc4e80767e3c12de7cd65bceca775b580ff99410e26488f5044c4fe950cb",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/rural_school_share.json",
+      "sha256": "010cf7511339101f7c47ef2149cae6880e797fed864735a99677ba555fcbef7f",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "koies-school-locations-20260320"
       ]
     },
     "indicators/special_classes.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/special_classes.json",
-      "sha256": "0e95d132bfae701c83ec8b062b362aba4216803fe3b05c9b7bee151f837db75f",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/special_classes.json",
+      "sha256": "76de33a2419ac2c4eb8f881e19cf158fc65b441d57470bd3a2866965e6790ebc",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/special_classes.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/special_classes.json",
-      "sha256": "8f595dfae297717f8d8eaef1ee41c7179ed00d47d6ceec2a2df4bfbe00df1542",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/special_classes.json",
+      "sha256": "235abd6f9c06e89ddf2a5cb6ee3b4a30afac4a1d19261c63c16957bec2ccb8fa",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "indicators/special_students.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/indicators/special_students.json",
-      "sha256": "6bc5f96d2c508ab27a5c67c1aec0cb9761434a23442b78e8adfa5ee8f7eebca0",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/special_students.json",
+      "sha256": "02ee58ec4fbd6a7a7d24fbc8d33d6cdcf20fe7653e81df54f6df6c440d24c157",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026"
       ]
     },
     "series/special_students.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/series/special_students.json",
-      "sha256": "f8fb1cb9beeec6c959deec708232b9cbc453d2948bf62d068bb1199067fc7d36",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/special_students.json",
+      "sha256": "8c30920b3e7eafd1124f203a6d7f160c353b654f99191a71502642bca9f7aa4b",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ]
     },
     "provenance.json": {
-      "path": "releases/gangwon-2022-563a6bb6162048a7/provenance.json",
-      "sha256": "54ee76d70565c9d72045b8e1bedee19f41dc0415c60ecbc059027f7d708acffb",
+      "path": "releases/gangwon-2026-753c593bb82e50e9/provenance.json",
+      "sha256": "bb4c69d4c8e55811db64b12b4180ab74b5560875eebe3a57b4719897161aa0cb",
       "sourceIds": [
         "moe-school-level-2022",
         "mods-sgis-administrative-boundaries-2025q2",
-        "molit-legal-dong-code-20260630"
+        "molit-legal-dong-code-20260630",
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "koies-school-locations-20260320",
+        "gwe-school-map-420061800",
+        "gwe-school-map-420062400",
+        "gwe-school-map-420063015",
+        "gwe-school-map-420063020",
+        "gwe-school-map-420063200",
+        "gwe-school-map-420063300",
+        "gwe-school-map-420063314",
+        "gwe-school-map-420063500",
+        "gwe-school-map-420063600",
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901",
+        "gwe-libraries-20260926",
+        "mois-designations-20260926",
+        "nypi-wee-20260926",
+        "gwe-library-locations-20260518",
+        "ncrc-together-care-20260926-page-1",
+        "ncrc-together-care-20260926-page-2",
+        "ncrc-together-care-20260926-page-3",
+        "ncrc-together-care-20260926-page-4",
+        "ncrc-together-care-20260926-page-5",
+        "ncrc-together-care-20260926-page-6",
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927",
+        "moe-career-centers-20260927",
+        "gwe-ai-schools-20260309"
+      ]
+    },
+    "indicators/classrooms_per_school.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/classrooms_per_school.json",
+      "sha256": "deec6930f5ef0b117b1e781304a38f3213ed26bea0c97f111952ef19e338ffbf",
+      "sourceIds": [
+        "kess-school-level-2026"
+      ]
+    },
+    "series/classrooms_per_school.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/classrooms_per_school.json",
+      "sha256": "2ddb5cdd9d7e420fdf75f1ac79ee897ade35f64b3bdbead6e3e27fd1d144fa6b",
+      "sourceIds": [
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
+      ]
+    },
+    "indicators/students_change_5y.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/students_change_5y.json",
+      "sha256": "68bd89bc63bec26a9bd51142fa1fd3f0b0af9bb16af285c483f972b0eb32021b",
+      "sourceIds": [
+        "kess-school-level-2022",
+        "kess-school-level-2026"
+      ]
+    },
+    "series/students_change_5y.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/students_change_5y.json",
+      "sha256": "35426a2b47636a6c3435e6a6fc8befb2b69f634698888692724b0bfe1c0dd6c8",
+      "sourceIds": [
+        "kess-school-level-2022",
+        "kess-school-level-2026"
+      ]
+    },
+    "closed-schools.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/closed-schools.json",
+      "sha256": "ec726a4936d5e38ead19d1753f57665ed004ea76351c91c374fcdd605f30a06d",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ]
+    },
+    "indicators/closed_schools.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/closed_schools.json",
+      "sha256": "39f2192a566ce01dec88e685ce29e92d2775102b76bac273318ee39ca41d426a",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ]
+    },
+    "series/closed_schools.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/closed_schools.json",
+      "sha256": "5f124aa6c1940f1a753d18050dff4b0407b494707a57359cb08bfa5ea2376bde",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ]
+    },
+    "indicators/closed_schools_unused.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/closed_schools_unused.json",
+      "sha256": "549c5bbf614f684770caabad89552db2a6d3e5e0847019de9ca8b99939acc78f",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ]
+    },
+    "series/closed_schools_unused.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/closed_schools_unused.json",
+      "sha256": "030d6dd43a1cb042da1c9bf0d1f8974a8dbd784ae317cca0cc30d55c4b64647d",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ]
+    },
+    "indicators/closed_schools_recent.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/indicators/closed_schools_recent.json",
+      "sha256": "4f321b608f70c1d3fbe48978a8e018a3731548313a5d3caef0fa5e91528c3dae",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ]
+    },
+    "series/closed_schools_recent.json": {
+      "path": "releases/gangwon-2026-753c593bb82e50e9/series/closed_schools_recent.json",
+      "sha256": "69298f88144c0675f476f39036dc27bc6a79fe82614c0cace3942c095c937fdc",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
       ]
     }
   },
@@ -409,245 +1119,744 @@
     "students_total": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "schools_total": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "classes_total": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "students_per_class": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "teachers_total": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "students_per_teacher": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "site_area_per_student": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "classrooms_per_school": {
-      "status": "unavailable",
-      "years": [],
+      "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "reason": "2022 원본 교실 유형별 결측과 본분교 시설 중복 여부를 확인 중입니다."
+      "referenceDate": "2026-04-01",
+      "scope": "KESS 용어정의의 일반·교과·특별·수준별·기타 교실 합계. 본교 행만 분자·분모에 포함. 분교 행은 합산하지 않음.",
+      "years": [
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
+      ]
     },
     "small_schools": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "small_school_share": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "zero_entrant_schools": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "rural_school_share": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "koies-school-locations-20260320"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "special_classes": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "special_students": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시.",
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20.",
       "years": [
-        2022
+        2022,
+        2023,
+        2024,
+        2025,
+        2026
       ]
     },
     "students_change_5y": {
-      "status": "unavailable",
-      "years": [],
+      "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2026"
       ],
-      "reason": "2022년 단독 시점만 검증되어 학생수 증감률과 다년 추이를 제공하지 않습니다."
+      "referenceDate": "2026-04-01",
+      "scope": "2022→2026 시군 집계 증감률. 동일 학교 추적 패널이 아님.",
+      "years": [
+        2026
+      ]
     },
     "closed_schools": {
-      "status": "unavailable",
-      "reason": "전체 폐교재산 명단이 필요합니다. 미활용 부분목록으로 대체하지 않습니다.",
-      "sourceIds": [],
-      "years": []
+      "status": "available",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ],
+      "referenceDate": "2026-09-01",
+      "scope": "2026-09-01 보유 폐교재산 200건(누적 폐지 491건-처리종결 291건). 전체 명단 200건, 미활용 50건. 동일 기준일 교육청 집계·명단 대조. 속초 0·양양 6으로 분리. 최근 10년은 2017~2026 폐지학교 도 합계만 제공.",
+      "years": [
+        2026
+      ]
     },
     "closed_schools_unused": {
-      "status": "unavailable",
-      "reason": "취득한 미활용 명단의 가공·재배포 조건을 확인하고 있습니다.",
-      "sourceIds": [],
-      "years": []
+      "status": "available",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ],
+      "referenceDate": "2026-09-01",
+      "scope": "2026-09-01 보유 폐교재산 200건(누적 폐지 491건-처리종결 291건). 전체 명단 200건, 미활용 50건. 동일 기준일 교육청 집계·명단 대조. 속초 0·양양 6으로 분리. 최근 10년은 2017~2026 폐지학교 도 합계만 제공.",
+      "years": [
+        2026
+      ]
     },
     "closed_schools_recent": {
-      "status": "unavailable",
-      "reason": "전체 등재 폐교와 폐교연도 자료가 필요합니다.",
-      "sourceIds": [],
-      "years": []
+      "status": "available",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ],
+      "referenceDate": "2026-09-01",
+      "scope": "2026-09-01 보유 폐교재산 200건(누적 폐지 491건-처리종결 291건). 전체 명단 200건, 미활용 50건. 동일 기준일 교육청 집계·명단 대조. 속초 0·양양 6으로 분리. 최근 10년은 2017~2026 폐지학교 도 합계만 제공.",
+      "years": [
+        2026
+      ]
     }
   },
   "issues": {
     "school-size": {
-      "status": "unavailable",
+      "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "mois-designations-20260926",
+        "gwe-libraries-20260926",
+        "nypi-wee-20260926",
+        "gwe-library-locations-20260518",
+        "ncrc-together-care-20260926-page-1",
+        "ncrc-together-care-20260926-page-2",
+        "ncrc-together-care-20260926-page-3",
+        "ncrc-together-care-20260926-page-4",
+        "ncrc-together-care-20260926-page-5",
+        "ncrc-together-care-20260926-page-6",
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927",
+        "moe-career-centers-20260927",
+        "gwe-ai-schools-20260309"
       ],
-      "reason": "2022 학교 통계는 지표에서 제공합니다. 교육문제 화면의 정책 근거는 원문별 공개 조건을 확인 중입니다."
+      "referenceDate": "2026-04-01",
+      "scope": "학교 통계·특수교육 분리 추이·행안부 지정 현황·교육청 도서관 22개관·Wee센터 17곳·다함께돌봄센터 등재 56건·지역 학습클리닉 안내 18건. 자료별 기준일은 별도 표기."
     },
     "regional-sustainability": {
-      "status": "unavailable",
-      "reason": "행정안전부 지정 근거와 비교 가능한 학교 시계열",
-      "sourceIds": []
+      "status": "available",
+      "sourceIds": [
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "mois-designations-20260926",
+        "gwe-libraries-20260926",
+        "nypi-wee-20260926",
+        "gwe-library-locations-20260518",
+        "ncrc-together-care-20260926-page-1",
+        "ncrc-together-care-20260926-page-2",
+        "ncrc-together-care-20260926-page-3",
+        "ncrc-together-care-20260926-page-4",
+        "ncrc-together-care-20260926-page-5",
+        "ncrc-together-care-20260926-page-6",
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927",
+        "moe-career-centers-20260927",
+        "gwe-ai-schools-20260309"
+      ],
+      "referenceDate": "2026-04-01",
+      "scope": "학교 통계·특수교육 분리 추이·행안부 지정 현황·교육청 도서관 22개관·Wee센터 17곳·다함께돌봄센터 등재 56건·지역 학습클리닉 안내 18건. 자료별 기준일은 별도 표기."
     },
     "special-education": {
-      "status": "unavailable",
+      "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "mois-designations-20260926",
+        "gwe-libraries-20260926",
+        "nypi-wee-20260926",
+        "gwe-library-locations-20260518",
+        "ncrc-together-care-20260926-page-1",
+        "ncrc-together-care-20260926-page-2",
+        "ncrc-together-care-20260926-page-3",
+        "ncrc-together-care-20260926-page-4",
+        "ncrc-together-care-20260926-page-5",
+        "ncrc-together-care-20260926-page-6",
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927",
+        "moe-career-centers-20260927",
+        "gwe-ai-schools-20260309"
       ],
-      "reason": "2022 학교 통계는 지표에서 제공합니다. 교육문제 화면의 정책 근거는 원문별 공개 조건을 확인 중입니다."
+      "referenceDate": "2026-04-01",
+      "scope": "학교 통계·특수교육 분리 추이·행안부 지정 현황·교육청 도서관 22개관·Wee센터 17곳·다함께돌봄센터 등재 56건·지역 학습클리닉 안내 18건. 자료별 기준일은 별도 표기."
     },
     "closed-assets": {
-      "status": "unavailable",
-      "reason": "전체 폐교재산 명단·현재 활용상태·가공 및 재배포 조건",
-      "sourceIds": []
+      "status": "available",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ],
+      "referenceDate": "2026-09-01",
+      "scope": "2026-09-01 보유 폐교재산 200건(누적 폐지 491건-처리종결 291건). 전체 명단 200건, 미활용 50건. 동일 기준일 교육청 집계·명단 대조. 속초 0·양양 6으로 분리. 최근 10년은 2017~2026 폐지학교 도 합계만 제공."
     },
     "basic-learning": {
-      "status": "unavailable",
-      "reason": "교육청 소속 지원센터의 공식 명단과 지원 범위",
-      "sourceIds": []
+      "status": "available",
+      "sourceIds": [
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927"
+      ],
+      "referenceDate": "2026-09-26",
+      "scope": "18개 시군 교육지원청·양양교육지원센터의 공식 학습클리닉 안내 18건(2026-09-26 확인). 도 단위 센터·학교 내 지원조직은 제외. 운영 기준일은 미표기이며 기관 수는 학력 수준·지원 충분도·이용 실적을 뜻하지 않음. 속초·양양은 별도 안내로 구분. 좌표 미확인으로 시군 집계와 목록만 제공. 담당 연락처는 2026-09-27 업무분장으로 보충(18개 지역 연락처 제공)."
     },
     "reading": {
-      "status": "unavailable",
-      "reason": "교육청 도서관 명단과 학교별 사서교사 통계",
-      "sourceIds": []
+      "status": "available",
+      "sourceIds": [
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "mois-designations-20260926",
+        "gwe-libraries-20260926",
+        "nypi-wee-20260926",
+        "gwe-library-locations-20260518",
+        "ncrc-together-care-20260926-page-1",
+        "ncrc-together-care-20260926-page-2",
+        "ncrc-together-care-20260926-page-3",
+        "ncrc-together-care-20260926-page-4",
+        "ncrc-together-care-20260926-page-5",
+        "ncrc-together-care-20260926-page-6",
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927",
+        "moe-career-centers-20260927",
+        "gwe-ai-schools-20260309"
+      ],
+      "referenceDate": "2026-04-01",
+      "scope": "학교 통계·특수교육 분리 추이·행안부 지정 현황·교육청 도서관 22개관·Wee센터 17곳·다함께돌봄센터 등재 56건·지역 학습클리닉 안내 18건. 자료별 기준일은 별도 표기."
     },
     "care": {
-      "status": "unavailable",
-      "reason": "강원교육청·강원도청의 돌봄 명단과 운영 범위",
-      "sourceIds": []
+      "status": "available",
+      "sourceIds": [
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "mois-designations-20260926",
+        "gwe-libraries-20260926",
+        "nypi-wee-20260926",
+        "gwe-library-locations-20260518",
+        "ncrc-together-care-20260926-page-1",
+        "ncrc-together-care-20260926-page-2",
+        "ncrc-together-care-20260926-page-3",
+        "ncrc-together-care-20260926-page-4",
+        "ncrc-together-care-20260926-page-5",
+        "ncrc-together-care-20260926-page-6",
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927",
+        "moe-career-centers-20260927",
+        "gwe-ai-schools-20260309"
+      ],
+      "referenceDate": "2026-04-01",
+      "scope": "학교 통계·특수교육 분리 추이·행안부 지정 현황·교육청 도서관 22개관·Wee센터 17곳·다함께돌봄센터 등재 56건·지역 학습클리닉 안내 18건. 자료별 기준일은 별도 표기."
     },
     "wellbeing": {
-      "status": "unavailable",
-      "reason": "Wee센터 공식 명단과 학교별 상담교사 배치 통계",
-      "sourceIds": []
+      "status": "available",
+      "sourceIds": [
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "mois-designations-20260926",
+        "gwe-libraries-20260926",
+        "nypi-wee-20260926",
+        "gwe-library-locations-20260518",
+        "ncrc-together-care-20260926-page-1",
+        "ncrc-together-care-20260926-page-2",
+        "ncrc-together-care-20260926-page-3",
+        "ncrc-together-care-20260926-page-4",
+        "ncrc-together-care-20260926-page-5",
+        "ncrc-together-care-20260926-page-6",
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927",
+        "moe-career-centers-20260927",
+        "gwe-ai-schools-20260309"
+      ],
+      "referenceDate": "2026-04-01",
+      "scope": "학교 통계·특수교육 분리 추이·행안부 지정 현황·교육청 도서관 22개관·Wee센터 17곳·다함께돌봄센터 등재 56건·지역 학습클리닉 안내 18건. 자료별 기준일은 별도 표기."
     },
     "career": {
-      "status": "unavailable",
-      "reason": "강원교육청 공식 진로 사업과 제공 지역",
-      "sourceIds": []
+      "status": "available",
+      "sourceIds": [
+        "moe-career-centers-20260927"
+      ],
+      "referenceDate": "2026-09-27",
+      "scope": "꿈길 강원 진로체험지원센터 등재 18건(2026-09-27 확인). 센터명·소속 교육지원청의 지원 지역별 집계이며 물리적 시설 수나 상담 신청 가능 여부가 아님. 위탁 운영기관 주소가 타 시군일 수 있음. 등록 좌표와 주소의 일치가 확인되지 않아 위치 점은 제공하지 않음."
     },
     "ai-education": {
-      "status": "unavailable",
-      "reason": "적용연도별 공식 지정학교 명단·사업명·대상·기간",
-      "sourceIds": []
+      "status": "available",
+      "sourceIds": [
+        "gwe-ai-schools-20260309",
+        "kess-school-level-2026"
+      ],
+      "referenceDate": "2026-03-09",
+      "scope": "강원교육청 2026-03-09 게시 선정 명단 27개교(초 15·중 5·고 7, 운영유형 1: 3·2: 13·3: 11). 선정연도 2026이며 유형별 운영기간은 해당 명단에 미표기. 학교 통계와 일치한 25개교만 학교 점 제공. 강원온라인학교는 원주시 집계·목록에 포함. 무릉초는 선정표의 동해와 학교 통계의 영월이 달라 지역 미확인 1건으로 보존하고 동해·영월 집계는 결측 처리. 지정 수는 교육 성과나 접근성을 뜻하지 않음."
     }
   },
   "features": {
     "schools": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2026",
+        "koies-school-locations-20260320",
+        "gwe-school-map-420061800",
+        "gwe-school-map-420062400",
+        "gwe-school-map-420063015",
+        "gwe-school-map-420063020",
+        "gwe-school-map-420063200",
+        "gwe-school-map-420063300",
+        "gwe-school-map-420063314",
+        "gwe-school-map-420063500",
+        "gwe-school-map-420063600"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "2022-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모·신입생 0명·면지역 비율은 본교 기준. 시군 명칭으로 현재 코드에 연결하며 경계 기준일은 별도 표시. 좌표 미확보 학교는 검색·상세에서만 제공."
+      "referenceDate": "2026-04-01",
+      "scope": "2026-04-01 강원 초·중·고·특수학교. 폐교 제외·휴교 포함. 학생·학급·교원은 분교 포함, 학교수·소규모 비율은 본교 기준. 위치 기준 2026-03-20. 특수학교 위치는 각 학교 공식 안내 확인일 기준."
     },
     "regions": {
       "status": "available",
@@ -677,17 +1886,70 @@
       "scope": "정부 SGIS 강원 행정동 경계 193개. 법정동 경계와 구별."
     },
     "closedSchools": {
-      "status": "unavailable",
-      "reason": "전체 폐교재산 명단이 필요합니다. 미활용 부분목록으로 대체하지 않습니다.",
-      "sourceIds": []
+      "status": "available",
+      "sourceIds": [
+        "gwe-closed-20260901",
+        "gwe-unused-20260901",
+        "gwe-closed-directory-20260901"
+      ],
+      "referenceDate": "2026-09-01",
+      "scope": "2026-09-01 보유 폐교재산 200건(누적 폐지 491건-처리종결 291건). 전체 명단 200건, 미활용 50건. 동일 기준일 교육청 집계·명단 대조. 속초 0·양양 6으로 분리. 최근 10년은 2017~2026 폐지학교 도 합계만 제공."
     },
     "educationIssues": {
       "status": "available",
       "sourceIds": [
-        "moe-school-level-2022"
+        "kess-school-level-2022",
+        "kess-school-level-2023",
+        "kess-school-level-2024",
+        "kess-school-level-2025",
+        "kess-school-level-2026",
+        "mois-designations-20260926",
+        "gwe-libraries-20260926",
+        "nypi-wee-20260926",
+        "gwe-library-locations-20260518",
+        "ncrc-together-care-20260926-page-1",
+        "ncrc-together-care-20260926-page-2",
+        "ncrc-together-care-20260926-page-3",
+        "ncrc-together-care-20260926-page-4",
+        "ncrc-together-care-20260926-page-5",
+        "ncrc-together-care-20260926-page-6",
+        "gwe-basic-chuncheon-20260926",
+        "gwe-basic-chuncheon-image-20260926",
+        "gwe-basic-wonju-20260926",
+        "gwe-basic-wonju-image-20260926",
+        "gwe-basic-gangneung-20260926",
+        "gwe-basic-donghae-20260926",
+        "gwe-basic-taebaek-20260926",
+        "gwe-basic-sokcho-20260926",
+        "gwe-basic-samcheok-20260926",
+        "gwe-basic-hongcheon-20260926",
+        "gwe-basic-hoengseong-20260926",
+        "gwe-basic-yeongwol-20260926",
+        "gwe-basic-yeongwol-image-20260926",
+        "gwe-basic-pyeongchang-20260926",
+        "gwe-basic-jeongseon-20260926",
+        "gwe-basic-cheorwon-20260926",
+        "gwe-basic-hwacheon-20260926",
+        "gwe-basic-yanggu-20260926",
+        "gwe-basic-inje-20260926",
+        "gwe-basic-goseong-20260926",
+        "gwe-basic-yangyang-20260926",
+        "gwe-basic-contact-gangneung-20260927",
+        "gwe-basic-contact-taebaek-20260927",
+        "gwe-basic-contact-sokcho-20260927",
+        "gwe-basic-contact-hoengseong-20260927",
+        "gwe-basic-contact-yeongwol-20260927",
+        "gwe-basic-contact-pyeongchang-20260927",
+        "gwe-basic-contact-jeongseon-20260927",
+        "gwe-basic-contact-cheorwon-20260927",
+        "gwe-basic-contact-yanggu-20260927",
+        "gwe-basic-contact-inje-20260927",
+        "gwe-basic-contact-goseong-20260927",
+        "moe-career-centers-20260927",
+        "gwe-ai-schools-20260309"
       ],
-      "referenceDate": "2022-04-01",
-      "scope": "학교별 입학생·특수학급·사서·상담교사 통계. 인구감소 지정과 정책·기관 명단은 미제공."
+      "referenceDate": "2026-04-01",
+      "scope": "학교 통계·특수교육 분리 추이·행안부 지정 현황·교육청 도서관 22개관·Wee센터 17곳·다함께돌봄센터 등재 56건·지역 학습클리닉 안내 18건. 자료별 기준일은 별도 표기."
     }
   }
 }

@@ -4,7 +4,7 @@ import type { EducationIssuesFile, IssueMapModel } from "./issues/types";
 import { schoolChartMetric } from "./schools/chart";
 import { indicatorById } from "./indicators/registry";
 import { displayLabel, valueMap } from "./stats";
-import { makeColorScale, paletteFor } from "./colors";
+import { makeColorScale, NULL_COLOR, paletteFor } from "./colors";
 import { PROVINCE_CODE, REGION_CODES } from "./geo/regions";
 import { ACTIVE_PROFILE } from "./profiles";
 import { formatWithUnit } from "./tooltipText";
@@ -29,22 +29,16 @@ export interface MapMetricSpec {
   legend: { label: string; color: MetricColor }[];
 }
 
-export const METRIC_RAMP: MetricColor[] = [
-  [23, 75, 85, 255],
-  [30, 108, 105, 255],
-  [34, 143, 123, 255],
-  [43, 185, 155, 255],
-  [114, 229, 189, 255],
-];
+export const METRIC_RAMP: MetricColor[] = paletteFor("neutral").map((color) => [...color, 255]);
 const SPECIAL_RAMP: MetricColor[] = [
-  [48, 58, 108, 255],
-  [70, 87, 154, 255],
-  [95, 116, 196, 255],
-  [131, 152, 230, 255],
-  [176, 185, 255, 255],
+  [221, 216, 229, 255],
+  [188, 178, 204, 255],
+  [155, 140, 177, 255],
+  [122, 102, 149, 255],
+  [91, 72, 118, 255],
 ];
-export const MISSING_COLOR: MetricColor = [96, 116, 134, 220];
-export const ZERO_COLOR: MetricColor = [57, 79, 98, 230];
+export const MISSING_COLOR: MetricColor = [...NULL_COLOR, 220];
+export const ZERO_COLOR: MetricColor = [224, 225, 215, 230];
 const number = (value: number) =>
   value.toLocaleString("ko-KR", { maximumFractionDigits: 1 });
 const DENSITY_IDS = ["students_total", "classes_total", "teachers_total"];
@@ -97,15 +91,15 @@ export function buildMapMetric(
   const regional = makeColorScale(def, map);
   const ramp = specialEducation ? SPECIAL_RAMP : METRIC_RAMP;
   const categoryColor: MetricColor = specialEducation
-    ? [176, 185, 255, 255]
+    ? [122, 102, 149, 255]
     : indicator === "schools_total" && !issue
-      ? [67, 207, 224, 255]
-      : [242, 140, 98, 255];
+      ? [53, 107, 82, 255]
+      : [175, 105, 72, 255];
   const color = (school: School): MetricColor => {
-    if (issue?.metric === "ai-focus-schools") return [95, 160, 230, 255];
+    if (issue?.metric === "ai-focus-schools") return [77, 112, 146, 255];
     if (issue?.metric === "school-size") {
       const n = school.students;
-      return n === null ? MISSING_COLOR : n === 0 ? ZERO_COLOR : n <= 60 ? [43, 185, 155, 255] : n >= 1000 ? [176, 185, 255, 255] : [95, 160, 230, 255];
+      return n === null ? MISSING_COLOR : n === 0 ? ZERO_COLOR : n <= 60 ? [69, 124, 100, 255] : n >= 1000 ? [122, 102, 149, 255] : [77, 112, 146, 255];
     }
     if (kind === "region") return MISSING_COLOR;
     const v = value(school);
@@ -121,10 +115,11 @@ export function buildMapMetric(
     ...REGION_CODES.map((code) => Math.abs(map.get(code) ?? 0)),
   );
   const changeColor = (v: number): MetricColor => {
-    const end = v < 0 ? [242, 140, 98] : [114, 229, 189];
+    const end = v < 0 ? [166, 101, 69] : [37, 99, 79];
+    const middle = [230, 229, 216];
     return [
-      ...end.map((c, i) => Math.round([48, 58, 82][i] + ((c - [48, 58, 82][i]) * Math.abs(v)) / extent)),
-      170,
+      ...end.map((c, i) => Math.round(middle[i] + ((c - middle[i]) * Math.abs(v)) / extent)),
+      255,
     ] as MetricColor;
   };
   const regionColor = (code: string): MetricColor => {
@@ -133,7 +128,7 @@ export function buildMapMetric(
     const v = map.get(code);
     if (v == null) return MISSING_COLOR;
     if (change) return changeColor(v);
-    return [...regional.colorOf(code).slice(0, 3), 165] as MetricColor;
+    return [...regional.colorOf(code).slice(0, 3), 255] as MetricColor;
   };
 
   let legend: MapMetricSpec["legend"];
@@ -148,7 +143,7 @@ export function buildMapMetric(
           }))
         : regional.ticks.slice(0, -1).map((v, i) => ({
             label: `${number(v)}–${number(regional.ticks[i + 1])}${unit}`,
-            color: [...palette[i], 165] as MetricColor,
+            color: [...palette[i], 255] as MetricColor,
           })));
   } else if (kind === "category") {
     legend = [
@@ -203,9 +198,9 @@ export function buildMapMetric(
             ? "일반학교 특수학급과 특수학교를 포함한 집계 · ◆ 특수학교"
             : `${ACTIVE_PROFILE.province.shortName} 전체 학교 기준 · 진한 색은 큰 값이며 적정·과밀 판정이 아닙니다.`);
   if (issue?.metric === "school-size") legend = [
-    { label: "1~60명", color: [39,137,154,255] },
-    { label: "61~999명", color: [101,142,184,255] },
-    { label: "1,000명 이상", color: [135,76,171,255] },
+    { label: "1~60명", color: [69,124,100,255] },
+    { label: "61~999명", color: [77,112,146,255] },
+    { label: "1,000명 이상", color: [122,102,149,255] },
     { label: "0명 (60명 이하에 포함)", color: ZERO_COLOR },
     { label: "자료 없음", color: MISSING_COLOR },
   ];

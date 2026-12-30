@@ -75,6 +75,17 @@ describe("RegionList", () => {
     expect(screen.getByText("시군을 클릭하거나 목록에서 선택하세요")).toBeInTheDocument();
   });
 
+  it("keeps annual data accessible after the region list without placing an empty chart above it", async () => {
+    const user = userEvent.setup();
+    render(<RegionList bundle={bundleFixture()} />, { wrapper: withNuqsTestingAdapter() });
+    const details = screen.getByTestId("region-list-trend");
+    expect(details).not.toHaveAttribute("open");
+    expect(screen.getByText("추이 없음")).not.toBeVisible();
+    await user.click(screen.getByText("강원 전체 연도별 추이"));
+    expect(details).toHaveAttribute("open");
+    expect(screen.getByText("추이 없음")).toBeVisible();
+  });
+
   it("clicking a region button pushes its code onto the region URL param", async () => {
     const user = userEvent.setup();
     const onUrlUpdate = vi.fn();

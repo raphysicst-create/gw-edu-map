@@ -26,7 +26,7 @@ import { IssueComparison, IssueDetails } from "./IssueDetails";
 import { SchoolDetail } from "./SchoolExplorer";
 
 const button =
-  "min-h-11 rounded-lg border border-line px-3 py-2 text-xs hover:bg-paper";
+  "min-h-11 rounded-md border border-line px-3 py-2 text-[13px] leading-relaxed hover:bg-surface";
 const ISSUE_TREND_INDICATOR: Record<string, string> = {
   "decline-small": "students_total",
   "student-change": "students_total",
@@ -49,7 +49,7 @@ export function IssueLegend({ model }: { model: IssueMapModel }) {
   return (
     <section
       aria-label="교육문제 지도 범례"
-      className="max-w-[240px] space-y-1.5 text-xs"
+      className="max-w-[280px] space-y-2 text-xs leading-relaxed"
     >
       <p className="font-semibold text-ink">{model.title}</p>
       <div className="flex flex-wrap gap-x-2 gap-y-1">
@@ -108,12 +108,12 @@ export default function IssueExplorer({
   const definition = issueById(issueId);
   if (!definition || !model)
     return (
-      <div className="space-y-4">
+      <div className="space-y-5">
         <div>
           <p className="text-xs font-semibold text-accent-text">
             정책에서 질문으로
           </p>
-          <h2 className="mt-2 text-xl font-semibold">
+          <h2 className="mt-2 text-xl font-semibold leading-snug tracking-tight">
             우리 지역 교육, 어디부터 살펴볼까요?
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted">
@@ -121,30 +121,30 @@ export default function IssueExplorer({
             확인하세요.
           </p>
         </div>
-        {EDUCATION_ISSUES.map((issue, index) => {
+        {EDUCATION_ISSUES.map((issue) => {
           const availability = bundle.manifest.issues[issue.id];
           return (
           <button
             key={issue.id}
             onClick={() => onIssue(issue.id)}
-            className="block w-full rounded-xl border border-line bg-paper p-4 text-left hover:border-accent/50 focus-visible:outline-accent"
+            className="block w-full rounded-xl border border-line bg-paper p-4 text-left transition-colors hover:border-accent/40 hover:bg-surface focus-visible:outline-accent"
           >
             <span className="text-xs font-semibold text-accent-text">
-              0{index + 1} · {issue.title}
+              {issue.title}
             </span>
-            <span className="mt-2 block text-base font-semibold leading-relaxed">
+            <span className="mt-2 block text-base font-semibold leading-relaxed tracking-tight">
               {issue.question}
             </span>
-            <span className="mt-2 block text-xs leading-relaxed text-ink-muted">
+            {issue.description !== issue.question && <span className="mt-2 block text-[13px] leading-relaxed text-ink-muted">
               {issue.description}
-            </span>
+            </span>}
             <span className="mt-3 block text-xs text-ink-muted">
               정책 연계 · {issue.policy}
             </span>
             {availability.status === "available" ? <>
               <span className="mt-1 block text-xs text-ink-muted">{buildIssueModel(bundle, data, issue, issue.metrics[0], query.issueLevel).date}</span>
               <span className="mt-2 block text-sm font-semibold">{buildIssueModel(bundle, data, issue, issue.metrics[0], query.issueLevel).provinceText}</span>
-            </> : <span className="mt-2 block text-xs">자료 미제공 · {availability.reason}</span>}
+            </> : <span className="mt-3 block border-t border-line pt-3 text-xs leading-relaxed text-ink-muted">자료 미제공 · {availability.reason}</span>}
             <span className="mt-3 block text-xs font-semibold text-accent-text">
               지도에서 살펴보기 →
             </span>
@@ -187,9 +187,9 @@ export default function IssueExplorer({
   ).length;
   const special = scopeSchools.filter((s) => s.level === "special");
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <button
-        className="min-h-10 text-xs font-medium text-accent-text"
+        className="min-h-10 rounded-md text-[13px] font-medium text-accent-text"
         onClick={() => onIssue(null)}
       >
         ← 질문 목록으로
@@ -198,17 +198,17 @@ export default function IssueExplorer({
         <p className="text-xs font-semibold text-accent-text">
           {definition.title}
         </p>
-        <h2 className="mt-1 text-lg font-semibold leading-relaxed">
+        <h2 className="mt-2 text-xl font-semibold leading-snug tracking-tight">
           {definition.question}
         </h2>
       </div>
-      {definition.id === "school-size" && <label className="block text-xs font-semibold">학교급
-        <select aria-label="규모 비교 학교급" className="ml-3 min-h-11 rounded border border-line bg-surface px-3" value={query.issueLevel} onChange={e => query.setIssueLevel(e.target.value as "elem" | "mid" | "high")}>
+      {definition.id === "school-size" && <label className="block text-[13px] font-semibold">학교급
+        <select aria-label="규모 비교 학교급" className="ml-3 min-h-11 rounded-md border border-line bg-paper px-3" value={query.issueLevel} onChange={e => query.setIssueLevel(e.target.value as "elem" | "mid" | "high")}>
           <option value="elem">초등학교</option><option value="mid">중학교</option><option value="high">고등학교</option>
         </select>
       </label>}
       <fieldset>
-        <legend className="mb-2 text-xs font-medium">지도에 표시할 지표</legend>
+        <legend className="mb-3 text-[13px] font-medium">지도에 표시할 지표</legend>
         <div className="flex flex-wrap gap-1.5">
           {definition.metrics.map((metric) => (
             <button
@@ -223,11 +223,11 @@ export default function IssueExplorer({
         </div>
       </fieldset>
       <div
-        className="rounded-xl border border-line bg-paper p-3"
+        className="rounded-xl border border-line bg-surface p-4"
         aria-live="polite"
       >
-        <p className="text-xs text-ink-muted">{model.title}</p>
-        <p className="mt-1 text-lg font-semibold">
+        <p className="text-[13px] text-ink-muted">{model.title}</p>
+        <p className="mt-2 text-2xl font-semibold leading-snug tracking-tight">
           {current
             ? `${regionName(current.code)} · ${current.text}`
             : model.provinceText}
@@ -242,7 +242,7 @@ export default function IssueExplorer({
         unit={specialTrend ? (model.metric === "special-classes" ? "학급" : "명") : trendDefinition!.unit}
         format={specialTrend ? (value) => value.toLocaleString("ko-KR") : trendDefinition!.format}
       />}
-      <div className="rounded-xl bg-accent-soft p-3 text-sm leading-relaxed"><strong>지도 읽는 법</strong><p className="mt-1">{model.readingGuide}</p></div>
+      <div className="border-l-2 border-accent/50 py-1 pl-3 text-[13px] leading-relaxed"><strong className="font-semibold">지도 읽는 법</strong><p className="mt-1 text-ink-muted">{model.readingGuide}</p></div>
       {model.metric === "decline-small" && <label className="flex min-h-11 items-center gap-2 text-sm"><input type="checkbox" checked={query.zeroEntrants} onChange={e => query.setZeroEntrants(e.target.checked)} />신입생 0명 학교 강조</label>}
       <p className="text-xs leading-relaxed text-ink-muted">{model.note}</p>
       <IssueComparison bundle={bundle} data={data} model={model} region={region} compare={query.compareRegion} onCompare={query.setCompareRegion} />
@@ -259,11 +259,11 @@ export default function IssueExplorer({
             </button>
           )}
         </div>
-        <ul className="space-y-1">
+        <ul className="divide-y divide-line/70">
           {model.regions.map((row) => (
             <li key={row.code}>
               <button
-                className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm ${row.code === region ? "bg-accent-soft font-semibold" : "hover:bg-paper"}`}
+                className={`flex min-h-12 w-full items-center justify-between gap-2 rounded-md px-2 py-3 text-sm ${row.code === region ? "bg-accent-soft font-semibold" : "hover:bg-surface"}`}
                 aria-pressed={row.code === region}
                 onClick={() => onRegion(row.code)}
               >
@@ -276,7 +276,7 @@ export default function IssueExplorer({
                   />
                   {regionName(row.code)}
                 </span>
-                <span className="text-xs tabular-nums">{row.text}</span>
+                <span className="text-[13px] font-medium tabular-nums">{row.text}</span>
               </button>
             </li>
           ))}
@@ -289,7 +289,7 @@ export default function IssueExplorer({
         <h3 className="font-semibold">
           {region ? regionName(region) : `${ACTIVE_PROFILE.province.shortName} 전체`} 함께 살펴보기
         </h3>
-        <dl className="space-y-2 text-xs">
+        <dl className="space-y-3 text-[13px] leading-relaxed">
           {relatedModels.map((related) => (
             <div key={related.metric} className="flex justify-between gap-3">
               <dt className="text-ink-muted">{related.title}</dt>
@@ -366,7 +366,7 @@ export default function IssueExplorer({
             해당 조건의 학교가 없습니다.
           </p>
         )}
-        <ul className="space-y-1">
+        <ul className="divide-y divide-line/70">
           {schools.map((school) => {
             const facts = data.schools[school.id];
             return (
@@ -376,10 +376,10 @@ export default function IssueExplorer({
                   aria-current={
                     school.id === selectedSchool?.id ? "true" : undefined
                   }
-                  className={`w-full rounded-lg border p-3 text-left ${school.id === selectedSchool?.id ? "border-accent/40 bg-accent-soft" : "border-transparent hover:bg-paper"}`}
+                  className={`w-full rounded-lg border px-2.5 py-3.5 text-left ${school.id === selectedSchool?.id ? "border-accent/30 bg-accent-soft" : "border-transparent hover:bg-surface"}`}
                   onClick={() => onSchool(school.id)}
                 >
-                  <span className="block text-sm font-medium">
+                  <span className="block text-sm font-semibold">
                     {school.name}
                   </span>
                   <span className="mt-1 block text-xs text-ink-muted">
@@ -408,7 +408,7 @@ export default function IssueExplorer({
           })}
         </ul>
       </section>}
-      {definition.nextQuestion && <section className="rounded-xl bg-paper p-3 text-xs leading-relaxed"><h3 className="font-semibold">다음에 확인할 질문</h3><p className="mt-2">{definition.nextQuestion}</p></section>}
+      {definition.nextQuestion && <section className="rounded-xl border border-line bg-surface p-4 text-[13px] leading-relaxed"><h3 className="font-semibold">다음에 확인할 질문</h3><p className="mt-2 text-ink-muted">{definition.nextQuestion}</p></section>}
       <details className="border-t border-line pt-3 text-xs leading-relaxed">
         <summary className="min-h-10 cursor-pointer font-semibold">
           정책 근거 · 지표 정의 · 출처
@@ -419,12 +419,11 @@ export default function IssueExplorer({
           </p>
           <a
             className="block underline"
-            href={POLICY_SOURCE.url}
+            href={(definition.policySource ?? POLICY_SOURCE).url}
             target="_blank"
             rel="noreferrer"
           >
-            {POLICY_SOURCE.name} {definition.policyPage !== null ? `${definition.policyPage}쪽` : "원문 쪽수 확인 중"} · 발행{" "}
-            {POLICY_SOURCE.referenceDate}
+            {(definition.policySource ?? POLICY_SOURCE).name} {definition.policyPage !== null ? `${definition.policyPage}쪽` : "원문"} · {(definition.policySource ?? POLICY_SOURCE).referenceDate}
           </a>
           <p>
             질문과 지표의 연결은 앱의 탐색 설계이며 공식 진단이나 정책 성과

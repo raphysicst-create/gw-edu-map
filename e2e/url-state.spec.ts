@@ -8,13 +8,13 @@ async function waitForMapReady(page: import("@playwright/test").Page) {
 test("selecting an indicator from the menu updates the URL and survives a refresh", async ({ page }) => {
   await page.goto("/");
   await openPanel(page);
-  await page.getByRole("tab", { name: "시군 통계" }).click();
+  await page.getByRole("button", { name: "시군 통계", exact: true }).click();
   await waitForMapReady(page);
 
   const legendLabel = page.getByTestId("legend-indicator-label");
   await expect(legendLabel).toHaveText("학생수");
 
-  await page.getByRole("button", { name: /^전체 지표/ }).click();
+  await page.getByRole("button", { name: /^그 외 전체 지표/ }).click();
   const dialog = page.getByRole("dialog", { name: "전체 지표 선택" });
   await expect(dialog).toBeVisible();
 
@@ -29,7 +29,7 @@ test("selecting an indicator from the menu updates the URL and survives a refres
 
   await page.reload();
   await openPanel(page);
-  await page.getByRole("tab", { name: "시군 통계" }).click();
+  await page.getByRole("button", { name: "시군 통계", exact: true }).click();
   await waitForMapReady(page);
   await expect(legendLabel).toHaveText("학급당 학생수");
   await expect(page).toHaveURL(/[?&]indicator=students_per_class(&|$)/);
@@ -38,11 +38,11 @@ test("selecting an indicator from the menu updates the URL and survives a refres
 test("navigating directly to ?indicator=teachers_total starts on that indicator", async ({ page }) => {
   await page.goto("/?indicator=teachers_total");
   await openPanel(page);
-  await page.getByRole("tab", { name: "시군 통계" }).click();
+  await page.getByRole("button", { name: "시군 통계", exact: true }).click();
   await waitForMapReady(page);
 
   await expect(page.getByTestId("legend-indicator-label")).toHaveText("교원수");
-  await expect(page.getByRole("button", { name: /^전체 지표/ })).toHaveText(/교원수/);
+  await expect(page.getByRole("button", { name: /^그 외 전체 지표/ })).toBeVisible();
 });
 
 // Fix round 2, finding 9 (controller ruling) — the quantile-vs-linear
@@ -58,7 +58,7 @@ test("legend distinguishes student density from regional quantile counts", async
 }) => {
   await page.goto("/");
   await openPanel(page);
-  await page.getByRole("tab", { name: "시군 통계" }).click();
+  await page.getByRole("button", { name: "시군 통계", exact: true }).click();
   await waitForMapReady(page);
   await expect(page.getByTestId("legend-indicator-label")).toHaveText("학생수");
   await expect(page.getByTestId("metric-legend")).toContainText("상대 집중도");
@@ -67,7 +67,7 @@ test("legend distinguishes student density from regional quantile counts", async
 
   await page.goto("/?indicator=closed_schools_unused");
   await openPanel(page);
-  await page.getByRole("tab", { name: "시군 통계" }).click();
+  await page.getByRole("button", { name: "시군 통계", exact: true }).click();
   await waitForMapReady(page);
   await expect(page.getByTestId("legend-indicator-label")).toHaveText("미활용 폐교 수");
   await expect(page.getByTestId("metric-legend")).toContainText("색 구간: 고유값 5분위");
@@ -78,11 +78,11 @@ test("legend distinguishes student density from regional quantile counts", async
 test("an invalid ?indicator value falls back to the default indicator", async ({ page }) => {
   await page.goto("/?indicator=not_a_real_indicator");
   await openPanel(page);
-  await page.getByRole("tab", { name: "시군 통계" }).click();
+  await page.getByRole("button", { name: "시군 통계", exact: true }).click();
   await waitForMapReady(page);
 
   await expect(page.getByTestId("legend-indicator-label")).toHaveText("학생수");
-  await expect(page.getByRole("button", { name: /^전체 지표/ })).toHaveText(/학생수/);
+  await expect(page.getByRole("button", { name: /^그 외 전체 지표/ })).toBeVisible();
 });
 
 test("arrow-key navigation in the indicator menu previews live (URL updates, popover stays open); Enter commits and returns focus; Escape cancels", async ({
@@ -90,10 +90,10 @@ test("arrow-key navigation in the indicator menu previews live (URL updates, pop
 }) => {
   await page.goto("/");
   await openPanel(page);
-  await page.getByRole("tab", { name: "시군 통계" }).click();
+  await page.getByRole("button", { name: "시군 통계", exact: true }).click();
   await waitForMapReady(page);
 
-  const menuButton = page.getByRole("button", { name: /^전체 지표/ });
+  const menuButton = page.getByRole("button", { name: /^그 외 전체 지표/ });
   await menuButton.click();
   const dialog = page.getByRole("dialog", { name: "전체 지표 선택" });
   await expect(dialog).toBeVisible();

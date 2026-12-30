@@ -70,6 +70,19 @@ describe("강원 학교별 집계의 공개 안전 조건", () => {
     expect(cell(result, "rural_school_share", "춘천시", "elem")).toMatchObject({ value: null, reason: "unknown-address-area" });
   });
 
+  it("도로명주소 괄호의 법정동을 판독하되 건물 이름은 동으로 추정하지 않는다", () => {
+    const school = row("a", "태백시", 40);
+    school.officialAreaType = "특수";
+    school.address = "강원특별자치도 태백시 역둔원동로 1405(원동)";
+    expect(cell(aggregateGangwonSchoolIndicators(input([school], ["a"])), "rural_school_share", "태백시").value).toBe(0);
+    school.address = "강원특별자치도 태백시 검사용로 1 (검사용학교 별관동)";
+    expect(cell(aggregateGangwonSchoolIndicators(input([school], ["a"])), "rural_school_share", "태백시").value).toBeNull();
+    school.verifiedAreaAddress = { address: "강원특별자치도 태백시 철암동 341-2", sourceId: "official-location", referenceDate: "2026-03-20" };
+    expect(cell(aggregateGangwonSchoolIndicators(input([school], ["a"])), "rural_school_share", "태백시").value).toBe(0);
+    school.verifiedAreaAddress.address = "강원특별자치도 춘천시 시험동 1";
+    expect(cell(aggregateGangwonSchoolIndicators(input([school], ["a"])), "rural_school_share", "태백시").value).toBeNull();
+  });
+
   it("학생 변화율은 실제 두 관측시점과 같은 모집단일 때만 계산한다", () => {
     const current = input([row("a", "춘천시", 200)], [], 2026);
     const baseline = input([row("a", "춘천시", 100)], [], 2022);

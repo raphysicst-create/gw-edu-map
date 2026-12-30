@@ -4,16 +4,16 @@ import userEvent from "@testing-library/user-event";
 import { withNuqsTestingAdapter } from "nuqs/adapters/testing";
 
 import IndicatorMenu from "@/components/panels/IndicatorMenu";
-import { DEFAULT_INDICATOR_ID, indicatorById } from "@/lib/indicators/registry";
+import { indicatorById } from "@/lib/indicators/registry";
 
-const MENU_BUTTON_NAME = /^전체 지표/;
+const MENU_BUTTON_NAME = /^그 외 전체 지표/;
 
 describe("IndicatorMenu", () => {
-  it("renders a closed menu button labeled with the current indicator", () => {
+  it("renders the closed all-indicators navigation button", () => {
     render(<IndicatorMenu />, { wrapper: withNuqsTestingAdapter() });
 
     const button = screen.getByRole("button", { name: MENU_BUTTON_NAME });
-    expect(button).toHaveTextContent(indicatorById(DEFAULT_INDICATOR_ID)!.label);
+    expect(button).toHaveTextContent("그 외 전체 지표");
     expect(button).toHaveAttribute("aria-haspopup", "dialog");
     expect(button).toHaveAttribute("aria-expanded", "false");
     // Fix round 2, finding 8 — aria-controls used to be unconditionally set

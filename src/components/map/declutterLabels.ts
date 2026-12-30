@@ -4,6 +4,8 @@ export interface LabelCandidate<T> {
   text: string;
   size: number;
   priority: number;
+  /** Space around visible glyphs; plain region names need less than school chips. */
+  padding?: number;
 }
 
 /** Screen-space label placement avoids GPU picking-color collisions between text layers. */
@@ -33,14 +35,15 @@ export function declutterLabels<T>(
     )
       continue;
     const lines = candidate.text.split("\n");
+    const padding = candidate.padding ?? 8;
     const width =
-      Math.max(...lines.map((line) => measure(line, candidate.size))) + 16;
-    const height = lines.length * candidate.size + 16;
+      Math.max(...lines.map((line) => measure(line, candidate.size))) + padding * 2;
+    const height = lines.length * candidate.size + padding * 2;
     const box = {
       left: x - width / 2,
       right: x + width / 2,
-      top: y - height - 8,
-      bottom: y + 4,
+      top: y - height - padding,
+      bottom: y + padding / 2,
     };
     if (
       boxes.some(

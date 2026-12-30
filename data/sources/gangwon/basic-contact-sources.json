@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "profileId": "gangwon",
+  "sources": [
+    {
+      "sourceId": "gwe-basic-contact-gangneung-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "gangneung 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwgned.gwe.go.kr/jobShare/main.do?m=0806&s=gwgned",
+      "downloadUrl": "https://gwgned.gwe.go.kr/jobShare/main.do?m=0806&s=gwgned",
+      "officialEvidenceUrl": "https://gwgned.gwe.go.kr/jobShare/main.do?m=0806&s=gwgned",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.963Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "c16b695add9554ad987bca440d20e7664dbb23a5a2a7af11eb79797eecc813da",
+      "localPath": "data/raw/gangwon/basic-learning/gangneung-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-taebaek-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "taebaek 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://kwtbe.gwe.go.kr/jobShare/main.do?m=0709&s=kwtbe",
+      "downloadUrl": "https://kwtbe.gwe.go.kr/jobShare/main.do?m=0709&s=kwtbe",
+      "officialEvidenceUrl": "https://kwtbe.gwe.go.kr/jobShare/main.do?m=0709&s=kwtbe",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.965Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "a3476c4c4c9c36dcf299a60aa30953ac7dd8a5c3291efbed96b382226d430999",
+      "localPath": "data/raw/gangwon/basic-learning/taebaek-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-sokcho-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "sokcho 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwsyed.gwe.go.kr/jobShare/main.do?m=0109&s=kwsyed",
+      "downloadUrl": "https://gwsyed.gwe.go.kr/jobShare/main.do?m=0109&s=kwsyed",
+      "officialEvidenceUrl": "https://gwsyed.gwe.go.kr/jobShare/main.do?m=0109&s=kwsyed",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.965Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "d56291c2eda1331ba410171c22786d9a211bcf9e609f0082319f5a6f9a57eef7",
+      "localPath": "data/raw/gangwon/basic-learning/sokcho-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-hoengseong-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "hoengseong 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwhsed.gwe.go.kr/jobShare/main.do?m=090401&s=gwhsed",
+      "downloadUrl": "https://gwhsed.gwe.go.kr/jobShare/main.do?m=090401&s=gwhsed",
+      "officialEvidenceUrl": "https://gwhsed.gwe.go.kr/jobShare/main.do?m=090401&s=gwhsed",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.966Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "01164e1353c042e674428dfc80cd0728255511b3676185e8bc41ccb92c56882f",
+      "localPath": "data/raw/gangwon/basic-learning/hoengseong-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-yeongwol-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "yeongwol 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwywed.gwe.go.kr/jobShare/main.do?m=0106&s=gwywed",
+      "downloadUrl": "https://gwywed.gwe.go.kr/jobShare/main.do?m=0106&s=gwywed",
+      "officialEvidenceUrl": "https://gwywed.gwe.go.kr/jobShare/main.do?m=0106&s=gwywed",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.966Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "35b56beeb1770456a948108a0aabf0c2f95bba001a661db882367e7121f5834d",
+      "localPath": "data/raw/gangwon/basic-learning/yeongwol-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-pyeongchang-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "pyeongchang 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwpce.gwe.go.kr/jobShare/main.do?m=0108&s=gwpce",
+      "downloadUrl": "https://gwpce.gwe.go.kr/jobShare/main.do?m=0108&s=gwpce",
+      "officialEvidenceUrl": "https://gwpce.gwe.go.kr/jobShare/main.do?m=0108&s=gwpce",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.967Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "2a454f9223fbfd3b2765ccb9d4b5b04a3b27d896f69a5da0c958bf0a4de93586",
+      "localPath": "data/raw/gangwon/basic-learning/pyeongchang-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-jeongseon-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "jeongseon 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwjsed.gwe.go.kr/jobShare/main.do?m=0103&s=gwjsed",
+      "downloadUrl": "https://gwjsed.gwe.go.kr/jobShare/main.do?m=0103&s=gwjsed",
+      "officialEvidenceUrl": "https://gwjsed.gwe.go.kr/jobShare/main.do?m=0103&s=gwjsed",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.967Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "8fe57de27bdfc8136fac6b899fc6f06f16f26b1a4a81f775a80b3fb005fb9cc7",
+      "localPath": "data/raw/gangwon/basic-learning/jeongseon-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-cheorwon-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "cheorwon 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwcwed.gwe.go.kr/jobShare/main.do?m=0205&s=gwcwed",
+      "downloadUrl": "https://gwcwed.gwe.go.kr/jobShare/main.do?m=0205&s=gwcwed",
+      "officialEvidenceUrl": "https://gwcwed.gwe.go.kr/jobShare/main.do?m=0205&s=gwcwed",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.968Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "289ebd3dfdf68c80fd1933ab6309698664f2bc9e66b4331e59784379b81419b4",
+      "localPath": "data/raw/gangwon/basic-learning/cheorwon-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-yanggu-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "yanggu 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwyged.gwe.go.kr/jobShare/main.do?m=0204&s=kwyged",
+      "downloadUrl": "https://gwyged.gwe.go.kr/jobShare/main.do?m=0204&s=kwyged",
+      "officialEvidenceUrl": "https://gwyged.gwe.go.kr/jobShare/main.do?m=0204&s=kwyged",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.968Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "cb35f018d877722835c47222253d9b525839359fd9c29ff347da8caf36dda189",
+      "localPath": "data/raw/gangwon/basic-learning/yanggu-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-inje-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "inje 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwijed.gwe.go.kr/jobShare/main.do?m=371535&s=kwije",
+      "downloadUrl": "https://gwijed.gwe.go.kr/jobShare/main.do?m=371535&s=kwije",
+      "officialEvidenceUrl": "https://gwijed.gwe.go.kr/jobShare/main.do?m=371535&s=kwije",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.969Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "ee32eb2be30fbbc5ab7a0c178262bb464222173df21603a971ba35f710a16821",
+      "localPath": "data/raw/gangwon/basic-learning/inje-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    },
+    {
+      "sourceId": "gwe-basic-contact-goseong-20260927",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "goseong 교육지원청 학습클리닉 담당 업무분장",
+      "landingUrl": "https://gwgsed.gwe.go.kr/jobShare/main.do?m=0704&s=kwksed",
+      "downloadUrl": "https://gwgsed.gwe.go.kr/jobShare/main.do?m=0704&s=kwksed",
+      "officialEvidenceUrl": "https://gwgsed.gwe.go.kr/jobShare/main.do?m=0704&s=kwksed",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:25:24.970Z",
+      "scope": "학습클리닉 전문가 직무와 전화가 함께 명시된 업무분장 행만 추출. 담당자 이름은 공개하지 않음. 안내 확인일 2026-09-27, 전화 연결 확인은 하지 않음.",
+      "coveredRegions": [],
+      "schoolLevels": [],
+      "fields": [
+        "학습클리닉 담당 직무",
+        "담당 업무 전화"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "c8843849a9c0016dd92132e07c1db8114760f7beae9bc92f7a66910ff99d694b",
+      "localPath": "data/raw/gangwon/basic-learning/goseong-staff.html",
+      "parserVersion": "gangwon-basic-contacts-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 소속 지역 교육지원청 공식 gwe.go.kr 도메인. 센터 본문·안내 이미지·운영 계획 게시물 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "업무분장의 담당 업무·연락처 행을 대조. 기관 대표번호·푸터번호를 센터 연락처로 사용하지 않음. 지역번호 033을 보완. 개인 이름·원문 본문은 미재배포."
+      },
+      "limitations": [
+        "확인일 기준 공개 업무분장이며 실제 전화 연결은 미확인",
+        "양양 소개 페이지의 종전 639-9232와 업무분장 670-9232가 달라 담당 업무분장의 번호를 안내"
+      ]
+    }
+  ]
+}

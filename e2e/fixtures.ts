@@ -71,8 +71,8 @@ const closedSchools = Array.from({ length: 14 }, (_, index) => ({
   level: index % 2 ? "mid" : "elem", usage: index < 9 ? "미활용" : "자체활용", buildingArea: 100 + index, siteArea: 200 + index,
   address: "강원특별자치도 원주시 테스트로 1",
 }));
-const issueResources = EDUCATION_ISSUES.flatMap(issue => issue.metrics.filter(metric => ["basic-centers", "libraries", "care-pilots", "care-centers", "wee-centers", "career-regions", "ai-focus-schools"].includes(metric)).flatMap(metric => {
-  const amount = metric === "care-centers" ? 154 : metric === "care-pilots" ? 7 : 18;
+const issueResources = EDUCATION_ISSUES.flatMap(issue => issue.metrics.filter(metric => ["basic-centers", "libraries", "together-care-centers", "wee-centers", "career-centers", "ai-focus-schools"].includes(metric)).flatMap(metric => {
+  const amount = metric === "together-care-centers" ? 56 : 18;
   return Array.from({ length: amount }, (_, index) => {
     const regionCode = REGION_CODES[index % REGION_CODES.length];
     const [lng, lat] = regionCenter(regionCode);
@@ -80,7 +80,8 @@ const issueResources = EDUCATION_ISSUES.flatMap(issue => issue.metrics.filter(me
     return { issue: issue.id, metric, name: `합성 ${issue.title} 자원 ${index + 1}`,
       regionCode: linkedSchool?.regionCode ?? regionCode, address: "강원특별자치도 테스트로 1",
       phone: null, schoolId: linkedSchool?.id ?? null, detail: "테스트 전용 합성 자료",
-      lat: linkedSchool?.lat ?? lat, lng: linkedSchool?.lng ?? lng, referenceDate: "2026-04-01" };
+      lat: linkedSchool?.lat ?? lat, lng: linkedSchool?.lng ?? lng, referenceDate: "2026-04-01",
+      locationSource: { name: "합성 위치 출처", url: "https://example.test/location", referenceDate: "2026-04-01" } };
   });
 }));
 const issueFacts = Object.fromEntries(schools.map((school, index) => [school.id, {
@@ -158,10 +159,10 @@ for (const region of ACTIVE_PROFILE.regions) {
   }, [SOURCE_IDS.regions]);
 }
 
-/** Stub road tiles so browser tests do not depend on VWorld availability or keys. */
+/** Stub road tiles so automated tests never download from public tile servers. */
 export const test = base.extend<object>({
   page: async ({ page }, use) => {
-    await page.route("**/api.vworld.kr/**", (route) =>
+    await page.route(/^https:\/\/(api\.vworld\.kr|tile\.openstreetmap\.org)\//, (route) =>
       route.fulfill({
         status: 200,
         contentType: "image/png",
@@ -227,10 +228,11 @@ export async function docShot(page: Page, name: string): Promise<void> {
 
 /** Panels/settings now start collapsed to give the thematic map room. */
 export async function openPanel(page: Page) {
-  await expect(page.locator('[data-map-ready="true"]')).toBeAttached({ timeout: 20000 });
+  await expect(page.locator('[data-map-ready="true"], [data-testid="map-fallback-reason"]').first()).toBeAttached({ timeout: 20000 });
   if (await page.locator('aside[aria-label="학교 탐색 및 시군 통계"]').isVisible()) return;
   const opener = page.getByRole("button", { name: "학교·통계", exact: true });
   if (await opener.isVisible()) await opener.click();
+  else await page.getByRole("navigation", { name: "주요 탐색" }).locator('button[aria-pressed="true"]').click();
 }
 export async function openMapSettings(page: Page) {
   const summary = page.locator("summary").filter({ hasText: "지도 설정" });

@@ -47,7 +47,7 @@ export function SchoolDetail({
   return (
     <section
       aria-label="선택한 학교"
-      className="rounded-xl border border-accent/30 bg-accent-soft p-3"
+      className="rounded-xl border border-line bg-surface p-4"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
@@ -55,19 +55,19 @@ export function SchoolDetail({
             {regionName(school.regionCode as RegionCode)} ·{" "}
             {SCHOOL_LEVEL_LABELS[school.level]}
           </p>
-          <h2 className="mt-1 font-semibold">{school.name}</h2>
+          <h2 className="mt-2 text-xl font-semibold leading-snug tracking-tight">{school.name}</h2>
           <p className="mt-1 text-xs text-ink-muted">{school.status}{school.branch ? " · 분교장" : " · 본교"}</p>
         </div>
         <button
           type="button"
           aria-label="학교 선택 해제"
           onClick={onClose}
-          className="min-h-9 min-w-9 rounded hover:bg-ink/10"
+          className="min-h-10 min-w-10 rounded-md text-ink-muted hover:bg-paper"
         >
           ✕
         </button>
       </div>
-      <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
+      <dl className="mt-5 grid grid-cols-3 gap-2 border-y border-line py-4 text-sm">
         {(
           [
             ["학생", school.students, "명"],
@@ -77,7 +77,7 @@ export function SchoolDetail({
         ).map(([label, value, unit]) => (
           <div key={label}>
             <dt className="text-xs text-ink-muted">{label}</dt>
-            <dd className="mt-1 font-semibold tabular-nums">
+            <dd className="mt-1.5 text-lg font-semibold tabular-nums">
               {number(value)}
               {value !== null && unit}
             </dd>
@@ -107,7 +107,7 @@ export function SchoolDetail({
       )}
       <button
         type="button"
-        className="mt-3 min-h-10 text-xs font-semibold text-accent-text underline underline-offset-4"
+        className="mt-4 min-h-11 w-full rounded-lg border border-line bg-paper px-3 text-[13px] font-semibold text-accent-text hover:bg-accent-soft"
         onClick={() => onStatistics(school.regionCode as RegionCode)}
       >
         해당 시군 통계 보기
@@ -139,11 +139,12 @@ export default function SchoolExplorer({
     (s) => s.lat !== null && s.lng !== null,
   ).length;
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {metric && (
-        <div className="rounded-lg bg-paper p-3 text-xs">
-          <p className="font-semibold">{metric.title}</p>
-          <p className="mt-1 text-ink-muted">
+        <div className="border-b border-line pb-4 text-[13px]">
+          <h2 className="text-xl font-semibold tracking-tight">학교 탐색</h2>
+          <p className="mt-3 font-medium">{metric.title}</p>
+          <p className="mt-1.5 leading-relaxed text-ink-muted">
             {metric.kind === "region"
               ? "시군 전체 집계 · 학교 검색은 아래 목록에 적용됩니다."
               : "지도와 같은 학교별 지표를 표시합니다."}
@@ -163,8 +164,8 @@ export default function SchoolExplorer({
       >
         지도로 건너뛰기
       </button>
-      <div className="space-y-3">
-        <label className="block text-xs font-medium">
+      <div className="space-y-4">
+        <label className="block text-[13px] font-medium">
           학교명 검색
           <input
             type="search"
@@ -173,17 +174,17 @@ export default function SchoolExplorer({
               onFilters({ ...filters, name: event.target.value })
             }
             placeholder="학교 이름을 입력하세요"
-            className="mt-1.5 h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm outline-none focus:border-accent"
+            className="mt-2 h-11 w-full rounded-lg border border-line bg-paper px-3 text-sm outline-none focus:border-accent"
           />
         </label>
-        <label className="block text-xs font-medium">
+        <label className="block text-[13px] font-medium">
           시군
           <select
             value={filters.regionCode ?? ""}
             onChange={(event) =>
               onFilters({ ...filters, regionCode: event.target.value || null })
             }
-            className="mt-1.5 h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm"
+            className="mt-2 h-11 w-full rounded-lg border border-line bg-paper px-3 text-sm"
           >
             <option value="">{ACTIVE_PROFILE.province.shortName} 전체</option>
             {REGION_CODES.map((code) => (
@@ -204,7 +205,7 @@ export default function SchoolExplorer({
               key={level}
               aria-pressed={filters.level === level}
               onClick={() => onFilters({ ...filters, level })}
-              className={`min-h-10 rounded-lg border px-3 text-xs ${filters.level === level ? "border-accent/40 bg-accent-soft font-semibold text-accent-text" : "border-line bg-surface text-ink-muted hover:bg-paper"}`}
+              className={`min-h-10 flex-1 rounded-md border px-2 text-[13px] ${filters.level === level ? "border-accent/30 bg-accent-soft font-semibold text-accent-text" : "border-line bg-paper text-ink-muted hover:bg-surface"}`}
             >
               {level === "all" ? "전체" : SCHOOL_LEVEL_LABELS[level]}
             </button>
@@ -218,7 +219,7 @@ export default function SchoolExplorer({
           onStatistics={onStatistics}
         />
       )}
-      <div className="flex items-center justify-between gap-2 border-t border-line pt-3 text-xs text-ink-muted">
+      <div className="flex items-start justify-between gap-2 border-t border-line pt-4 text-xs leading-relaxed text-ink-muted">
         <p aria-live="polite" data-testid="school-result-count">
           검색 결과 {schools.length}개 · 지도 표시 가능 {located}개
         </p>
@@ -227,7 +228,7 @@ export default function SchoolExplorer({
           onClick={() =>
             onFilters({ name: "", level: "all", regionCode: null })
           }
-          className="shrink-0 rounded px-1 py-2 underline"
+          className="shrink-0 rounded px-1 text-xs text-accent-text underline underline-offset-4"
         >
           초기화
         </button>
@@ -237,7 +238,7 @@ export default function SchoolExplorer({
           검색 조건에 맞는 학교가 없습니다.
         </p>
       ) : (
-        <ul className="space-y-1" aria-label="학교 목록">
+        <ul className="divide-y divide-line/70" aria-label="학교 목록">
           {schools.map((school) => (
             <li key={school.id}>
               <button
@@ -247,7 +248,7 @@ export default function SchoolExplorer({
                   school.id === selectedSchoolId ? "true" : undefined
                 }
                 onClick={() => onSelect(school.id)}
-                className={`w-full rounded-lg border p-3 text-left ${school.id === selectedSchoolId ? "border-accent/40 bg-accent-soft" : "border-transparent hover:border-line hover:bg-paper"}`}
+                className={`w-full rounded-lg border px-2.5 py-3.5 text-left transition-colors ${school.id === selectedSchoolId ? "border-accent/30 bg-accent-soft" : "border-transparent hover:bg-surface"}`}
               >
                 <span className="flex items-center gap-2">
                   <span
@@ -256,9 +257,9 @@ export default function SchoolExplorer({
                       backgroundColor: `rgb(${(metric ? metric.color(school).slice(0, 3) : SCHOOL_LEVEL_COLORS[school.level]).join(",")})`,
                     }}
                   />
-                  <span className="text-sm font-medium">{school.name}</span>
+                  <span className="text-sm font-semibold leading-relaxed">{school.name}</span>
                 </span>
-                <span className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1 pl-[18px] text-xs text-ink-muted">
+                <span className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1 pl-[18px] text-xs leading-relaxed text-ink-muted">
                   <span>
                     {regionName(school.regionCode as RegionCode)} ·{" "}
                     {SCHOOL_LEVEL_LABELS[school.level]}

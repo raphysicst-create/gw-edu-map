@@ -10,8 +10,8 @@ import type { IndicatorDef, Polarity } from "./indicators/types";
 export type RGB = [number, number, number];
 export type RGBA = [number, number, number, number];
 
-/** Slate for missing data, distinct from every metric ramp. */
-export const NULL_COLOR: RGB = [96, 116, 134];
+/** Warm gray for missing data, distinct from every metric ramp. */
+export const NULL_COLOR: RGB = [166, 169, 160];
 
 const RGB_FUNC_PATTERN = /^rgba?\((\d+),\s*(\d+),\s*(\d+)/;
 const HEX_PATTERN = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/;
@@ -34,16 +34,16 @@ export function parseColor(css: string): RGB {
 }
 
 /**
- * 야간 현황판용 5단계 팔레트. 값이 높을수록 밝아지며
+ * 종이색 지도용 5단계 팔레트. 값이 높을수록 진해지며
  * tests/unit/colors.test.ts 가 명도 순서를 검증한다.
  */
 const PALETTE_STOPS: Record<Polarity, readonly string[]> = {
-  higherWorse: ["#633744", "#8b4350", "#b9564d", "#e5754b", "#ffad66"],
-  higherBetter: ["#174b55", "#1e6c69", "#228f7b", "#2bb99b", "#72e5bd"],
-  neutral: ["#303a6c", "#46579a", "#5f74c4", "#8398e6", "#b0b9ff"],
+  higherWorse: ["#eed9ca", "#d9b499", "#c58d68", "#a66545", "#82462f"],
+  higherBetter: ["#d9e5da", "#b3cdb9", "#83ae94", "#528467", "#25634f"],
+  neutral: ["#e3ebe2", "#c1d4c0", "#94b799", "#638e71", "#356b52"],
 };
 
-/** 5-step palette for a polarity: the ramp's stops, darkest first. */
+/** 5-step palette for a polarity: the ramp's stops, lightest first. */
 export function paletteFor(polarity: Polarity): RGB[] {
   return PALETTE_STOPS[polarity].map(parseColor);
 }

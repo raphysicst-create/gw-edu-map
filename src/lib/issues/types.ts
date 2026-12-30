@@ -49,14 +49,22 @@ export interface IssueResource {
   address: string | null;
   phone: string | null;
   schoolId: string | null;
+  /** Officially listed school outside the statistical school population. */
+  schoolMissingReason?: string;
+  /** Conflicting official regions: these regional totals remain unknown. */
+  regionCandidates?: RegionCode[];
   detail: string | null;
   capacity?: number | null;
   enrolled?: number | null;
   lat?: number | null;
   lng?: number | null;
   referenceDate?: string | null;
+  locationSource?: IssueSource;
+  informationSource?: IssueSource;
+  contactSource?: IssueSource;
 }
 export interface EducationIssue {
+  policySource?: IssueSource;
   id: string;
   title: string;
   question: string;

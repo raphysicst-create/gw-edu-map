@@ -39,7 +39,7 @@ export const regionParser = parseAsStringLiteral(REGION_CODES);
 export const mapQueryParsers = {
   indicator: indicatorParser,
   region: regionParser,
-  view: parseAsStringLiteral(MAP_VIEWS).withDefault("schools"),
+  view: parseAsStringLiteral(MAP_VIEWS).withDefault("statistics"),
   issue: parseAsStringLiteral(ISSUE_IDS),
   issueMetric: parseAsStringLiteral(ISSUE_METRICS),
   compareRegion: regionParser,
@@ -57,7 +57,8 @@ export interface MapQuery {
   setZeroEntrants: (enabled: boolean) => void;
   issueId: string | null;
   issueMetric: string | null;
-  setView: (view: MapPanelView) => void;
+  /** Main navigation exits issue analysis; an issue's own detail links can keep that context. */
+  setView: (view: MapPanelView, options?: { preserveIssue?: boolean }) => void;
   setIssue: (id: string | null, metric?: string) => void;
   setIssueMetric: (metric: string) => void;
   indicatorId: string;
@@ -99,8 +100,15 @@ export function useMapQuery(): MapQuery {
     setZeroEntrants(enabled) { void setQuery({ zeroEntrants: enabled ? "on" : "off" }); },
     issueId: definition?.id ?? null,
     issueMetric: definition ? resolveIssueMetric(definition, issueMetric) : null,
-    setView(next) {
-      void setQuery({ view: next }, { history: "push" });
+    setView(next, options) {
+      // A main-menu transition selects ordinary school/region statistics.
+      // Clear the issue in the same URL update so a stale unavailable issue
+      // cannot keep its notice or map model active after leaving that view.
+      const exitIssue = next !== "issues" && !options?.preserveIssue;
+      void setQuery({
+        view: next,
+        ...(exitIssue ? { issue: null, issueMetric: null, compareRegion: null, issueLevel: null, zeroEntrants: null } : {}),
+      }, { history: "push" });
     },
     setIssue(id, metric) {
       const next = issueById(id);
@@ -112,7 +120,15 @@ export function useMapQuery(): MapQuery {
     indicatorId: indicator,
     regionCode: region,
     setIndicator(id) {
-      void setQuery({ indicator: id, issue: null, issueMetric: null, compareRegion: null });
+      void setQuery({
+        indicator: id,
+        view: view === "issues" ? "statistics" : view,
+        issue: null,
+        issueMetric: null,
+        compareRegion: null,
+        issueLevel: null,
+        zeroEntrants: null,
+      });
     },
     setRegion(code) {
       // History semantics (fix round 1, review finding #2): only a

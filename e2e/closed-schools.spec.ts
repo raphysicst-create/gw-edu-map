@@ -12,7 +12,7 @@ test("폐교 지표: /?indicator=closed_schools 진입 → 범례 라벨 → 시
   // unavailable Gangwon closed-school records.
   await page.goto("/?indicator=closed_schools&region=51130");
   await openPanel(page);
-    await page.getByRole("tab", { name: "시군 통계" }).click();
+    await page.getByRole("button", { name: "시군 통계", exact: true }).click();
   await expect(page.locator("canvas")).toBeVisible({ timeout: 15000 });
   await expect(page.locator('[data-map-ready="true"]')).toBeAttached({ timeout: 20000 });
 
@@ -29,6 +29,7 @@ test("폐교 지표: /?indicator=closed_schools 진입 → 범례 라벨 → 시
   // Legend's own plain "기준일 {date}" span — exact match, since the
   // Footer's 폐교재산 source line also contains "기준일 2026-07-16" as a
   // substring (with "(게시 2026-07-20)" appended).
+  await page.getByRole("button", { name: "범례 펼치기" }).click();
   await expect(page.getByTestId("metric-legend").getByText("기준 2026-07-16", { exact: true })).toBeVisible();
 
   await expect(page.getByRole("heading", { name: "원주시", exact: true })).toBeVisible();

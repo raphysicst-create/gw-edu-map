@@ -82,6 +82,12 @@ describe("fitViewToPoints", () => {
 });
 
 describe("fitOverview", () => {
+  it.each([{ width: 310, height: 240 }, { width: 366, height: 266 }])("fits a compact map without the controller zoom floor clipping the province ($width px)", (size) => {
+    const viewState = fitOverview(GANGWON_BBOX, [], size, "road");
+    expect(viewState.minZoom).toBeLessThanOrEqual(viewState.zoom);
+    expectAllContained(bboxCorners(GANGWON_BBOX), viewState, size, 27.99);
+  });
+
   it("returns a finite zoom within [minZoom, maxZoom]", () => {
     const viewState = fitOverview(GANGWON_BBOX, [], SIZE);
     expect(Number.isFinite(viewState.zoom)).toBe(true);

@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import * as XLSX from "xlsx";
-import { parseMoeSchoolWorkbook } from "../../scripts/pipeline/gangwon/moe";
+import { parseMoeSchoolWorkbook, parseSchoolWorkbook } from "../../scripts/pipeline/gangwon/moe";
 import { aggregateGangwonSchoolIndicators } from "../../scripts/pipeline/gangwon/aggregate";
 import { REGION_NAMES } from "../../scripts/pipeline/gangwon/parse";
 
@@ -40,6 +40,12 @@ function syntheticWorkbook(mutate?: (rows: Record<string, string>[]) => void): U
 }
 
 describe("MOE 학교별 통계 어댑터: CI 합성 입력", () => {
+  it("KESS 출처와 관측 기준일을 구별하고 예상과 다른 연도는 거부한다", () => {
+    const result = parseSchoolWorkbook(syntheticWorkbook(), "kess-school-level-2022", "2022-04-01");
+    expect(result.audit.sourceId).toBe("kess-school-level-2022");
+    expect(result.rows.every(row => row.sourceId === "kess-school-level-2022" && row.recordId.startsWith("kess-school-level-2022:"))).toBe(true);
+    expect(() => parseSchoolWorkbook(syntheticWorkbook(), "kess-school-level-2026", "2026-04-01")).toThrow("예상과 다른 조사 기준일");
+  });
   it("18개 시군, 공식 식별자, 본분교와 폐교 상태를 원문 열대로 보존한다", () => {
     const parsed = parseMoeSchoolWorkbook(syntheticWorkbook());
     expect(parsed.referenceDate).toBe("2022-04-01");

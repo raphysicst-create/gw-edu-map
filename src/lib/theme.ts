@@ -4,31 +4,30 @@
  * import 하지 않고 스펙의 RGB 리터럴을 쓴다(레이어 테스트가 리터럴을 고정).
  */
 export const THEME = {
-  paper: "#081421",
-  surface: "#122438",
-  ink: "#ebf5fc",
-  inkMuted: "#afc2d0",
-  line: "#36526a",
-  accent: "#43cfe0",
-  accentSoft: "#173d4b",
-  positive: "#37bd9f",
-  // Lighter variants for small text on the night surfaces; the warning tone
-  // stays separate from the cyan selection accent.
-  accentText: "#83e6ef",
-  positiveText: "#82e2c7",
-  warning: "#f28c62",
-  warningSoft: "#452d2b",
-  warningText: "#ffb190",
+  paper: "#faf9f5",
+  surface: "#eff1e9",
+  ink: "#25372e",
+  inkMuted: "#626c64",
+  line: "#d8ddd4",
+  accent: "#25634f",
+  accentSoft: "#e4eee3",
+  positive: "#357255",
+  // Text variants remain readable on the paper, sage and selected surfaces.
+  accentText: "#20553f",
+  positiveText: "#2d6047",
+  warning: "#a86139",
+  warningSoft: "#f5e9dc",
+  warningText: "#874522",
 } as const;
 
 export type ThemeToken = keyof typeof THEME;
 
-/** Surfaces shared with the control-room CSS; data colors retain their meaning. */
+/** Surfaces shared with the atlas CSS; data colors retain their meaning. */
 export const HUD_THEME = {
-  panelFill: "rgba(8, 23, 35, .96)",
-  panelRaised: "#102b3b",
+  panelFill: "#fdfcf8",
+  panelRaised: "#eff1e9",
   border: THEME.line,
-  radius: 3,
+  radius: 10,
   transitionMs: 180,
 } as const;
 

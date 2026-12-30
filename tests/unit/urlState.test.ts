@@ -14,6 +14,16 @@ import { PROVINCE_CODE, REGION_CODES } from "@/lib/geo/regions";
 // tests/components/IndicatorMenu.test.tsx.
 const loadMapQuery = createLoader(mapQueryParsers);
 
+describe("view URL param", () => {
+  it.each(["", "?view=unknown"])("opens regional statistics for a missing or invalid view: %s", (searchParams) => {
+    expect(loadMapQuery(searchParams).view).toBe("statistics");
+  });
+
+  it.each(["schools", "issues", "statistics"])("preserves an explicit %s view", (view) => {
+    expect(loadMapQuery(`?view=${view}`).view).toBe(view);
+  });
+});
+
 describe("indicator URL param", () => {
   it("parses every registered indicator id", () => {
     for (const id of INDICATOR_IDS) {

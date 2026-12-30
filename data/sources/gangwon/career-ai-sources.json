@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "profileId": "gangwon",
+  "sources": [
+    {
+      "sourceId": "moe-career-centers-20260927",
+      "profileId": "gangwon",
+      "providerName": "교육부",
+      "providerType": "national-agency",
+      "title": "꿈길 강원 진로체험지원센터 등재 명단",
+      "landingUrl": "https://www.ggoomgil.go.kr/front/center/centerInfoList.do",
+      "downloadUrl": "https://www.ggoomgil.go.kr/front/opr/oprInstIntroList.do",
+      "officialEvidenceUrl": "https://www.ggoomgil.go.kr/front/center/centerInfoList.do",
+      "referenceDate": "2026-09-27",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-27T00:17:43.408Z",
+      "scope": "꿈길 강원 진로체험지원센터 등재 18건(2026-09-27 확인). 센터명·소속 교육지원청의 지원 지역별 집계이며 물리적 시설 수나 상담 신청 가능 여부가 아님. 위탁 운영기관 주소가 타 시군일 수 있음. 등록 좌표와 주소의 일치가 확인되지 않아 위치 점은 제공하지 않음.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "센터명",
+        "소속 교육지원청",
+        "지원 지역",
+        "등록 운영기관 주소",
+        "기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "a5078a749e275d99e60845cbdb13214932b8a46ab9b0ab5fda4c28566359e309",
+      "localPath": "data/raw/gangwon/career-ai/career-centers.json",
+      "parserVersion": "gangwon-career-ai-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "교육부 꿈길 공식 ggoomgil.go.kr 사이트의 센터 소개 화면과 지역 선택 조회 응답 확인. 교육부 운영 서비스 표시 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "공식 원문의 기관명·학교명·지역·운영유형·기관 주소와 연락처 사실값만 추출. 원문 및 이메일 미재배포. 변경된 원문은 재검토 필요."
+      },
+      "limitations": [
+        "referenceDate는 조회 확인일이며 명단의 운영 기준일은 미표기",
+        "물리적 위치가 아니라 지원 지역별 등재 건수",
+        "등록 좌표와 운영기관 주소 불일치로 점 미제공",
+        "전화 연결 확인은 하지 않음"
+      ],
+      "downloadMethod": "POST",
+      "downloadBody": {
+        "parent_area_seq": "11",
+        "area_seq": "",
+        "inst_nm": ""
+      },
+      "requestHeaders": {
+        "Referer": "https://www.ggoomgil.go.kr/front/center/centerInfoList.do"
+      }
+    },
+    {
+      "sourceId": "gwe-ai-schools-20260309",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "2026년 AI 중점학교 선정교 현황",
+      "landingUrl": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307211199274&bbsSn=50012",
+      "downloadUrl": "https://www.gwe.go.kr/cmm/fileDown.do?encKey=MTE3NDIw&type=bbs",
+      "officialEvidenceUrl": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307211199274&bbsSn=50012",
+      "referenceDate": "2026-03-09",
+      "publishedAt": "2026-03-09",
+      "retrievedAt": "2026-09-27T00:17:43.408Z",
+      "scope": "강원교육청 2026-03-09 게시 선정 명단 27개교(초 15·중 5·고 7, 운영유형 1: 3·2: 13·3: 11). 선정연도 2026이며 유형별 운영기간은 해당 명단에 미표기. 학교 통계와 일치한 25개교만 학교 점 제공. 강원온라인학교는 원주시 집계·목록에 포함. 무릉초는 선정표의 동해와 학교 통계의 영월이 달라 지역 미확인 1건으로 보존하고 동해·영월 집계는 결측 처리. 지정 수는 교육 성과나 접근성을 뜻하지 않음.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [
+        "초등학교",
+        "중학교",
+        "고등학교"
+      ],
+      "fields": [
+        "학교급",
+        "교육지원청 지역",
+        "학교명",
+        "운영유형"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "c8431ad4a5d41cb36da6340ce8f4b9817fc35a64d5c61f16dc9074e5b0cd0e39",
+      "localPath": "data/raw/gangwon/career-ai/gwe-ai-selected.xlsx",
+      "parserVersion": "gangwon-career-ai-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "강원교육청 gwe.go.kr 게시물 50012의 첨부 엑셀. 원문 27개교·유형별 합계 확인."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-27",
+        "evidence": "공식 원문의 기관명·학교명·지역·운영유형·기관 주소와 연락처 사실값만 추출. 원문 및 이메일 미재배포. 변경된 원문은 재검토 필요."
+      },
+      "limitations": [
+        "선정 명단 기준이며 실제 운영·성과를 확인한 자료가 아님",
+        "운영기간·유형 명칭은 명단에 없으므로 추정하지 않음",
+        "강원온라인학교는 학교 통계 모집단에 없어 집계와 목록만 제공",
+        "무릉초 지역 불일치: 원문 동해·KESS 영월. 동해·영월 집계 결측, 학교 점 미제공",
+        "속초양양의 회룡초등학교는 동일 학교명·학교급의 KESS 행으로 양양군 연결"
+      ],
+      "requiresSession": true,
+      "requestHeaders": {
+        "Referer": "https://www.gwe.go.kr/main/bbs/view.do?key=m2307211199274&bbsSn=50012"
+      }
+    }
+  ]
+}

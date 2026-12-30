@@ -3,7 +3,21 @@ import { SolidPolygonLayer } from "@deck.gl/layers";
 import type { BitmapLayer } from "@deck.gl/layers";
 
 import { CONTROLLER } from "@/components/map/camera";
-import { BASEMAP_COVERAGE, makeBasemapLayer, makeBasemapWashLayer, vworldTileUrl } from "@/components/map/layers/basemapLayer";
+import { BASEMAP_COVERAGE, makeBasemapLayer, makeBasemapWashLayer, makeOpenStreetMapLayer, vworldTileUrl } from "@/components/map/layers/basemapLayer";
+
+describe("keyless street map", () => {
+  it("loads OSM XYZ tiles without credentials and reports failures and recovery", () => {
+    const status = vi.fn();
+    const layer = makeOpenStreetMapLayer(status);
+    expect(layer.props.data).toBe("https://tile.openstreetmap.org/{z}/{x}/{y}.png");
+    expect(layer.props.maxRequests).toBe(4);
+    expect(layer.props.pickable).toBe(false);
+    layer.props.onTileError(new Error("offline"));
+    expect(status).toHaveBeenLastCalledWith("error");
+    layer.props.onTileLoad({} as never);
+    expect(status).toHaveBeenLastCalledWith("ready");
+  });
+});
 
 describe("vworldTileUrl", () => {
   it("builds the VWorld WMTS midnight URL template, row=y col=x", () => {
@@ -153,12 +167,12 @@ describe("makeBasemapWashLayer", () => {
     expect(layer.props.shadowEnabled).toBe(false);
     expect(layer.props.extruded).toBe(false);
     expect(layer.props.parameters).toMatchObject({ depthWriteEnabled: false });
-    expect(layer.props.getFillColor).toEqual([8, 20, 33, 158]);
+    expect(layer.props.getFillColor).toEqual([239, 241, 233, 158]);
   });
 
   it("uses a lighter wash for the base map", () => {
-    expect(makeBasemapWashLayer("base").props.getFillColor).toEqual([8, 20, 33, 182]);
-    expect(makeBasemapWashLayer("night").props.getFillColor).toEqual([8, 20, 33, 210]);
+    expect(makeBasemapWashLayer("base").props.getFillColor).toEqual([239, 241, 233, 182]);
+    expect(makeBasemapWashLayer("night").props.getFillColor).toEqual([239, 241, 233, 210]);
   });
 
   // Task 3 fix round 1 (review ruling) — the wash is ONE fixed oversized

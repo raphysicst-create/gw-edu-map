@@ -48,14 +48,14 @@ describe("makeTooltip", () => {
     expect(result?.html).toContain("a &amp; b");
   });
 
-  it("uses the control-room tooltip card style", () => {
+  it("uses the paper atlas tooltip card style", () => {
     const getTooltip = makeTooltip(() => ["전주시", "값"]);
     const result = getTooltip(infoFor("52110"));
     expect(result?.style).toMatchObject({
       background: THEME.surface,
       color: THEME.ink,
       border: `1px solid ${THEME.line}`,
-      borderRadius: "3px",
+      borderRadius: "10px",
       padding: "8px 10px",
       fontSize: "13px",
     });

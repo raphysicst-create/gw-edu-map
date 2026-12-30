@@ -45,6 +45,10 @@ function studentsTotalFile(): IndicatorFile {
       { regionCode: OTHER_REGION, value: 50000 },
       { regionCode: "51150", value: 30000 },
       { regionCode: PROVINCE, value: 150851 },
+      { regionCode: REGION, level: "elem", value: 35000 },
+      { regionCode: REGION, level: "mid", value: 18000 },
+      { regionCode: REGION, level: "high", value: 17000 },
+      { regionCode: REGION, level: "special", value: 851 },
     ],
   };
 }
@@ -196,7 +200,7 @@ describe("RegionPanel", () => {
     renderSelected(`?region=${REGION}&indicator=students_total`);
     expect(screen.getByTestId("region-panel-current-label")).toHaveTextContent("학생수");
     expect(screen.getByTestId("region-panel-current-value")).toHaveTextContent("70,851");
-    expect(screen.getByText("명")).toBeInTheDocument();
+    expect(screen.getByTestId("region-panel-current-value").parentElement).toHaveTextContent("70,851명");
   });
 
   it("shows the rank out of 18 시군, derived from REGION_CODES.length", () => {
@@ -226,6 +230,44 @@ describe("RegionPanel", () => {
     renderSelected(`?region=${REGION}&indicator=students_total`);
     const def = INDICATORS.find((d) => d.id === "students_total")!;
     expect(screen.getByTestId("region-panel-description")).toHaveTextContent(def.description);
+  });
+
+  it("shows regional school and teacher totals beside the primary statistic", () => {
+    renderSelected(`?region=${REGION}`);
+    expect(screen.getByTestId("region-summary-schools_total")).toHaveTextContent("100교");
+    expect(screen.getByTestId("region-summary-teachers_total")).toHaveTextContent("100명");
+  });
+
+  it("uses published school-level student counts for the four comparison bars", () => {
+    renderSelected(`?region=${REGION}`);
+    expect(screen.getByTestId("region-level-elem")).toHaveTextContent("35,000");
+    expect(screen.getByTestId("region-level-mid")).toHaveTextContent("18,000");
+    expect(screen.getByTestId("region-level-high")).toHaveTextContent("17,000");
+    expect(screen.getByTestId("region-level-special")).toHaveTextContent("851");
+    expect(screen.getByTestId("region-level-elem").querySelector("[style]")).toHaveStyle({ width: "100%" });
+    // The fixture's individual school list is deliberately incomplete: the
+    // chart must use the published indicator breakdown, not sum that list.
+    expect(screen.getByTestId("region-level-elem")).not.toHaveTextContent("55");
+  });
+
+  it("does not invent school-level values for a region with no published breakdown", () => {
+    renderSelected(`?region=${OTHER_REGION}`);
+    for (const level of ["elem", "mid", "high", "special"]) {
+      expect(screen.getByTestId(`region-level-${level}`)).toHaveTextContent("자료 없음");
+      expect(screen.getByTestId(`region-level-${level}`).querySelector("[style]")).toBeNull();
+    }
+  });
+
+  it("keeps explanations and other indicators collapsed but accessible on request", async () => {
+    const user = userEvent.setup();
+    renderSelected(`?region=${REGION}`);
+    expect(screen.getByTestId("region-indicator-notes")).not.toHaveAttribute("open");
+    expect(screen.getByTestId("region-other-indicators")).not.toHaveAttribute("open");
+    await user.click(screen.getByText("지표 설명 및 유의사항"));
+    expect(screen.getByTestId("region-indicator-notes")).toHaveAttribute("open");
+    await user.click(screen.getByText("다른 지표 비교"));
+    expect(screen.getByTestId("region-other-indicators")).toHaveAttribute("open");
+    expect(screen.getByTestId("other-indicator-schools_total")).toBeVisible();
   });
 
   it("omits the caveat line for an indicator with none (students_total)", () => {
@@ -281,6 +323,8 @@ describe("RegionPanel", () => {
     const onUrlUpdate = vi.fn();
     renderSelected(`?region=${REGION}&indicator=students_total`, { onUrlUpdate, hasMemory: true });
 
+    await user.click(screen.getByText("다른 지표 비교"));
+
     const row = screen.getByTestId("other-indicator-schools_total").closest("tr");
     if (!row) throw new Error("other-indicator-schools_total row not found");
     const valueCell = within(row).getAllByRole("cell")[1]; // [label (button), value, rank]
@@ -298,6 +342,7 @@ describe("RegionPanel", () => {
     const onUrlUpdate = vi.fn();
     renderSelected(`?region=${REGION}&indicator=students_total`, { onUrlUpdate, hasMemory: true });
 
+    await user.click(screen.getByText("다른 지표 비교"));
     await user.click(screen.getByTestId("other-indicator-schools_total"));
 
     const indicatorCalls = onUrlUpdate.mock.calls.filter(

@@ -31,8 +31,8 @@ test.describe("접근성", () => {
 
     await expect(page.getByRole("banner")).toBeVisible();
     await expect(page.getByRole("main")).toBeVisible();
-    await expect(page.getByRole("complementary")).toBeVisible();
-    await page.getByRole("tab", { name: "시군 통계" }).click();
+    await expect(page.getByRole("complementary", { name: "학교 탐색 및 시군 통계" })).toBeVisible();
+    await page.getByRole("button", { name: "시군 통계", exact: true }).click();
     await expect(page.getByRole("contentinfo")).toBeVisible();
   });
 
@@ -49,7 +49,7 @@ test.describe("접근성", () => {
     // 1) 지표 메뉴 ("전체 지표") 버튼 — a fresh page load starts with nothing
     // focused (document.activeElement === body), so tabbing from here
     // exercises the REAL top-of-page order, not a shortcut.
-    const menuButton = page.getByRole("button", { name: /^전체 지표/ });
+    const menuButton = page.getByRole("button", { name: /^그 외 전체 지표/ });
     expect(await tabUntilFocused(page, menuButton, 10)).toBe(true);
 
     // 2) 라디오: opening the popover (Enter activates the focused native
@@ -66,12 +66,14 @@ test.describe("접근성", () => {
     await expect(page.getByRole("dialog", { name: "전체 지표 선택" })).not.toBeVisible();
 
     await openPanel(page);
-    await page.getByRole("tab", { name: "학교 탐색" }).focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("tab", { name: "교육문제" })).toHaveAttribute("aria-selected", "true");
-    await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("tab", { name: "시군 통계" })).toHaveAttribute("aria-selected", "true");
-    const firstRegionButton = page.getByRole("complementary").getByRole("button", { name: /춘천시/ });
+    await page.getByRole("button", { name: "학교 탐색" }).focus();
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "교육문제" })).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("button", { name: "시군 통계", exact: true })).toHaveAttribute("aria-pressed", "true");
+    const firstRegionButton = page.getByRole("complementary", { name: "학교 탐색 및 시군 통계" }).getByRole("button", { name: /춘천시/ });
     expect(await tabUntilFocused(page, firstRegionButton, 20)).toBe(true);
     await page.keyboard.press("Enter");
     await expect(page.getByRole("heading", { name: "춘천시", exact: true })).toBeVisible();
@@ -109,7 +111,7 @@ test.describe("접근성", () => {
     const announcement = page.getByTestId("indicator-announcement");
     await expect(announcement).toHaveText("지표 변경: 학생수"); // DEFAULT_INDICATOR_ID
 
-    await page.getByRole("button", { name: /^전체 지표/ }).click();
+    await page.getByRole("button", { name: /^그 외 전체 지표/ }).click();
     await page.getByRole("radio", { name: "학급당 학생수" }).click();
 
     await expect(announcement).toHaveText("지표 변경: 학급당 학생수");

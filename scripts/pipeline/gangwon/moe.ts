@@ -58,7 +58,7 @@ function sourceReferenceDate(rows: unknown[][]): string {
 }
 
 export type MoeSchoolAudit = {
-  sourceId: typeof MOE_SCHOOL_SOURCE_ID;
+  sourceId: string;
   sourceSheet: typeof MOE_SCHOOL_SHEET;
   rawGangwonRows: number;
   targetRows: number;
@@ -66,6 +66,7 @@ export type MoeSchoolAudit = {
   nativeMainSchoolCountByLevel: Record<Level, number>;
   parsedMainSchoolCountByLevel: Record<Level, number>;
   nullNumericFields: Record<string, number>;
+  officialSummaryCheck?: { checkedRegionLevels: number; schools: number; students: number; classes: number; teachers: number };
 };
 
 export type MoeSchoolParseResult = {
@@ -78,18 +79,28 @@ export type MoeSchoolParseResult = {
 
 /** Strict, source-local adapter; publication eligibility remains a separate review. */
 export function parseMoeSchoolWorkbook(bytes: Uint8Array): MoeSchoolParseResult {
-  const workbook = XLSX.read(bytes, { type: "buffer", sheets: [MOE_SCHOOL_SHEET] });
+  return parseSchoolWorkbook(bytes, MOE_SCHOOL_SOURCE_ID, "2022-04-01");
+}
+
+/** Same official school-level schema, with explicit source and observation date. */
+export function parseSchoolWorkbook(bytes: Uint8Array, sourceId: string, expectedDate: string): MoeSchoolParseResult {
+  const workbook = XLSX.read(bytes, { type: "buffer", sheets: [MOE_SCHOOL_SHEET, ...(sourceId === "kess-school-level-2026" ? ["요약정보"] : [])], dense: true });
   const sheet = workbook.Sheets[MOE_SCHOOL_SHEET];
   if (!sheet) throw new Error(`${MOE_SCHOOL_SOURCE_ID}: ${MOE_SCHOOL_SHEET} 시트 없음`);
   const allRows = XLSX.utils.sheet_to_json<unknown[]>(sheet, { header: 1, defval: "", raw: true });
   const referenceDate = sourceReferenceDate(allRows);
-  if (referenceDate !== "2022-04-01") throw new Error(`${MOE_SCHOOL_SOURCE_ID}: 예상과 다른 조사 기준일 ${referenceDate}`);
+  if (referenceDate !== expectedDate) throw new Error(`${sourceId}: 예상과 다른 조사 기준일 ${referenceDate}`);
   const headerIndex = allRows.findIndex((row) => norm(row[1]) === "시도" && norm(row[4]) === "학교급" && norm(row[8]) === "학교명");
   if (headerIndex < 0) throw new Error(`${MOE_SCHOOL_SOURCE_ID}: 학교별 헤더 없음`);
   const headers = allRows[headerIndex].map(norm);
   const col = {} as Record<keyof typeof REQUIRED_COLUMNS, number>;
   for (const [key, label] of Object.entries(REQUIRED_COLUMNS)) {
-    const index = headers.indexOf(norm(label));
+    let index = headers.indexOf(norm(label));
+    if (key === "kedi" && sourceId.startsWith("kess-school-level-")) {
+      if (index < 0) index = headers.indexOf("학교코드(KEDI)");
+      if (index < 0 && Number(expectedDate.slice(0, 4)) <= 2023) { col.kedi = -1; continue; }
+    }
+    if (key === "neis" && sourceId.startsWith("kess-school-level-")) { col.neis = index; continue; }
     if (index < 0) throw new Error(`${MOE_SCHOOL_SOURCE_ID}: 원문 열 ${label} 없음`);
     col[key as keyof typeof REQUIRED_COLUMNS] = index;
   }
@@ -104,7 +115,7 @@ export function parseMoeSchoolWorkbook(bytes: Uint8Array): MoeSchoolParseResult 
 
   for (let index = headerIndex + 1; index < allRows.length; index++) {
     const raw = allRows[index];
-    if (clean(raw[col.sido]) !== "강원") continue;
+    if (!["강원", "강원도", "강원특별자치도"].includes(clean(raw[col.sido]))) continue;
     rawGangwonRows++;
     const sourceRow = index + 1;
     const levelLabel = clean(raw[col.level]);
@@ -116,7 +127,7 @@ export function parseMoeSchoolWorkbook(bytes: Uint8Array): MoeSchoolParseResult 
     }
     const regionName = clean(raw[col.region]);
     if (!REGION_NAMES.includes(regionName)) throw new Error(`${MOE_SCHOOL_SOURCE_ID} ${sourceRow}행: 알 수 없는 강원 시군 ${regionName}`);
-    if (clean(raw[col.sourceDate]) !== "20220401") throw new Error(`${MOE_SCHOOL_SOURCE_ID} ${sourceRow}행: 기준일 불일치`);
+    if (clean(raw[col.sourceDate]) !== expectedDate.replaceAll("-", "")) throw new Error(`${sourceId} ${sourceRow}행: 기준일 불일치`);
     const name = clean(raw[col.name]);
     const address = clean(raw[col.address]);
     if (!name || !address) throw new Error(`${MOE_SCHOOL_SOURCE_ID} ${sourceRow}행: 학교명·주소 누락`);
@@ -135,7 +146,7 @@ export function parseMoeSchoolWorkbook(bytes: Uint8Array): MoeSchoolParseResult 
       throw new Error(`${MOE_SCHOOL_SOURCE_ID} ${sourceRow}행: 원문 학교수와 본분교·상태 불일치`);
     nativeMainSchoolCountByLevel[level] += nativeCount;
     if (isMain) parsedMainSchoolCountByLevel[level]++;
-    const recordId = `${MOE_SCHOOL_SOURCE_ID}:${MOE_SCHOOL_SHEET}!A${sourceRow}`;
+    const recordId = `${sourceId}:${MOE_SCHOOL_SHEET}!A${sourceRow}`;
     if (branchRaw === "본교") mainSchoolRecordIds.add(recordId);
 
     const counts: SchoolDetailRecord["counts"] = {};
@@ -166,7 +177,7 @@ export function parseMoeSchoolWorkbook(bytes: Uint8Array): MoeSchoolParseResult 
     if (clean(raw[col.kedi])) sourceSchoolIds.kedi = clean(raw[col.kedi]);
     if (clean(raw[col.neis])) sourceSchoolIds.neis = clean(raw[col.neis]);
     rows.push({
-      recordId, sourceId: MOE_SCHOOL_SOURCE_ID, sourceSheet: MOE_SCHOOL_SHEET, sourceRow,
+      recordId, sourceId, sourceSheet: MOE_SCHOOL_SHEET, sourceRow,
       sourceSchoolIds, name, regionName, level,
       category: level === "high" ? clean(raw[col.category]) : levelLabel,
       address, website: clean(raw[col.website]) || null,
@@ -184,10 +195,32 @@ export function parseMoeSchoolWorkbook(bytes: Uint8Array): MoeSchoolParseResult 
       regionName, level, complete: true,
       expectedRecordCount: rows.filter((row) => row.regionName === regionName && row.level === level).length,
     })));
+  let officialSummaryCheck: MoeSchoolAudit["officialSummaryCheck"];
+  if (sourceId === "kess-school-level-2026") {
+    const summary = XLSX.utils.sheet_to_json<unknown[]>(workbook.Sheets["요약정보"], { header: 1, defval: "" });
+    const start = summary.findIndex(r => clean(r[0]) === "강원");
+    if (start < 0) throw new Error("KESS 공식 요약정보의 강원 합계 누락");
+    let region = "";
+    const checked = new Set<string>();
+    officialSummaryCheck = { checkedRegionLevels: 0, schools: 0, students: 0, classes: 0, teachers: 0 };
+    for (const raw of summary.slice(start + 1)) {
+      const label = clean(raw[0]);
+      if (REGION_NAMES.includes(label)) { region = label; continue; }
+      const level = LEVEL_BY_LABEL[label];
+      if (!level) { if (OTHER_LEVELS.has(label)) continue; break; }
+      const selected = rows.filter(r => r.status === "active" && r.regionName === region && r.level === level);
+      const values = [selected.filter(r => !r.branch).length, ...["classes", "students", "teachers"].map(field => selected.reduce((sum, r) => sum + (r.counts[field].value ?? NaN), 0))];
+      if (values.some((value, i) => value !== raw[i + 1])) throw new Error(`KESS 요약정보와 원자료 집계 불일치: ${region}/${level}`);
+      checked.add(`${region}/${level}`);
+      officialSummaryCheck.schools += values[0]; officialSummaryCheck.classes += values[1]; officialSummaryCheck.students += values[2]; officialSummaryCheck.teachers += values[3];
+    }
+    for (const row of rows.filter(r => r.status === "active")) if (!checked.has(`${row.regionName}/${row.level}`)) throw new Error("KESS 요약정보 대조 범위 누락");
+    officialSummaryCheck.checkedRegionLevels = checked.size;
+  }
   return {
     referenceDate, rows, coverage, mainSchoolRecordIds,
-    audit: { sourceId: MOE_SCHOOL_SOURCE_ID, sourceSheet: MOE_SCHOOL_SHEET,
+    audit: { sourceId, sourceSheet: MOE_SCHOOL_SHEET,
       rawGangwonRows, targetRows: rows.length, omittedByLevel,
-      nativeMainSchoolCountByLevel, parsedMainSchoolCountByLevel, nullNumericFields },
+      nativeMainSchoolCountByLevel, parsedMainSchoolCountByLevel, nullNumericFields, ...(officialSummaryCheck ? { officialSummaryCheck } : {}) },
   };
 }

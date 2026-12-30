@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "profileId": "gangwon",
+  "sources": [
+    {
+      "sourceId": "gwe-library-locations-20260518",
+      "profileId": "gangwon",
+      "providerName": "강원특별자치도교육청",
+      "providerType": "education-office",
+      "title": "전국도서관표준데이터 중 강원교육청 22개관 위치",
+      "landingUrl": "https://www.data.go.kr/data/15013109/standard.do",
+      "downloadUrl": "https://www.data.go.kr/download/standard.json?publicDataPk=15013109&svcTableNm=tn_pubr_public_lbrry_svc&totalCount=3601&perPage=10000&page=1&colNmList=LBRRY_NM&colNmList=CTPRVN_NM&colNmList=SIGNGU_NM&colNmList=LBRRY_SE&colNmList=CLOSE_DAY&colNmList=WEEKDAY_OPER_OPEN_HHMM&colNmList=WEEKDAY_OPER_COLSE_HHMM&colNmList=SAT_OPER_OPER_OPEN_HHMM&colNmList=SAT_OPER_CLOSE_HHMM&colNmList=HOLIDAY_OPER_OPEN_HHMM&colNmList=HOLIDAY_CLOSE_OPEN_HHMM&colNmList=SEAT_CO&colNmList=BOOK_CO&colNmList=PBLICTN_CO&colNmList=NONE_BOOK_CO&colNmList=LON_CO&colNmList=LON_DAYCNT&colNmList=RDNMADR&colNmList=OPER_INSTITUTION_NM&colNmList=PHONE_NUMBER&colNmList=PLOT_AR&colNmList=BULD_AR&colNmList=HOMEPAGE_URL&colNmList=LATITUDE&colNmList=LONGITUDE&colNmList=REFERENCE_DATE",
+      "officialEvidenceUrl": "https://www.data.go.kr/data/15013109/standard.do",
+      "referenceDate": "2026-05-18",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T11:31:30.971Z",
+      "scope": "공식 전국 표준파일 중 제공기관코드7801000, 기준일2026-05-18인 강원교육청 22개관. 기관명·시군·도로명주소 대조 후 21개관 위치 사용. 개축·임시 이전 중인 속초교육문화관의 과거 좌표 제외.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "도서관명",
+        "시군구명",
+        "소재지도로명주소",
+        "위도",
+        "경도",
+        "제공기관코드",
+        "데이터기준일자"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "22d8419dee053c14d66919f15c274016b42aba198ff485955ef1c1be2a086b9b",
+      "localPath": "data/raw/gangwon/national/library-standard-data.json",
+      "parserVersion": "gangwon-facilities-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공공데이터포털 원문 INSTT_CODE=7801000 및 INSTT_NM=강원특별자치도교육청인 22개 기관 확인"
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공식 공개 표준데이터의 위치 사실값만 추출. 지도 서비스 지오코딩 결과나 지도 이미지를 저장하지 않음. 이름·주소·시군 대조 및 시군 폴리곤 검증."
+      },
+      "limitations": [
+        "수치와 기관 안내 사실값만 공개; 원문은 재배포하지 않음",
+        "갱신 시 해시 변경 자료를 다시 검토해야 함"
+      ]
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-1",
+      "profileId": "gangwon",
+      "providerName": "국가아동권리보장원",
+      "providerType": "public-institution",
+      "title": "다함께돌봄센터 강원 등재 명단",
+      "landingUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "downloadUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90&currPage=1",
+      "officialEvidenceUrl": "https://www.ncrc.or.kr/ncrc/cm/cntnts/cntntsView.do?mi=1129&cntntsId=1105",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T11:31:30.988Z",
+      "scope": "공식 기관찾기 강원 필터 6페이지 전체 56건(확인 2026-09-26). 운영 기준일 미표기. 같은 주소의 별도 등재 항목 포함. 지역아동센터·학교 돌봄과 별도이며 명단 부재는 서비스 부재를 뜻하지 않음. 좌표 미제공.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "시군구",
+        "주소",
+        "기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "28f97d878cdb3dc265422e12c23ab40cfc887c4e3ed4e2d29f54687675a7c345",
+      "localPath": "data/raw/gangwon/national/care-gangwon.html",
+      "parserVersion": "gangwon-facilities-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관소개·인사말에서 아동복지법 근거 공공기관 및 2026년 국가아동권리보장원 명칭 확인. ncrc.or.kr 기관찾기 공식 명단."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 기관명·주소·기관 연락처 사실값만 추출. 본문·이미지는 공개하지 않음. 6페이지 순번·총 56건·시도·시군·중복 검증."
+      },
+      "limitations": [
+        "확인일을 운영 기준일로 해석하지 않음",
+        "같은 주소라도 별도 등재명은 임의 통합하지 않음",
+        "공식 좌표 미제공으로 지도 점은 표시하지 않음"
+      ]
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-2",
+      "profileId": "gangwon",
+      "providerName": "국가아동권리보장원",
+      "providerType": "public-institution",
+      "title": "다함께돌봄센터 강원 등재 명단",
+      "landingUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "downloadUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90&currPage=2",
+      "officialEvidenceUrl": "https://www.ncrc.or.kr/ncrc/cm/cntnts/cntntsView.do?mi=1129&cntntsId=1105",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T11:31:30.988Z",
+      "scope": "공식 기관찾기 강원 필터 6페이지 전체 56건(확인 2026-09-26). 운영 기준일 미표기. 같은 주소의 별도 등재 항목 포함. 지역아동센터·학교 돌봄과 별도이며 명단 부재는 서비스 부재를 뜻하지 않음. 좌표 미제공.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "시군구",
+        "주소",
+        "기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "f114b10875da6868febb35dc1680f470f7ba04398e3917133529da5488251a2a",
+      "localPath": "data/raw/gangwon/national/care-gangwon-2.html",
+      "parserVersion": "gangwon-facilities-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관소개·인사말에서 아동복지법 근거 공공기관 및 2026년 국가아동권리보장원 명칭 확인. ncrc.or.kr 기관찾기 공식 명단."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 기관명·주소·기관 연락처 사실값만 추출. 본문·이미지는 공개하지 않음. 6페이지 순번·총 56건·시도·시군·중복 검증."
+      },
+      "limitations": [
+        "확인일을 운영 기준일로 해석하지 않음",
+        "같은 주소라도 별도 등재명은 임의 통합하지 않음",
+        "공식 좌표 미제공으로 지도 점은 표시하지 않음"
+      ]
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-3",
+      "profileId": "gangwon",
+      "providerName": "국가아동권리보장원",
+      "providerType": "public-institution",
+      "title": "다함께돌봄센터 강원 등재 명단",
+      "landingUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "downloadUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90&currPage=3",
+      "officialEvidenceUrl": "https://www.ncrc.or.kr/ncrc/cm/cntnts/cntntsView.do?mi=1129&cntntsId=1105",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T11:31:30.988Z",
+      "scope": "공식 기관찾기 강원 필터 6페이지 전체 56건(확인 2026-09-26). 운영 기준일 미표기. 같은 주소의 별도 등재 항목 포함. 지역아동센터·학교 돌봄과 별도이며 명단 부재는 서비스 부재를 뜻하지 않음. 좌표 미제공.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "시군구",
+        "주소",
+        "기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "c58d0e8b5137afcbbfa7c4da836d80aad19ed0f0ca940c1f1ac7d6e6dcb8157e",
+      "localPath": "data/raw/gangwon/national/care-gangwon-3.html",
+      "parserVersion": "gangwon-facilities-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관소개·인사말에서 아동복지법 근거 공공기관 및 2026년 국가아동권리보장원 명칭 확인. ncrc.or.kr 기관찾기 공식 명단."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 기관명·주소·기관 연락처 사실값만 추출. 본문·이미지는 공개하지 않음. 6페이지 순번·총 56건·시도·시군·중복 검증."
+      },
+      "limitations": [
+        "확인일을 운영 기준일로 해석하지 않음",
+        "같은 주소라도 별도 등재명은 임의 통합하지 않음",
+        "공식 좌표 미제공으로 지도 점은 표시하지 않음"
+      ]
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-4",
+      "profileId": "gangwon",
+      "providerName": "국가아동권리보장원",
+      "providerType": "public-institution",
+      "title": "다함께돌봄센터 강원 등재 명단",
+      "landingUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "downloadUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90&currPage=4",
+      "officialEvidenceUrl": "https://www.ncrc.or.kr/ncrc/cm/cntnts/cntntsView.do?mi=1129&cntntsId=1105",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T11:31:30.988Z",
+      "scope": "공식 기관찾기 강원 필터 6페이지 전체 56건(확인 2026-09-26). 운영 기준일 미표기. 같은 주소의 별도 등재 항목 포함. 지역아동센터·학교 돌봄과 별도이며 명단 부재는 서비스 부재를 뜻하지 않음. 좌표 미제공.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "시군구",
+        "주소",
+        "기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "e48db2ca7658ae38b52629291c88757cec9ba5614407ced71871222e29aeb1be",
+      "localPath": "data/raw/gangwon/national/care-gangwon-4.html",
+      "parserVersion": "gangwon-facilities-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관소개·인사말에서 아동복지법 근거 공공기관 및 2026년 국가아동권리보장원 명칭 확인. ncrc.or.kr 기관찾기 공식 명단."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 기관명·주소·기관 연락처 사실값만 추출. 본문·이미지는 공개하지 않음. 6페이지 순번·총 56건·시도·시군·중복 검증."
+      },
+      "limitations": [
+        "확인일을 운영 기준일로 해석하지 않음",
+        "같은 주소라도 별도 등재명은 임의 통합하지 않음",
+        "공식 좌표 미제공으로 지도 점은 표시하지 않음"
+      ]
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-5",
+      "profileId": "gangwon",
+      "providerName": "국가아동권리보장원",
+      "providerType": "public-institution",
+      "title": "다함께돌봄센터 강원 등재 명단",
+      "landingUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "downloadUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90&currPage=5",
+      "officialEvidenceUrl": "https://www.ncrc.or.kr/ncrc/cm/cntnts/cntntsView.do?mi=1129&cntntsId=1105",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T11:31:30.988Z",
+      "scope": "공식 기관찾기 강원 필터 6페이지 전체 56건(확인 2026-09-26). 운영 기준일 미표기. 같은 주소의 별도 등재 항목 포함. 지역아동센터·학교 돌봄과 별도이며 명단 부재는 서비스 부재를 뜻하지 않음. 좌표 미제공.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "시군구",
+        "주소",
+        "기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "3f88cf1521ea90d5c03dbb1b319c246dcfd6ba0b018528d49d2c9135318ee01e",
+      "localPath": "data/raw/gangwon/national/care-gangwon-5.html",
+      "parserVersion": "gangwon-facilities-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관소개·인사말에서 아동복지법 근거 공공기관 및 2026년 국가아동권리보장원 명칭 확인. ncrc.or.kr 기관찾기 공식 명단."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 기관명·주소·기관 연락처 사실값만 추출. 본문·이미지는 공개하지 않음. 6페이지 순번·총 56건·시도·시군·중복 검증."
+      },
+      "limitations": [
+        "확인일을 운영 기준일로 해석하지 않음",
+        "같은 주소라도 별도 등재명은 임의 통합하지 않음",
+        "공식 좌표 미제공으로 지도 점은 표시하지 않음"
+      ]
+    },
+    {
+      "sourceId": "ncrc-together-care-20260926-page-6",
+      "profileId": "gangwon",
+      "providerName": "국가아동권리보장원",
+      "providerType": "public-institution",
+      "title": "다함께돌봄센터 강원 등재 명단",
+      "landingUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90",
+      "downloadUrl": "https://www.ncrc.or.kr/ncrc/cs/cnter/selectCnterList.do?mi=1122&cnterId=1001&areaNm=%EA%B0%95%EC%9B%90&currPage=6",
+      "officialEvidenceUrl": "https://www.ncrc.or.kr/ncrc/cm/cntnts/cntntsView.do?mi=1129&cntntsId=1105",
+      "referenceDate": "2026-09-26",
+      "publishedAt": null,
+      "retrievedAt": "2026-09-26T11:31:30.988Z",
+      "scope": "공식 기관찾기 강원 필터 6페이지 전체 56건(확인 2026-09-26). 운영 기준일 미표기. 같은 주소의 별도 등재 항목 포함. 지역아동센터·학교 돌봄과 별도이며 명단 부재는 서비스 부재를 뜻하지 않음. 좌표 미제공.",
+      "coveredRegions": [
+        "춘천시",
+        "원주시",
+        "강릉시",
+        "동해시",
+        "태백시",
+        "속초시",
+        "삼척시",
+        "홍천군",
+        "횡성군",
+        "영월군",
+        "평창군",
+        "정선군",
+        "철원군",
+        "화천군",
+        "양구군",
+        "인제군",
+        "고성군",
+        "양양군"
+      ],
+      "schoolLevels": [],
+      "fields": [
+        "기관명",
+        "시군구",
+        "주소",
+        "기관 연락처"
+      ],
+      "license": "공식 공개 자료의 숫자·기관명·주소 등 사실값만 추출하고 출처 표시. 원문 엑셀·페이지의 편집·이미지·본문을 재배포하지 않음.",
+      "redistribution": "allowed",
+      "storagePolicy": "allowed",
+      "sha256": "86ae3a3f90b44e173529141f6a65bc20554ab3bece529577a5f950f807dbdd81",
+      "localPath": "data/raw/gangwon/national/care-gangwon-6.html",
+      "parserVersion": "gangwon-facilities-v1",
+      "reviewStatus": "publishable",
+      "providerReview": {
+        "status": "verified",
+        "evidence": "공식 기관소개·인사말에서 아동복지법 근거 공공기관 및 2026년 국가아동권리보장원 명칭 확인. ncrc.or.kr 기관찾기 공식 명단."
+      },
+      "publicationReview": {
+        "reviewer": "Codex",
+        "reviewedAt": "2026-09-26",
+        "evidence": "공개 기관명·주소·기관 연락처 사실값만 추출. 본문·이미지는 공개하지 않음. 6페이지 순번·총 56건·시도·시군·중복 검증."
+      },
+      "limitations": [
+        "확인일을 운영 기준일로 해석하지 않음",
+        "같은 주소라도 별도 등재명은 임의 통합하지 않음",
+        "공식 좌표 미제공으로 지도 점은 표시하지 않음"
+      ]
+    }
+  ]
+}

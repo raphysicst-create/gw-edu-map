@@ -40,6 +40,7 @@ export type SchoolDetailRecord = {
   branch: boolean | null;
   branchEvidence: "literal-branch-name" | "official-column" | null;
   officialAreaType?: "시" | "읍" | "면" | "특수";
+  verifiedAreaAddress?: { address: string; sourceId: string; referenceDate: string };
   counts: Record<string, SourceNumber>;
 };
 

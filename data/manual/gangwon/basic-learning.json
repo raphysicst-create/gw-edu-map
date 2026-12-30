@@ -1,0 +1,274 @@
+[
+  {
+    "slug": "chuncheon",
+    "region": "춘천시",
+    "name": "춘천 학습종합클리닉센터",
+    "url": "https://gwcce.gwe.go.kr/sub/info.do?m=050901&s=gwcce",
+    "detail": "춘천 초·중학생 대상. 진단평가·학습코칭·치료비 지원. 보호자 동의와 학교 신청서 안내.",
+    "phone": "초등 033-259-1615 / 중등 033-259-1616",
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [],
+    "image": {
+      "path": "/board/x_free/upload/20231106/IMG_094124.png",
+      "file": "chuncheon.png",
+      "review": "공식 안내 이미지의 지원 대상·절차·연락처를 직접 대조. 원문 이미지는 공개 산출물에 포함하지 않음."
+    }
+  },
+  {
+    "slug": "wonju",
+    "region": "원주시",
+    "name": "원주 학습종합클리닉센터",
+    "url": "https://gwwjed.gwe.go.kr/sub/info.do?m=031201&s=kwwje",
+    "detail": "원주 관내 초·중학교 대상. 학교를 통한 신청·진단·맞춤형 학습 및 정서 지원.",
+    "phone": "033-760-5676",
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [],
+    "image": {
+      "path": "/board/x_free/upload/20240430/IMG_100118.jpg",
+      "file": "wonju.jpg",
+      "review": "공식 안내 이미지의 지원 대상·절차·연락처를 직접 대조. 원문 이미지는 공개 산출물에 포함하지 않음."
+    }
+  },
+  {
+    "slug": "gangneung",
+    "region": "강릉시",
+    "name": "강릉 학습종합클리닉센터",
+    "url": "https://gwgned.gwe.go.kr/sub/info.do?m=100301&s=gwgned",
+    "detail": "학교 방문·학습심리검사·학습코칭·전문기관 연계 안내.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "학습종합클리닉센터 소개",
+      "직접 학교로 찾아가는 서비스"
+    ],
+    "image": null
+  },
+  {
+    "slug": "donghae",
+    "region": "동해시",
+    "name": "동해 학습클리닉센터",
+    "url": "https://kwthe.gwe.go.kr/sub/info.do?m=100401&s=kwthe",
+    "detail": "동해 관내 초·중학교 대상. 진단·학습코칭·치료비 지원.",
+    "phone": "033-530-3043",
+    "address": "동해교육지원청 2층 교육과",
+    "selector": "#all-scroll",
+    "evidence": [
+      "대상 : 동해시 관내 초등학교, 중학교",
+      "530 - 3043"
+    ],
+    "image": null
+  },
+  {
+    "slug": "taebaek",
+    "region": "태백시",
+    "name": "태백 학습클리닉센터",
+    "url": "https://kwtbe.gwe.go.kr/sub/info.do?m=030801&s=kwtbe",
+    "detail": "지역 내 초·중학생 대상. 학교 또는 학부모 의뢰, 보호자 동의서 등 제출 안내.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "지역 내 초·중학생",
+      "학부모 → 우리교육지원청 학습클리닉센터"
+    ],
+    "image": null
+  },
+  {
+    "slug": "sokcho",
+    "region": "속초시",
+    "name": "속초 학습종합클리닉센터",
+    "url": "https://gwsyed.gwe.go.kr/sub/info.do?m=050701&s=kwsyed",
+    "detail": "속초 지역 초·중학생 대상. 학교를 통한 심층상담 의뢰 및 맞춤형 학습 지원.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "속초 지역 내 초(중)등 학생",
+      "속초학습클리닉센터 심층상담 의뢰 안내"
+    ],
+    "image": null
+  },
+  {
+    "slug": "samcheok",
+    "region": "삼척시",
+    "name": "삼척 학습클리닉센터",
+    "url": "https://sce.gwe.go.kr/sub/info.do?m=020301&s=kwsche",
+    "detail": "삼척 관내 초·중·고등학교 대상. 보호자 동의서·신청서 제출 안내.",
+    "phone": "033-570-5132",
+    "address": "삼척교육지원청 3층 교육과",
+    "selector": "#all-scroll",
+    "evidence": [
+      "삼척관내 초등학교, 중학교, 고등학교",
+      "033-570-5132"
+    ],
+    "image": null
+  },
+  {
+    "slug": "hongcheon",
+    "region": "홍천군",
+    "name": "홍천 학습종합클리닉센터",
+    "url": "https://gwhce.gwe.go.kr/sub/info.do?m=030601&s=gwhce",
+    "detail": "홍천 초·중·고학생 대상. 진단검사·학습상담·코칭 및 치료비 지원.",
+    "phone": "033-430-1143",
+    "address": "홍천교육지원청 2층 교육과",
+    "selector": "#all-scroll",
+    "evidence": [
+      "홍천군 초·중·고 학생",
+      "430-1143"
+    ],
+    "image": null
+  },
+  {
+    "slug": "hoengseong",
+    "region": "횡성군",
+    "name": "횡성 학습종합클리닉센터",
+    "url": "https://gwhsed.gwe.go.kr/sub/info.do?m=080601&s=gwhsed",
+    "detail": "학습지원대상학생의 요인 진단·맞춤형 상담·학습코칭 및 전문기관 연계 안내.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "학습종합클리닉센터 소개",
+      "학교 밖 기초학력 지원조직"
+    ],
+    "image": null
+  },
+  {
+    "slug": "yeongwol",
+    "region": "영월군",
+    "name": "영월 학습종합클리닉센터",
+    "url": "https://gwywed.gwe.go.kr/sub/info.do?m=372325&s=gwywed",
+    "detail": "학교·교사의 지원만으로 학습 지도가 어려운 학생에 대한 지원 대상 안내.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [],
+    "image": {
+      "path": "/board/x_free/upload/20260527/IMG_110639.png",
+      "file": "yeongwol.png",
+      "review": "공식 안내 이미지의 지원 대상·절차·연락처를 직접 대조. 원문 이미지는 공개 산출물에 포함하지 않음."
+    }
+  },
+  {
+    "slug": "pyeongchang",
+    "region": "평창군",
+    "name": "평창 학습종합클리닉센터",
+    "url": "https://gwpce.gwe.go.kr/sub/info.do?m=090101&s=gwpce",
+    "detail": "심층평가·맞춤형 상담·학습코칭·전문기관 연계 및 프로그램 안내.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "평창학습종합클리닉센터",
+      "학습·상담이력 지속 관리"
+    ],
+    "image": null
+  },
+  {
+    "slug": "jeongseon",
+    "region": "정선군",
+    "name": "정선 학습클리닉센터",
+    "url": "https://gwjsed.gwe.go.kr/sub/info.do?m=061001&s=gwjsed",
+    "detail": "학습 요인 진단·맞춤형 상담·학습코칭 및 보호자 동의에 따른 전문기관 연계 안내.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "정선학습클리닉센터",
+      "맞춤형 상담 및 학습코칭"
+    ],
+    "image": null
+  },
+  {
+    "slug": "cheorwon",
+    "region": "철원군",
+    "name": "철원 학습종합클리닉센터",
+    "url": "https://gwcwed.gwe.go.kr/sub/info.do?m=090501&s=gwcwed",
+    "detail": "학습지원대상학생의 맞춤형 상담·학습코칭 및 보호자 동의에 따른 전문기관 연계 안내.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "학교 밖 기초학력 지원조직",
+      "맞춤형 상담 및 학습코칭"
+    ],
+    "image": null
+  },
+  {
+    "slug": "hwacheon",
+    "region": "화천군",
+    "name": "화천 학습클리닉센터",
+    "url": "https://gwhced.gwe.go.kr/sub/info.do?m=060501&s=gwhced",
+    "detail": "화천 관내 초·중학교의 지원 요청 학생 대상. 학습상담·코칭 및 연계 치료 지원.",
+    "phone": "033-440-1563",
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "화천군 관내 초 · 중학교",
+      "440-1563"
+    ],
+    "image": null
+  },
+  {
+    "slug": "yanggu",
+    "region": "양구군",
+    "name": "양구 학습종합클리닉센터",
+    "url": "https://gwyged.gwe.go.kr/boardCnts/view.do?boardID=2370&boardSeq=7697277&lev=0&m=0414&s=kwyged",
+    "detail": "2026년 센터 운영 계획 게시(2026-02-10). 대상·신청 방법은 공식 안내의 첨부 계획에서 확인.",
+    "phone": null,
+    "address": null,
+    "selector": ".board-text",
+    "evidence": [
+      "2026년 양구학습종합클리닉센터 운영 계획"
+    ],
+    "image": null
+  },
+  {
+    "slug": "inje",
+    "region": "인제군",
+    "name": "인제 학습클리닉센터",
+    "url": "https://gwijed.gwe.go.kr/sub/info.do?m=070401&s=kwije",
+    "detail": "찾아가는 진단·학습상담·코칭과 전문기관 연계 안내. 전 과정에 보호자 동의 필요.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "학습클리닉센터 안내",
+      "학습클리닉의 전 과정은 대상 학생 보호자의 동의가 반드시 필요함"
+    ],
+    "image": null
+  },
+  {
+    "slug": "goseong",
+    "region": "고성군",
+    "name": "고성 학습종합클리닉센터",
+    "url": "https://gwgsed.gwe.go.kr/sub/info.do?m=050701&s=kwksed",
+    "detail": "찾아가는 학습 지원 및 전문기관 연계 안내. 보호자 동의·학교 서류를 전자문서로 제출.",
+    "phone": null,
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "학습클리닉센터 개념",
+      "제출방법 : 전자문서"
+    ],
+    "image": null
+  },
+  {
+    "slug": "yangyang",
+    "region": "양양군",
+    "name": "양양교육지원센터 학습종합클리닉센터",
+    "url": "https://gwsyed.gwe.go.kr/sub/info.do?m=080501&s=kwsyed",
+    "detail": "양양 관내 초·중학교에서 의뢰. 안내의 대상 문구는 속초·양양 초·중학생이며 구체적인 이용 범위는 센터 문의.",
+    "phone": "033-639-9232",
+    "address": null,
+    "selector": "#all-scroll",
+    "evidence": [
+      "양양 관내 초등학교·중학교",
+      "639-9232"
+    ],
+    "image": null
+  }
+]
