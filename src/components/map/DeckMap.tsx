@@ -229,7 +229,7 @@ export default function DeckMap({
   const containerRef = useRef<HTMLDivElement>(null);
   const hudLayout = useHudLayout(containerRef);
   const deckRef = useRef<DeckGLRef | null>(null);
-  const pointerDownRef = useRef<{ x: number; y: number; id: number } | null>(null);
+  const clickGestureRef = useRef<{ x: number; y: number; id: number; moved: boolean; handled: boolean } | null>(null);
   const mapReadyRef = useRef(false);
   const lastLabelViewportKey = useRef("");
   const lastLabelUpdateTime = useRef(0);
@@ -500,9 +500,15 @@ export default function DeckMap({
     [onHighlightSchool, setSettingsOpen],
   );
 
-  const nearbySchoolId = useCallback((x: number, y: number, viewport?: Viewport) => {
-    if (!viewport) return null;
+  const nearbySchoolId = useCallback((x: number, y: number, viewport?: Viewport, deck?: Deck | null) => {
+    // Give small school dots a forgiving pointer and touch target, but only
+    // once the click is complete: stopping pointerup would leave deck.gl's
+    // controller pressed, so later button-free mouse moves would pan the map.
     const radius = mobile ? 14 : 9;
+    const hit = deck?.pickObject({ x, y, radius, layerIds: ["schools", "schools-special"] });
+    const schoolId = (hit?.object as { id?: string } | undefined)?.id;
+    if (schoolId) return schoolId;
+    if (!viewport) return null;
     let closest: { id: string; distance: number } | null = null;
     for (const school of positionedSchools) {
       const [schoolX, schoolY] = viewport.project([school.lng, school.lat]);
@@ -620,7 +626,7 @@ export default function DeckMap({
       // and reselecting that region flies the camera back to its overview.
       // Give the visible school point a forgiving hit area first.
       if (info) {
-        const schoolId = nearbySchoolId(info.x, info.y, info.viewport);
+        const schoolId = nearbySchoolId(info.x, info.y, info.viewport, info.layer?.context.deck);
         if (schoolId) {
           handleSchoolClick(schoolId);
           return;
@@ -668,6 +674,9 @@ export default function DeckMap({
   // miss branch.
   const handleDeckClick = useCallback(
     (info: PickingInfo) => {
+      // deck.gl calls this for every click it recognizes, also after a layer's
+      // own onClick, so the native-click fallback below knows to stay out.
+      if (clickGestureRef.current) clickGestureRef.current.handled = true;
       recordE2eEvent({
         type: "deck-click",
         code: (info.object as { properties?: { code?: string } } | undefined)
@@ -676,7 +685,7 @@ export default function DeckMap({
         t: performance.now(),
       });
       if (!info.picked) {
-        const schoolId = nearbySchoolId(info.x, info.y, info.viewport);
+        const schoolId = nearbySchoolId(info.x, info.y, info.viewport, deckRef.current?.deck);
         if (schoolId) handleSchoolClick(schoolId);
         else if (selectedCode !== null) onSelect(null);
       }
@@ -1042,28 +1051,28 @@ export default function DeckMap({
       // 브라우저 컨텍스트 메뉴가 뜨지 않게 한다.
       onContextMenu={(event) => event.preventDefault()}
       onPointerDownCapture={(event) => {
-        pointerDownRef.current = event.button === 0 && event.target instanceof HTMLCanvasElement && event.target.id === "deckgl-overlay"
-          ? { x: event.clientX, y: event.clientY, id: event.pointerId }
+        clickGestureRef.current = event.isPrimary && event.button === 0 && event.target instanceof HTMLCanvasElement && event.target.id === "deckgl-overlay"
+          ? { x: event.clientX, y: event.clientY, id: event.pointerId, moved: false, handled: false }
           : null;
       }}
-      onPointerCancelCapture={() => { pointerDownRef.current = null; }}
-      onPointerUpCapture={(event) => {
-        const start = pointerDownRef.current;
-        pointerDownRef.current = null;
-        if (!start || start.id !== event.pointerId || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) return;
+      onPointerMoveCapture={(event) => {
+        const gesture = clickGestureRef.current;
+        if (gesture?.id === event.pointerId && Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) > 6) gesture.moved = true;
+      }}
+      onPointerCancelCapture={() => { clickGestureRef.current = null; }}
+      onClickCapture={(event) => {
+        const gesture = clickGestureRef.current;
+        clickGestureRef.current = null;
+        if (!gesture || gesture.handled || gesture.moved || interactionBlocked || event.button !== 0) return;
         if (!(event.target instanceof HTMLCanvasElement) || event.target.id !== "deckgl-overlay") return;
-        // Give small school dots a forgiving pointer and touch target.
+        // deck.gl's short-tap recognizer can miss a slow click or a busy GPU
+        // frame. The native click follows pointerup, so this fallback cannot
+        // hide the button release from the map controller. Clicks deck.gl
+        // already handled, and drags, skip it.
         const bounds = event.currentTarget.getBoundingClientRect();
-        const hit = deckRef.current?.deck?.pickObject({
-          x: event.clientX - bounds.left,
-          y: event.clientY - bounds.top,
-          radius: mobile ? 14 : 9,
-          layerIds: ["schools", "schools-special"],
-        });
-        const schoolId = (hit?.object as { id?: string } | undefined)?.id;
-        if (!schoolId) return;
-        handleSchoolClick(schoolId);
-        event.stopPropagation();
+        const deck = deckRef.current?.deck;
+        const schoolId = nearbySchoolId(event.clientX - bounds.left, event.clientY - bounds.top, deck?.getViewports()[0], deck);
+        if (schoolId) handleSchoolClick(schoolId);
       }}
       // CI Linux fix — useFontGate's OWN gate: the font itself finished
       // loading. Decoupled from data-map-ready (deck.gl's first render
