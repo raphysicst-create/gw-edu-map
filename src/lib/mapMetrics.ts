@@ -30,7 +30,7 @@ export interface MapMetricSpec {
 }
 
 export const METRIC_RAMP: MetricColor[] = paletteFor("neutral").map((color) => [...color, 255]);
-const SPECIAL_RAMP: MetricColor[] = [
+export const SPECIAL_RAMP: MetricColor[] = [
   [221, 216, 229, 255],
   [188, 178, 204, 255],
   [155, 140, 177, 255],

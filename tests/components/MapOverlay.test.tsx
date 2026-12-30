@@ -36,6 +36,11 @@ describe("MapOverlay", () => {
     expect(button.className).not.toMatch(/(^|\s)hover:bg-ink\/10(\s|$)/);
   });
 
+  it("keeps the action in view while the settings are folded", () => {
+    render(<MapOverlay items={[]} action={<button type="button">입체 지도</button>} />);
+    expect(screen.getByRole("button", { name: "입체 지도" }).closest("details")).toBeNull();
+  });
+
   it("calls the item's onToggle when clicked", async () => {
     const user = userEvent.setup();
     const onToggle = vi.fn();

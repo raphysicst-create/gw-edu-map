@@ -10,8 +10,8 @@ import {
 } from "react";
 import { FlyToInterpolator, WebMercatorViewport } from "@deck.gl/core";
 import { EMPTY_INSETS, type MapInsets } from "./useHudLayout";
-import { unionBbox } from "@/lib/geo/geo";
-import { fitOverview, fitRegion } from "./camera";
+import { ringsOf, unionBbox, type RegionFeature } from "@/lib/geo/geo";
+import { fitOverview, fitRegion, fitTilted } from "./camera";
 import { scenePitch, type Scene } from "./scene";
 import type { RegionsFeatureCollection } from "@/lib/data/types";
 import type { School } from "@/lib/schools/types";
@@ -25,6 +25,10 @@ class SceneFlyToInterpolator extends FlyToInterpolator {
     return { ...view, pitch: scenePitch(this.scene, view.zoom, this.mobile), bearing: 0 };
   }
 }
+
+/** Enough of the border to frame it. */
+const borderOf = (features: readonly RegionFeature[]) =>
+  features.flatMap((feature) => ringsOf(feature).flatMap((ring) => ring.filter((_, i) => i % 5 === 0)));
 
 type OverviewViewState = ReturnType<typeof fitOverview>;
 export type CameraViewState = OverviewViewState & {
@@ -83,7 +87,7 @@ export function useCamera(
     return () => observer.disconnect();
   }, [containerRef]);
 
-  const overview = useMemo(
+  const flatOverview = useMemo(
     () =>
       size && insets
         ? fitOverview(
@@ -106,10 +110,21 @@ export function useCamera(
     return { ...target, ...viewport.panByPosition([target.longitude, target.latitude], [x, y]), pitch };
   }, [size, insets, scene, mobile]);
 
-  const framedOverview = useMemo(() => overview ? frameView(overview) : null, [overview, frameView]);
+  /** The light map fits the tilted land itself instead of the box around it. */
+  const frameLand = useCallback(
+    (target: OverviewViewState, features: readonly RegionFeature[], maxZoom: number) =>
+      scene === "light" && size && insets
+        ? { ...fitTilted(target, borderOf(features), size, insets, scenePitch(scene, target.zoom, mobile), maxZoom), pitch: scenePitch(scene, target.zoom, mobile) }
+        : frameView(target),
+    [scene, size, insets, mobile, frameView],
+  );
+  const framedOverview = useMemo(
+    () => (flatOverview ? frameLand(flatOverview, regions.features, 14) : null),
+    [flatOverview, frameLand, regions],
+  );
 
   useEffect(() => {
-    if (!size || !overview || !insets) return;
+    if (!size || !flatOverview || !framedOverview || !insets) return;
     const before = previous.current;
     const current = latest.current;
     let target: OverviewViewState | CameraViewState | null = null;
@@ -119,23 +134,27 @@ export function useCamera(
       selectedSchool.lng != null
     ) {
       const maxZoom = 18;
-      target = {
-        ...overview,
+      target = frameView({
+        ...framedOverview,
         longitude: selectedSchool.lng,
         latitude: selectedSchool.lat,
         zoom: Math.min(maxZoom, Math.max(current?.zoom ?? 0, 16)),
-      };
+      }, true);
     } else if (
       !before ||
       before.code !== selectedCode ||
-      before.reselect !== reselectNonce
+      before.reselect !== reselectNonce ||
+      (before.scene !== scene && !selectedSchool)
     ) {
       const region = regions.features.find(
         (f) => f.properties.code === selectedCode,
       );
-      target = region
-        ? fitRegion(region.properties.bbox, { width: Math.max(160, size.width - insets.left - insets.right), height: Math.max(160, size.height - insets.top - insets.bottom) }, { mode: "road" })
-        : overview;
+      const shot = region
+        ? frameLand(fitRegion(region.properties.bbox, { width: Math.max(160, size.width - insets.left - insets.right), height: Math.max(160, size.height - insets.top - insets.bottom) }, { mode: "road" }), [region], 12)
+        : framedOverview;
+      // Another view alone opens on the same subject, but leaves a place that has been zoomed into.
+      const sameSubject = before && before.code === selectedCode && before.reselect === reselectNonce;
+      if (!sameSubject || !current || current.zoom <= shot.zoom + 1) target = shot;
     }
     const sceneOnly = !target && current && (before?.scene !== scene || before?.mobile !== mobile);
     if (sceneOnly) target = current;
@@ -148,7 +167,7 @@ export function useCamera(
     };
     if (!target) return;
     const next: CameraViewState = {
-      ...(sceneOnly ? target : frameView(target, !!selectedSchool)),
+      ...target,
       pitch: scenePitch(scene, target.zoom, mobile),
       bearing: 0,
       transitionInterpolator: new SceneFlyToInterpolator(scene, mobile),
@@ -159,14 +178,14 @@ export function useCamera(
     setCameraViewState(next);
   }, [
     size,
-    overview,
+    flatOverview, framedOverview,
     regions,
     selectedCode,
     selectedSchool,
     focusNonce,
     reselectNonce,
     reduceMotion,
-    scene, mobile, insets, frameView,
+    scene, mobile, insets, frameView, frameLand,
   ]);
 
   return { overview: framedOverview, cameraViewState, reselect, rememberViewState };

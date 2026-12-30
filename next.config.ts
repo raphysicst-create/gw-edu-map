@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      // 입체 지도의 지형 파일(npm run data:world). 이 지도를 열 때만 받는다.
+      { source: "/world/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=3600, stale-while-revalidate=86400" }] },
       // Fix round 2, finding 3 — manifest.json is the one file load.ts
       // hard-throws on when a registry indicator id is missing from it (see
       // its own doc comment). Under the 1h stale-while-revalidate policy
