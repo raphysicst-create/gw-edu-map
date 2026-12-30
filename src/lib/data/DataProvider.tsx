@@ -7,13 +7,14 @@ import { assertBundle, loadBundle } from "./load";
 import { DataPreparationError, type ReleaseManifest } from "./release";
 import type { EnrichedDataBundle } from "./types";
 
-type DataState =
+export type DataState =
   | { status: "loading" }
   | { status: "ready"; bundle: EnrichedDataBundle }
   | { status: "preparing"; manifest: ReleaseManifest }
   | { status: "error"; error: string };
 
-const DataContext = createContext<DataState>({ status: "loading" });
+/** Exported for YearProvider, which puts an earlier survey in the bundle's place for everything below it. */
+export const DataContext = createContext<DataState>({ status: "loading" });
 /** Re-triggers the load effect below (see DataProvider's `retryTick` state) — a no-op default so useRetry() is always safely callable even outside a real DataProvider (e.g. a test rendering a consumer in isolation). */
 const RetryContext = createContext<() => void>(() => {});
 

@@ -33,6 +33,13 @@ export interface School {
   statisticsSource?: SchoolSourceInfo;
   address?: string;
   /**
+   * Only while an earlier survey is on screen (src/lib/history/year.ts): what
+   * the point stands for when the old site itself is not known.
+   */
+  near?: string;
+  /** Only while an earlier survey is on screen: what has changed about this school since. */
+  later?: { name?: string; moved?: true; closedIn?: number };
+  /**
    * Set (and lat/lng both null) only when this school's 학교급 isn't covered
    * by LOCATION_SOURCE_LEVELS at all (currently: 특수학교 — the location
    * source has zero rows for that level nationwide, not a per-school

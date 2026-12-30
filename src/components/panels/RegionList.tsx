@@ -1,8 +1,9 @@
 "use client";
 
-import { makeColorScale } from "@/lib/colors";
+import { regionColorScale } from "@/lib/colors";
 import type { DataBundle } from "@/lib/data/types";
 import { regionName } from "@/lib/geo/regions";
+import { useYearOfChart } from "@/lib/history/YearProvider";
 import { indicatorById } from "@/lib/indicators/registry";
 import { regionRankList } from "@/lib/selection";
 import { displayLabel, rank, valueMap } from "@/lib/stats";
@@ -28,6 +29,7 @@ function rgbCss([r, g, b]: readonly number[]): string {
  */
 export default function RegionList({ bundle }: RegionListProps) {
   const { indicatorId, setRegion, setIndicator } = useMapQuery();
+  const yearOfChart = useYearOfChart();
 
   const def = indicatorById(indicatorId);
   if (!def) throw new Error(`RegionList: unknown indicatorId "${indicatorId}"`);
@@ -37,7 +39,7 @@ export default function RegionList({ bundle }: RegionListProps) {
   const label = displayLabel(def, bundle.series);
   const ranks = rank(map);
   const orderedCodes = regionRankList(map);
-  const { colorOf } = makeColorScale(def, map);
+  const { colorOf } = regionColorScale(bundle, def);
   const provinceTrend = bundle.series[indicatorId] ? trend(bundle.series[indicatorId], PROVINCE_CODE) : [];
 
   return (
@@ -85,6 +87,7 @@ export default function RegionList({ bundle }: RegionListProps) {
           place={`${ACTIVE_PROFILE.province.shortName} 전체`}
           unit={def.unit}
           format={def.format}
+          {...yearOfChart}
           onShowStudents={indicatorId === "students_change_5y" ? () => setIndicator("students_total") : undefined}
         />
       </details>

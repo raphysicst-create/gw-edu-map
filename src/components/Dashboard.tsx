@@ -17,10 +17,14 @@ import { chartValueText } from "@/lib/schools/chart";
 import { buildMapMetric } from "@/lib/mapMetrics";
 import RegionList from "@/components/panels/RegionList";
 import RegionPanel from "@/components/panels/RegionPanel";
+import Timeline from "@/components/panels/Timeline";
 import TopBar from "@/components/panels/TopBar";
+import { useScene } from "@/components/map/useScene";
 import { DataProvider, useData, useRetry } from "@/lib/data/DataProvider";
 import type { DataBundle } from "@/lib/data/types";
 import type { RegionCode } from "@/lib/geo/regions";
+import { absentSchool, factsForYear } from "@/lib/history/year";
+import { useLatestData, useSchoolHistory, useYear, YearProvider } from "@/lib/history/YearProvider";
 import { indicatorById } from "@/lib/indicators/registry";
 import { MAP_VIEWS, useMapQuery } from "@/lib/state/urlState";
 
@@ -82,6 +86,15 @@ function DashboardInner({
     setIndicator,
     issueLevel, compareRegion, zeroEntrants,
   } = useMapQuery();
+  const [highlightedSchoolId, setHighlightedSchoolId] = useQueryState(
+    "school",
+    parseAsString.withOptions({ history: "push", shallow: true }),
+  );
+  // `bundle` is the survey on screen. The education questions exist only for the newest one.
+  const latestData = useLatestData();
+  const latest = latestData.status === "ready" ? latestData.bundle : bundle;
+  const { years, year, error: historyError } = useYear();
+  const { scene } = useScene();
   const searchScope = issueId ?? "indicators";
   const [search, setSearch] = useState({
     scope: searchScope,
@@ -105,9 +118,16 @@ function DashboardInner({
       ["special_classes", "special_students", "zero_entrant_schools"].includes(
         indicatorId,
       ),
-    bundle.schools,
-    bundle.manifest,
+    latest.schools,
+    latest.manifest,
   );
+  // A school of another survey is only known once the yearly file is here.
+  const strangeSchool = years.length > 1 && highlightedSchoolId !== null && !bundle.schools.schools.some((s) => s.id === highlightedSchoolId);
+  const history = useSchoolHistory(strangeSchool);
+  const facts = useMemo(() => {
+    if (issueState.status !== "ready") return null;
+    return history && bundle.manifest.latestYear !== latest.manifest.latestYear ? factsForYear(issueState.data, history, year) : issueState.data;
+  }, [issueState, history, bundle, latest, year]);
   const issueModel = useMemo(() => {
     const definition = issueById(issueId);
     return definition && bundle.manifest.issues[definition.id].status === "available" && issueState.status === "ready"
@@ -120,10 +140,10 @@ function DashboardInner({
         bundle,
         indicatorId,
         issueModel,
-        issueState.status === "ready" ? issueState.data : null,
+        facts,
         issueId,
       ),
-    [bundle, indicatorId, issueModel, issueState, issueId],
+    [bundle, indicatorId, issueModel, facts, issueId],
   );
   const needsFacts =
     !!issueId ||
@@ -135,10 +155,6 @@ function DashboardInner({
     : bundle.manifest.indicators[indicatorId];
   const unavailableReason = unavailable?.status === "unavailable" ? unavailable.reason : null;
   const metricPending = !unavailableReason && needsFacts && issueState.status !== "ready" && issueState.status !== "unavailable";
-  const [highlightedSchoolId, setHighlightedSchoolId] = useQueryState(
-    "school",
-    parseAsString.withOptions({ history: "push", shallow: true }),
-  );
   const initiallyUnlocated = bundle.schools.schools.some((s) => s.id === highlightedSchoolId && !hasCoordinates(s));
   const [panelOpen, setPanelOpen] = useState(() => (tab !== "schools" || initiallyUnlocated) && typeof window !== "undefined" && window.matchMedia("(max-width: 1023px)").matches);
   const [collapsed, setCollapsed] = useState(false);
@@ -171,12 +187,17 @@ function DashboardInner({
     }
     return filterSchools(base, { name, level, regionCode: null });
   }, [issueModel, filteredSchools, bundle, name, level]);
-  const selectedSchool =
-    mapSchools.find((s) => s.id === highlightedSchoolId) ?? null;
+  const selectedSchool = useMemo(() => {
+    const shown = mapSchools.find((s) => s.id === highlightedSchoolId);
+    if (shown || !highlightedSchoolId || !history || issueModel) return shown ?? null;
+    const absent = absentSchool(latest.schools.schools, history, highlightedSchoolId, year);
+    return (absent && filterSchools([absent], { name, level, regionCode })[0]) || null;
+  }, [mapSchools, highlightedSchoolId, history, issueModel, latest, year, name, level, regionCode]);
+  const lookingForSchool = strangeSchool && !history && !historyError;
   useEffect(() => {
-    if (highlightedSchoolId && !selectedSchool)
+    if (highlightedSchoolId && !selectedSchool && !lookingForSchool)
       void setHighlightedSchoolId(null, { history: "replace" });
-  }, [highlightedSchoolId, selectedSchool, setHighlightedSchoolId]);
+  }, [highlightedSchoolId, selectedSchool, lookingForSchool, setHighlightedSchoolId]);
 
   useEffect(() => {
     if (!selectedSchool || hasCoordinates(selectedSchool) || tab === "statistics" || collapsed) return;
@@ -487,7 +508,8 @@ function DashboardInner({
         <main inert={isSheetOpen || undefined} className="atlas-map-region relative min-h-0 min-w-0" aria-label="강원 교육 현황 지도">
           <div className="atlas-map-toolbar">
             <h2>{indicatorId === "students_total" && !issueId ? "학생 분포" : mapMetric.title}</h2>
-            <span>{mapMetric.kind === "region" ? "시군 단위" : "학교 단위"}</span>
+            <span className="atlas-map-unit">{mapMetric.kind === "region" ? "시군 단위" : "학교 단위"}</span>
+            <Timeline bundle={bundle} lights={scene === "light" && !issueId && mapMetric.kind !== "region"} />
           </div>
           <div className="atlas-map-content">
           <MapShell
@@ -499,11 +521,12 @@ function DashboardInner({
             onHighlightSchool={selectSchool}
             onSchoolStatistics={showStatistics}
             schools={mapSchools}
+            selectedSchool={selectedSchool}
             compareCode={compareRegion}
             emphasizeZero={zeroEntrants}
             schoolFocusNonce={schoolFocusNonce}
             issueModel={issueModel}
-            schoolFacts={issueState.status === "ready" ? issueState.data : null}
+            schoolFacts={facts}
             statisticsVisible={
               tab === "statistics" || mapMetric.kind === "region" || !!mapMetric.regionOverlay
             }
@@ -614,7 +637,9 @@ function DashboardBody() {
 export default function Dashboard() {
   return (
     <DataProvider>
-      <DashboardBody />
+      <YearProvider>
+        <DashboardBody />
+      </YearProvider>
     </DataProvider>
   );
 }

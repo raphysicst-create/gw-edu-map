@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { WebMercatorViewport } from "@deck.gl/core";
 import type { MapMetricSpec } from "@/lib/mapMetrics";
+import { changesSince } from "@/lib/history/year";
 import type { School } from "@/lib/schools/types";
 import { chartValueText } from "@/lib/schools/chart";
 import { regionName, type RegionCode } from "@/lib/geo/regions";
@@ -91,6 +92,7 @@ export default function SchoolHud({
             <strong className="shrink-0 tabular-nums text-accent">{chartValueText(metricValue, metric.unit)}</strong>
           </div>
         )}
+        {changesSince(school).map((note) => <p key={note} className="mt-2 text-[11px] text-accent">{note}</p>)}
         {(school.small || school.branch) && <p className="mt-2 text-[11px] text-warning-text">{[school.small && "소규모학교", school.branch && "분교장"].filter(Boolean).join(" · ")}</p>}
         {school.locationSource && (
           <div className="mt-2 text-[11px] leading-relaxed text-ink-muted">

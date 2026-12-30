@@ -22,6 +22,8 @@ async function clickOnlySchoolPoint(page: Page, offsetX = 0, input: "mouse" | "t
     const [x, y] = deck.getViewports()[0].project([school.lng, school.lat, 1]);
     return { x, y, id: school.id };
   });
+  // On a phone the lower part of the map starts below the fold.
+  await page.locator("#school-map").scrollIntoViewIfNeeded();
   const bounds = (await page.locator("#school-map").boundingBox())!;
   await expect.poll(() => page.evaluate(({ x, y }) => {
     const hit = window.__jbmap!.deck.pickObject({ x, y, radius: 14, layerIds: ["schools"] });

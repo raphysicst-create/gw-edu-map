@@ -3,8 +3,10 @@
  */
 import { scaleQuantile, scaleQuantize } from "d3-scale";
 
+import type { DataBundle } from "./data/types";
+import { PROVINCE_CODE } from "./geo/regions";
 import { domainOf } from "./scales";
-import { regionValues } from "./stats";
+import { regionValues, valueMap } from "./stats";
 import type { IndicatorDef, Polarity } from "./indicators/types";
 
 export type RGB = [number, number, number];
@@ -100,6 +102,22 @@ export interface ColorScaleOptions {
    * for a quantile split to mean anything (see `ColorScale.colorBuckets`).
    */
   colorBuckets?: ColorBucketMode;
+  /** The values that set the domain and the classes. Defaults to those of `map`; see regionColorScale. */
+  values?: readonly (number | null)[];
+}
+
+/** The 시군 values of an indicator in every survey it has; undefined with a single survey. */
+export function surveyedValues(bundle: Pick<DataBundle, "series">, id: string): (number | null)[] | undefined {
+  const rows = bundle.series[id]?.rows.filter((row) => row.regionCode !== PROVINCE_CODE) ?? [];
+  return new Set(rows.map((row) => row.year)).size > 1 ? rows.map((row) => row.value) : undefined;
+}
+
+/**
+ * An indicator's 시군 colours. Its classes come from every survey it has, so
+ * the same value has the same colour whichever year is on screen.
+ */
+export function regionColorScale(bundle: Pick<DataBundle, "indicators" | "series">, def: IndicatorDef): ColorScale {
+  return makeColorScale(def, valueMap(bundle.indicators[def.id]), { values: surveyedValues(bundle, def.id) });
 }
 
 /**
@@ -143,17 +161,12 @@ export function makeColorScale(
   map: Map<string, number | null>,
   opts: ColorScaleOptions = {},
 ): ColorScale {
-  const domain = domainOf(def, map);
+  const values = opts.values ?? regionValues(map).map((r) => r.value);
+  const domain = domainOf(def, map, values);
   const palette = paletteFor(def.polarity);
   const requestedBuckets: ColorBucketMode = opts.colorBuckets ?? (def.kind === "count" ? "quantile" : "linear");
 
-  const distinctValues = Array.from(
-    new Set(
-      regionValues(map)
-        .map((r) => r.value)
-        .filter((v): v is number => v !== null),
-    ),
-  ).sort((a, b) => a - b);
+  const distinctValues = Array.from(new Set(values.filter((v): v is number => v !== null))).sort((a, b) => a - b);
   // Fix round 2, finding 9 (controller ruling) — >= , not >: with EXACTLY
   // palette.length (5) distinct values, a 5-quantile split over the
   // deduplicated distinct-value domain still assigns one value per bucket

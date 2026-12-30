@@ -14,7 +14,7 @@ import type { IssueMapModel } from "@/lib/issues/types";
 import type { DataBundle } from "@/lib/data/types";
 import { regionName, type RegionCode } from "@/lib/geo/regions";
 import { indicatorById } from "@/lib/indicators/registry";
-import { makeColorScale } from "@/lib/colors";
+import { regionColorScale, surveyedValues } from "@/lib/colors";
 import { domainOf } from "@/lib/scales";
 import { regionRankList } from "@/lib/selection";
 import { displayLabel, rank, valueMap } from "@/lib/stats";
@@ -85,8 +85,8 @@ export default function MapFallback({ indicatorId, bundle, selectedCode, onSelec
   const label = displayLabel(def, bundle.series);
   const orderedCodes = regionRankList(map);
   const ranks = rank(map);
-  const { colorOf } = makeColorScale(def, map);
-  const [d0, d1] = domainOf(def, map);
+  const { colorOf } = regionColorScale(bundle, def);
+  const [d0, d1] = domainOf(def, map, surveyedValues(bundle, indicatorId));
   const span = d1 - d0 || 1;
 
   return (

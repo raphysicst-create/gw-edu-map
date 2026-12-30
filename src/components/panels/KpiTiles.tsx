@@ -88,6 +88,8 @@ export default function KpiTiles({ indicators, series, manifest }: KpiTilesProps
                 {prevYear === latestYear - 1 ? "전년 대비" : `${prevYear}년 대비`}
               </span>
             </dd>}
+            {/* Keeps the line, so that nothing below it moves while the years play. */}
+            {delta === null && latestIdx === 0 && rows.length > 1 && <dd className="atlas-kpi-delta text-ink-muted">첫 조사 연도</dd>}
           </div>
         );
       })}

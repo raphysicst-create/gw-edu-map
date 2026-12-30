@@ -2,6 +2,7 @@
 
 import type { MapMetricSpec } from "@/lib/mapMetrics";
 import { chartValueText } from "@/lib/schools/chart";
+import { changesSince } from "@/lib/history/year";
 import type { School } from "@/lib/schools/types";
 import type { SchoolFilters } from "@/lib/schools/filter";
 import { REGION_CODES, regionName, type RegionCode } from "@/lib/geo/regions";
@@ -85,6 +86,7 @@ export function SchoolDetail({
         ))}
       </dl>
       {school.statisticsSource && <p className="mt-3 text-xs text-ink-muted">기준 {school.statisticsSource.referenceDate} · <a href={school.statisticsSource.url} target="_blank" rel="noreferrer" className="underline">{school.statisticsSource.name}</a></p>}
+      {changesSince(school).map((note) => <p key={note} className="mt-2 text-xs text-accent-text">{note}</p>)}
       {school.address && <p className="mt-2 text-xs text-ink-muted">{school.address}</p>}
       {school.locationSource && (
         <div className="mt-3 text-xs text-ink-muted">

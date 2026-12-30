@@ -4,7 +4,7 @@ import type { EducationIssuesFile, IssueMapModel } from "./issues/types";
 import { schoolChartMetric } from "./schools/chart";
 import { indicatorById } from "./indicators/registry";
 import { displayLabel, valueMap } from "./stats";
-import { makeColorScale, NULL_COLOR, paletteFor } from "./colors";
+import { NULL_COLOR, paletteFor, regionColorScale, surveyedValues } from "./colors";
 import { PROVINCE_CODE, REGION_CODES } from "./geo/regions";
 import { ACTIVE_PROFILE } from "./profiles";
 import { formatWithUnit } from "./tooltipText";
@@ -68,8 +68,9 @@ export function buildMapMetric(
       ? bundle.schools.schools.filter((s) => s.level !== "special")
       : bundle.schools.schools;
   const values = population.map(value);
+  // With the yearly file here, one scale for all surveys: a height or a colour means the same number in each.
   const maximum = Math.max(
-    0,
+    issue ? 0 : bundle.schoolPeaks?.[indicator] ?? 0,
     ...values.filter((v): v is number => v !== null && Number.isFinite(v)),
   );
   const hasSchoolLocations = population.some(school => school.lat !== null && school.lng !== null);
@@ -88,7 +89,7 @@ export function buildMapMetric(
     `${displayLabel(def, bundle.series)}${specialEducation ? " · 특수학교 포함" : ""}`;
   const unit = metric?.unit ?? def.unit;
   const map = valueMap(bundle.indicators[indicator]);
-  const regional = makeColorScale(def, map);
+  const regional = regionColorScale(bundle, def);
   const ramp = specialEducation ? SPECIAL_RAMP : METRIC_RAMP;
   const categoryColor: MetricColor = specialEducation
     ? [122, 102, 149, 255]
@@ -191,7 +192,7 @@ export function buildMapMetric(
     (kind === "density"
       ? "학교 위치를 기준으로 한 분포입니다. 거주지나 통학권을 뜻하지 않습니다."
       : kind === "region"
-        ? `시군 전체 집계 · 학교별 값으로 배분하지 않습니다.${!hasSchoolLocations ? " 공식 학교 좌표 미확보로 시군 집계를 표시합니다." : ""}${regional.colorBuckets === "quantile" && !change ? " 색 구간: 고유값 5분위." : ""}`
+        ? `시군 전체 집계 · 학교별 값으로 배분하지 않습니다.${!hasSchoolLocations ? " 공식 학교 좌표 미확보로 시군 집계를 표시합니다." : ""}${regional.colorBuckets === "quantile" && !change ? " 색 구간: 고유값 5분위." : ""}${surveyedValues(bundle, indicator) && !change ? " 모든 조사 연도에 같은 색 구간을 씁니다." : ""}`
         : kind === "category"
           ? "본교 기준 · 분교 제외. 학교수는 해당 여부로 표시합니다."
           : specialEducation

@@ -15,6 +15,9 @@ interface Props {
   unit: string;
   format: (value: number) => string;
   onShowStudents?: () => void;
+  /** The year on screen, and how to change it. Without them the chart picks years for itself. */
+  year?: number;
+  onYear?: (year: number) => void;
 }
 
 const WIDTH = 320;
@@ -24,8 +27,9 @@ const RIGHT = 12;
 const TOP = 14;
 const BOTTOM = 22;
 
-export default function TimeSeriesChart({ data, label, place, unit, format, onShowStudents }: Props) {
-  const [selectedYear, setSelectedYear] = useState<number | null>(null);
+export default function TimeSeriesChart({ data, label, place, unit, format, onShowStudents, year, onYear }: Props) {
+  const [ownYear, setOwnYear] = useState<number | null>(null);
+  const selectedYear = onYear ? year : ownYear;
   const rows = [...data].sort((a, b) => a.year - b.year);
   const valid = rows.filter((row): row is { year: number; value: number } => row.value !== null);
   const first = rows[0];
@@ -64,7 +68,7 @@ export default function TimeSeriesChart({ data, label, place, unit, format, onSh
 
   return <section aria-label={`${place} ${label} 시계열 추이`} className="rounded-xl border border-line bg-paper p-4">
     <h3 className="text-sm font-semibold">시계열 추이 · {place}</h3>
-    <p className="mt-2 text-xs leading-relaxed text-ink-muted">{label} · {first.year}–{last.year} · 연도를 눌러 값을 확인하세요</p>
+    <p className="mt-2 text-xs leading-relaxed text-ink-muted">{label} · {first.year}–{last.year} · {onYear ? "연도를 누르면 지도도 그 해로 바뀝니다" : "연도를 눌러 값을 확인하세요"}</p>
     <svg role="img" aria-label={aria} viewBox={`0 0 ${WIDTH} ${HEIGHT}`} width="100%" className="mt-3 h-32 w-full" preserveAspectRatio="none">
       <line x1={LEFT} x2={WIDTH - RIGHT} y1={HEIGHT - BOTTOM} y2={HEIGHT - BOTTOM} stroke={THEME.line} />
       {segments.map((segment, index) => segment.length > 1 ? <path key={index} d={segment.map((row, point) => `${point ? "L" : "M"}${x(row.year)},${y(row.value)}`).join(" ")} fill="none" stroke={THEME.accent} strokeWidth="2.5" vectorEffect="non-scaling-stroke" /> : null)}
@@ -76,7 +80,7 @@ export default function TimeSeriesChart({ data, label, place, unit, format, onSh
       {delta !== null && previous && <span className="mt-1 block text-xs font-normal text-ink-muted">{previous.year === active.year - 1 ? "전년" : `${previous.year}년`} 대비 {delta > 0 ? "+" : delta < 0 ? "−" : "±"}{formatNumber(Math.abs(delta))}{changeUnit}</span>}
     </p>
     <div className="mt-3 grid gap-1" style={{ gridTemplateColumns: `repeat(${rows.length}, minmax(0, 1fr))` }} aria-label="연도별 값">
-      {rows.map((row) => <button key={row.year} type="button" aria-pressed={row.year === active.year} onClick={() => setSelectedYear(row.year)} className="min-h-12 rounded-md border border-line bg-paper px-1 py-1.5 text-center text-xs hover:bg-surface aria-pressed:border-accent/40 aria-pressed:bg-accent-soft">
+      {rows.map((row) => <button key={row.year} type="button" aria-pressed={row.year === active.year} onClick={() => (onYear ?? setOwnYear)(row.year)} className="min-h-12 rounded-md border border-line bg-paper px-1 py-1.5 text-center text-xs hover:bg-surface aria-pressed:border-accent/40 aria-pressed:bg-accent-soft">
         <span className="block text-ink-muted">{row.year}</span>
         <strong className="block truncate tabular-nums" title={row.value === null ? "자료 없음" : `${formatNumber(row.value)}${unit}`}>{row.value === null ? "—" : formatNumber(row.value)}</strong>
       </button>)}
