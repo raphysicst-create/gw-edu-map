@@ -8,6 +8,9 @@ const TYPES: FilmType[] = [
   ...["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].map((mimeType) => ({ name: "WebM", extension: "webm", mimeType }) as const),
 ];
 
+/** Thousands of single lights need more than a talking head does. */
+const BITS_PER_SECOND = 12_000_000;
+
 function canRecord(mimeType: string): boolean {
   if (typeof MediaRecorder === "undefined" || !HTMLCanvasElement.prototype.captureStream) return false;
   return MediaRecorder.isTypeSupported(mimeType);
@@ -16,6 +19,47 @@ function canRecord(mimeType: string): boolean {
 /** The best film this browser can make, or null if it makes none. */
 export function filmType(supported = canRecord): FilmType | null {
   return TYPES.find((type) => supported(type.mimeType)) ?? null;
+}
+
+/**
+ * H.264 that the browser makes itself. It leaves only the profiles Baseline, Main and High to the graphics chip, so it
+ * takes a wish for Extended upon itself, and writes Constrained Baseline, which opens everywhere.
+ */
+const SOFTWARE_MP4: FilmType = { name: "MP4", extension: "mp4", mimeType: "video/mp4;codecs=avc1.580033" };
+
+/** Whether the encoder that the browser picks for this H.264 gets one picture done. Only an error counts against it. */
+async function encodes({ mimeType }: FilmType, size: { width: number; height: number }, signal: AbortSignal): Promise<boolean> {
+  if (typeof VideoEncoder === "undefined" || typeof VideoFrame === "undefined") return true;
+  const config = { codec: mimeType.split("codecs=")[1], ...size, bitrate: BITS_PER_SECOND, framerate: 30 };
+  let encoder: VideoEncoder | undefined, frame: VideoFrame | undefined;
+  try {
+    if (!(await VideoEncoder.isConfigSupported(config)).supported || signal.aborted) return true;
+    const canvas = Object.assign(document.createElement("canvas"), size);
+    canvas.getContext("2d", { alpha: false })!.fillRect(0, 0, 1, 1);
+    const picture = frame = new VideoFrame(canvas, { timestamp: 0 });
+    return await new Promise<boolean>((resolve) => {
+      signal.addEventListener("abort", () => resolve(true), { once: true });
+      encoder = new VideoEncoder({ output: () => {}, error: () => resolve(false) });
+      encoder.configure(config);
+      encoder.encode(picture);
+      encoder.flush().then(() => resolve(true), () => resolve(false));
+    });
+  } catch {
+    return true;
+  } finally {
+    frame?.close();
+    if (encoder && encoder.state !== "closed") encoder.close();
+  }
+}
+
+/**
+ * The same film without the graphics chip, where that one fails. With some drivers it makes H.264 that Chrome and Edge
+ * cannot read; a MediaRecorder does not report that, the whole tab crashes. So it has to be known before recording.
+ * Null if there is no other way to make a film.
+ */
+export async function safeFilmType(type: FilmType, size: { width: number; height: number }, signal: AbortSignal, supported = canRecord): Promise<FilmType | null> {
+  if (type.name !== "MP4" || await encodes(type, size, signal)) return type;
+  return [SOFTWARE_MP4, ...TYPES.filter(({ name }) => name === "WebM")].find(({ mimeType }) => supported(mimeType)) ?? null;
 }
 
 const FIRST_MS = 1700, NEXT_MS = 1900, LAST_MS = 3800;
@@ -29,8 +73,7 @@ export function filmPlan(years: readonly number[]): { stays: number[]; ms: numbe
 /** Records the canvas until `finish`, which returns the film. */
 export function recordCanvas(canvas: HTMLCanvasElement, { mimeType }: FilmType): { finish: () => Promise<Blob>; cancel: () => void } {
   const stream = canvas.captureStream(30);
-  // Thousands of single lights need more than a talking head does.
-  const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 12_000_000 });
+  const recorder = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: BITS_PER_SECOND });
   const parts: Blob[] = [];
   recorder.ondataavailable = ({ data }) => { if (data.size) parts.push(data); };
   const release = () => stream.getTracks().forEach((track) => track.stop());

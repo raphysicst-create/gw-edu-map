@@ -3,7 +3,7 @@ import type { Dispatch, SetStateAction } from "react";
 
 import type { MapFrame, Shoot } from "@/components/map/useShoot";
 import { APP_NAME, APP_NOTICE, type Drawn, type PictureCaption } from "@/lib/picture/caption";
-import { filmPlan, recordCanvas, type FilmType } from "@/lib/picture/film";
+import { filmPlan, recordCanvas, safeFilmType, type FilmType } from "@/lib/picture/film";
 import type { PictureLayout } from "@/lib/picture/layout";
 import { filmRatio, filmSize, stillRatio } from "@/lib/picture/size";
 import { layOut, loadPictureFont, paintMap, writeSheet } from "./paint";
@@ -17,7 +17,7 @@ function mapOnPage(): { width: number; height: number } {
   return { width: map?.clientWidth || window.innerWidth, height: map?.clientHeight || window.innerHeight };
 }
 
-export interface Shot { blob: Blob; caption: PictureCaption; width: number; height: number }
+export interface Shot { blob: Blob; caption: PictureCaption; width: number; height: number; format: { name: string; extension: string } }
 
 /** The names on the map find their places a moment after everything else. */
 const SETTLE_MS = 350;
@@ -26,6 +26,7 @@ const PATIENCE_MS = 15_000;
 /** 30 pictures a second. A frame that comes a little early counts as well. */
 const FILM_FRAME_MS = 1000 / 30 - 4;
 const NOTHING_DRAWN = "지도를 그리지 못해 저장할 그림을 만들지 못했습니다. 페이지를 새로 고친 뒤 다시 해 주세요.";
+const NO_ENCODER = "이 기기에서는 영상을 만들지 못합니다.";
 const OUT_OF_SIGHT = "화면이 가려져 영상 만들기를 멈췄습니다. 이 화면을 켜 둔 채 다시 만들어 주세요.";
 const RESIZED = "화면 크기가 바뀌어 영상 만들기를 멈췄습니다. 다시 만들어 주세요.";
 const TOO_SLOW = "기기가 느려 영상에 모든 연도를 담지 못했습니다. 다른 탭과 앱을 닫고 다시 만들어 주세요.";
@@ -102,7 +103,7 @@ export function shootStill(pose: Pose, captionOf: CaptionOf): Shooting {
         canvas.getContext("2d")!.drawImage(copy, 0, Math.round(layout.mapTop * ratio));
         const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
         if (!blob) throw new Error(NOTHING_DRAWN);
-        return { blob, caption, width: canvas.width, height: canvas.height };
+        return { blob, caption, width: canvas.width, height: canvas.height, format: { name: "PNG", extension: "png" } };
       })());
     },
   });
@@ -115,12 +116,13 @@ export function shootFilm({ pose, latest, years, type, onYear }: {
   /** What the screen shows at the moment. */
   latest: { readonly current: { year: number; captionOf: CaptionOf } };
   years: readonly number[];
+  /** What to record as, if the device proves able to. */
   type: FilmType;
   onYear: (year: number) => void;
 }): Shooting {
   const { stays } = filmPlan(years), settled = settling();
   const canvas = document.createElement("canvas"), context = canvas.getContext("2d", { alpha: false })!;
-  let font: string | null = null, page = { width: 0, height: 0 }, scale = 1, first: PictureLayout | undefined;
+  let font: string | null = null, safeType: FilmType | null = null, page = { width: 0, height: 0 }, scale = 1, first: PictureLayout | undefined;
   let recording: ReturnType<typeof recordCanvas> | null = null, paintedAt = 0, asked = years[0];
   let written: { captionOf: CaptionOf; caption: PictureCaption; sheet: HTMLCanvasElement } | null = null;
   /** The survey in the film right now, and since when. */
@@ -146,8 +148,10 @@ export function shootFilm({ pose, latest, years, type, onYear }: {
   const ask = (year: number) => { asked = year; onYear(year); };
   const onHide = () => { if (document.hidden) session.stop(OUT_OF_SIGHT); };
   document.addEventListener("visibilitychange", onHide);
+  const trial = new AbortController();
   const onEnd = () => {
     document.removeEventListener("visibilitychange", onHide);
+    trial.abort();
     recording?.cancel();
   };
 
@@ -162,12 +166,16 @@ export function shootFilm({ pose, latest, years, type, onYear }: {
         font = "";
         void loadPictureFont(lettersOf(latest.current.captionOf(frame.drawn, true))).then((loaded) => { font = loaded; });
       }
-      if (!settled(frame.still && !!font && latest.current.year === years[0], frame.time)) return;
+      if (!settled(frame.still && !!font && !!safeType && latest.current.year === years[0], frame.time)) return;
       page = { width: frame.width, height: frame.height };
       paint(frame);
-      recording = recordCanvas(canvas, type);
+      recording = recordCanvas(canvas, safeType!);
     },
   }, onEnd);
+  void safeFilmType(type, filmSize(size.width, size.height), trial.signal).then((safe) => {
+    if (safe) safeType = safe;
+    else session.stop(NO_ENCODER);
+  });
   function film(frame: MapFrame, { finish }: ReturnType<typeof recordCanvas>) {
     session.expectFrame();
     if (frame.width !== page.width || frame.height !== page.height) return session.stop(RESIZED);
@@ -183,7 +191,7 @@ export function shootFilm({ pose, latest, years, type, onYear }: {
       return queueMicrotask(() => { if (!session.over && asked !== next) ask(next); });
     }
     const { caption } = written!, { width, height } = canvas;
-    session.finish(finish().then((blob) => ({ blob, caption, width, height })));
+    session.finish(finish().then((blob) => ({ blob, caption, width, height, format: safeType! })));
   }
   return session;
 }

@@ -25,9 +25,9 @@ function download(filename: string, url: string) {
 interface Saved { file: File; url: string; /** What it shows, for those who cannot see it. */ words: string; facts: string }
 
 const megabytes = (size: number) => `${(size / 1024 / 1024).toLocaleString("ko-KR", { maximumFractionDigits: 1 })}MB`;
-const save = ({ blob, width, height }: Shot, name: string, words: string, format: string): Saved => ({
+const save = ({ blob, width, height, format }: Shot, name: string, words: string): Saved => ({
   file: new File([blob], name, { type: blob.type }), url: URL.createObjectURL(blob), words,
-  facts: `${format} · ${width}×${height} · ${megabytes(blob.size)}`,
+  facts: `${format.name} · ${width}×${height} · ${megabytes(blob.size)}`,
 });
 const canSend = (file: File) => !!(navigator as Partial<Navigator>).canShare?.({ files: [file] });
 
@@ -55,7 +55,7 @@ export default function PictureMaker({ onShoot, captionOf, onFilming, onClose }:
     session.done.then((shot) => {
       if (!shot) return;
       const { title, headline, details } = shot.caption;
-      setImage(save(shot, pictureName(shot.caption, "png"), [title, headline, ...details].join(", "), "PNG"));
+      setImage(save(shot, pictureName(shot.caption, shot.format.extension), [title, headline, ...details].join(", ")));
       setSaid("");
     }, (error: Error) => { setProblem(error.message); setSaid(""); });
     return () => session.stop();
@@ -77,7 +77,7 @@ export default function PictureMaker({ onShoot, captionOf, onFilming, onClose }:
       over();
       if (!shot) return;
       const { title, place } = shot.caption, ends = [years[0], years[years.length - 1]] as const;
-      setFilm(save(shot, pictureName(shot.caption, type.extension, ends), `${title}, ${place}, ${ends[0]}년부터 ${ends[1]}년까지`, type.name));
+      setFilm(save(shot, pictureName(shot.caption, shot.format.extension, ends), `${title}, ${place}, ${ends[0]}년부터 ${ends[1]}년까지`));
       setSaid("영상을 만들었습니다.");
     }, (error: Error) => { over(); setProblem(error.message); });
     setProblem(null);
